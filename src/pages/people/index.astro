@@ -3,8 +3,16 @@ import BaseLayout from "../../components/BaseLayout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import PersonGroup from "../../components/PersonGroup.astro";
 import { getGroupedPeople } from "../../lib/content";
+import { existsSync } from "node:fs";
 
 const groups = await getGroupedPeople();
+
+// Pictures made by scripts/illustrations/people.py from the roster: the team
+// network banner, and a small orbit per group (only drawn if the file exists).
+const slug = (g: string) => g.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const pic = (name: string) =>
+  existsSync(`public/illustrations/people/${name}.svg`) ? `/illustrations/people/${name}.svg` : undefined;
+const team = pic("team");
 ---
 
 <BaseLayout
@@ -17,6 +25,11 @@ const groups = await getGroupedPeople();
     lead="The faculty, researchers, and alumni who make up the lab."
   />
   <div class="container-page py-12">
-    {groups.map((g) => <PersonGroup title={g.group} people={g.people} />)}
+    {team && (
+      <div class="mb-14 overflow-hidden rounded-xl ring-1 ring-primary-100">
+        <img src={team} alt="" width="960" height="280" decoding="async" class="block h-auto w-full" />
+      </div>
+    )}
+    {groups.map((g) => <PersonGroup title={g.group} people={g.people} illustration={pic(slug(g.group))} />)}
   </div>
 </BaseLayout>

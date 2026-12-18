@@ -161,7 +161,10 @@ an area, add a scene with the same slug. Workshop banners work the same way:
 `scripts/illustrations/workshops.py` writes `public/illustrations/workshops/<event-slug>.svg`, and
 the event's `illustration:` field shows it at the top of its card on `/workshops`. Project banners
 too: `scripts/illustrations/projects.py` writes `public/illustrations/projects/<project-slug>.svg`,
-shown at the top of the project's card on `/research` via its `illustration:` field.
+shown at the top of the project's card on `/research` via its `illustration:` field. The People
+page pictures (the team network and a small orbit per group) come from
+`scripts/illustrations/people.py`, which counts current members in `src/content/people/`; re-run it
+after adding or removing someone so the picture matches the roster.
 
 ## Step 8 — Ship it
 
