@@ -58,6 +58,9 @@ const publications = defineCollection({
   schema: z.object({
     title: z.string(),
     authors: z.array(z.string()),
+    // Author strings on this paper that are NOT group members, although they match a
+    // member's name (e.g. "Islam M" is Mominul Islam here, not Moinul Islam).
+    otherAuthors: z.array(z.string()).default([]),
     year: z.number(),
     journal: z.string().optional(),
     doi: z.string().optional(),

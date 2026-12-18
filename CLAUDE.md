@@ -238,7 +238,10 @@ Keep the PR scoped to the template change — no lab-specific content, secrets, 
 - Keep all frontmatter valid against `src/content.config.ts`; run `npm run build` to verify.
 - Publications are the PI's full record; each person's profile lists the papers whose author list
   matches their name. If someone publishes under a different name, add it to `aliases` in their
-  people file (e.g. Getnet Jenberia publishes as "Getnet Demil").
+  people file (e.g. Getnet Jenberia publishes as "Getnet Demil"). The reverse case, a namesake
+  outside the group who matches a member's name on one paper, goes in that paper's `otherAuthors`
+  (e.g. "Islam M" on `jahan-2023-road` is Mominul Islam, not Moinul Islam): it then neither
+  links to nor appears on the member's profile.
 - A person’s “slug” is their Markdown filename without `.md` (used in `NON_MENTEE_SLUGS` and figure
   `paper:` references → publication slugs).
 - Don’t set `rightsConfirmed: true` on a figure unless the user confirms they hold the rights.

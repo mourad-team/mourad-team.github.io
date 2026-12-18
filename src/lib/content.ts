@@ -193,10 +193,17 @@ export function authorIsAnyKey(author: string, keys: PersonKey[]): boolean {
   return keys.some((k) => authorIsPerson(author, k));
 }
 
+/** Is this author string, on this paper, someone outside the group (see `otherAuthors`)? */
+export function isOtherAuthor(pub: Publication, author: string): boolean {
+  return pub.data.otherAuthors.includes(author);
+}
+
 /** Publications authored by a person, newest-first (best-effort name match). */
 export function publicationsForPerson(person: Person, pubs: Publication[]) {
   const keys = personKeys(person);
-  return pubs.filter((p) => p.data.authors.some((a) => authorIsAnyKey(a, keys)));
+  return pubs.filter((p) =>
+    p.data.authors.some((a) => !isOtherAuthor(p, a) && authorIsAnyKey(a, keys)),
+  );
 }
 
 // Everyone profiled is treated as a "mentee" for the publication badges EXCEPT
