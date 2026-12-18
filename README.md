@@ -12,7 +12,7 @@ University of Oulu, Finland. The group is led by **Prof. Mourad Oussalah**.
 | :--- | :--- |
 | **Mourad Oussalah** | Professor, Principal Investigator |
 | Mehrdad Rostami | Postdoctoral Researcher |
-| Aleka Ayalew | Doctoral Researcher |
+| Aleka Melese Ayalew | Doctoral Researcher |
 | Rabiul Hasan | Doctoral Researcher |
 | Moinul Islam | Doctoral Researcher |
 | Getnet Jenberia | Doctoral Researcher |
