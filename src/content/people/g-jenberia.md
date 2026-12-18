@@ -5,6 +5,7 @@ group: "Doctoral Researchers"
 aliases:
   - "Getnet Demil"
 role: "Doctoral Researcher"
+focus: "Geospatial AI: fusing multi-sensor Earth observation data (SAR, optical, multispectral) for snow, hydrology and environmental monitoring."
 headshot: ../../assets/people/g-jenberia.jpg
 links:
   website: https://getnet-demil.github.io

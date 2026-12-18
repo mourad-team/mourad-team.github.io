@@ -3,6 +3,7 @@ name: "Aleka Melese Ayalew"
 status: current
 group: "Doctoral Researchers"
 role: "Doctoral Researcher"
+focus: "Trustworthy large language models for clinical discharge summarization, retrieval-augmented generation and multimodal clinical AI."
 headshot: ../../assets/people/a-ayalew.jpg
 links:
   website: https://aleka-ayalew.github.io/

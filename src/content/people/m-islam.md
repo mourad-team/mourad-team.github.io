@@ -3,6 +3,7 @@ name: "Moinul Islam"
 status: current
 group: "Doctoral Researchers"
 role: "Doctoral Researcher"
+focus: "Multimodal machine learning and foundation models (LLMs, VLMs) for environmental intelligence, with a focus on factual consistency."
 headshot: ../../assets/people/m-islam.jpg
 links:
   university: https://www.oulu.fi/en/researchers/moinul-islam

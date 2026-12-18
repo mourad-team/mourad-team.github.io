@@ -3,6 +3,7 @@ name: "Nour Mitiche"
 status: current
 group: "Project Researchers"
 role: "Project Researcher"
+focus: "Data-driven ensemble methods for stable and transparent robotic teleoperation."
 order: 2
 featured: false
 ---

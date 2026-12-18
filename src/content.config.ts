@@ -32,6 +32,8 @@ const people = defineCollection({
       // Other spellings of the name used on papers (e.g. "Getnet Demil").
       aliases: z.array(z.string()).default([]),
       title: z.string().optional(),
+      // One-line summary of current research, shown on the Research page.
+      focus: z.string().optional(),
       headshot: image().optional(),
       links: z
         .object({

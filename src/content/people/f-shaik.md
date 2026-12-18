@@ -3,6 +3,7 @@ name: "Fuzel Shaik"
 status: current
 group: "Doctoral Researchers"
 role: "Doctoral Researcher"
+focus: "AI for disaster response: emergency communication, early warning and multimodal disaster severity assessment."
 order: 7
 featured: false
 ---

@@ -3,6 +3,7 @@ name: "Maryam Munawar"
 status: current
 group: "Doctoral Researchers"
 role: "Doctoral Researcher"
+focus: "Satellite image forensics: detecting and localizing manipulations in remote sensing imagery with deep learning."
 headshot: ../../assets/people/m-munawar.jpg
 links:
   university: https://www.oulu.fi/en/researchers/maryam-munawar

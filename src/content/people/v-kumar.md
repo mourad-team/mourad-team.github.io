@@ -3,6 +3,7 @@ name: "Vishal Kumar"
 status: current
 group: "Doctoral Researchers"
 role: "Doctoral Researcher"
+focus: "Natural language processing for crisis communication by water utilities, including multilingual benchmarks."
 order: 5
 featured: false
 ---

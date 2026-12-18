@@ -2,11 +2,35 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
-import { getResearchGroups } from "../lib/content";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import {
+  getResearchGroups,
+  getPublications,
+  publicationsForPerson,
+  GROUP_ORDER,
+  PI_SLUG,
+} from "../lib/content";
 
 // Data-driven: papers group by their `areas` tags. Each area shows its most
 // recent few with a link to the full, area-filtered Publications list.
 const groups = await getResearchGroups(4);
+
+// "Current research": what each current member works on now, from their
+// `focus` line and their latest papers in the group's publication record.
+const pubs = await getPublications();
+const current = (await getCollection("people"))
+  .filter((p) => p.id !== PI_SLUG && p.data.status === "current" && p.data.focus)
+  .sort(
+    (a, b) =>
+      GROUP_ORDER.indexOf(a.data.group) - GROUP_ORDER.indexOf(b.data.group) ||
+      a.data.order - b.data.order,
+  )
+  .map((p) => {
+    const mine = publicationsForPerson(p, pubs);
+    const initials = p.data.name.split(/\s+/).map((t) => t[0]).slice(0, 2).join("").toUpperCase();
+    return { person: p, latest: mine.slice(0, 2), total: mine.length, initials };
+  });
 ---
 
 <BaseLayout
@@ -16,9 +40,59 @@ const groups = await getResearchGroups(4);
   <PageHeader
     eyebrow="What we do"
     title="Research"
-    lead="Our work spans language, vision and uncertainty: from large language models and social media analysis to computer vision, remote sensing and data fusion, applied to health, crisis response and the environment. Each topic lists our most recent papers."
+    lead="Our work spans language, vision and uncertainty: from large language models and social media analysis to computer vision, remote sensing and data fusion, applied to health, crisis response and the environment. Below is what each researcher is working on now, followed by our research topics with their most recent papers."
   />
   <div class="container-page space-y-16 py-12">
+    <section id="current">
+      <div class="mb-3 h-1 w-12 rounded-full bg-accent-500"></div>
+      <h2 class="font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Current research</h2>
+      <p class="mt-3 max-w-3xl text-slate-600">
+        What our researchers are working on now, with their latest papers from the group's publication record.
+      </p>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {current.map(({ person, latest, total, initials }) => (
+          <article class="flex flex-col rounded-xl border border-slate-200 p-5">
+            <div class="flex items-center gap-4">
+              <a href={`/people/${person.id}`} class="h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-slate-200">
+                {person.data.headshot ? (
+                  <Image src={person.data.headshot} alt={person.data.name} width={112} height={112} class="h-full w-full object-cover" />
+                ) : (
+                  <div class="flex h-full w-full items-center justify-center bg-primary-100 text-sm font-semibold text-primary-700">{initials}</div>
+                )}
+              </a>
+              <div>
+                <a href={`/people/${person.id}`} class="font-serif text-lg text-slate-900 hover:text-primary-700">{person.data.name}</a>
+                <p class="text-sm text-slate-600">{person.data.role}</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-slate-700">{person.data.focus}</p>
+            {latest.length > 0 && (
+              <ul class="mt-3 space-y-1.5 text-sm">
+                {latest.map((pub) => {
+                  const href = pub.data.url ?? pub.data.scholarUrl;
+                  return (
+                    <li class="text-slate-600">
+                      {href ? (
+                        <a href={href} class="text-slate-800 hover:text-primary-700 hover:underline">{pub.data.title}</a>
+                      ) : (
+                        <span class="text-slate-800">{pub.data.title}</span>
+                      )}
+                      <span class="text-slate-500"> · {pub.data.year}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {total > 0 && (
+              <a href={`/publications#${person.id}`} class="mt-auto pt-3 text-sm font-medium text-primary-700 hover:underline">
+                {total === 1 ? "1 paper" : `All ${total} papers`} &rarr;
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
     {
       groups.map((group) => (
         <section>

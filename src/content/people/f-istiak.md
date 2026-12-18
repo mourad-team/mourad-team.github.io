@@ -3,6 +3,7 @@ name: "Fahim Istiak"
 status: current
 group: "Project Researchers"
 role: "Project Researcher"
+focus: "Large language models for mental health disorder classification and counseling dialogue."
 order: 1
 featured: false
 ---

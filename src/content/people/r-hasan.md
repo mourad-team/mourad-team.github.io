@@ -5,6 +5,7 @@ group: "Doctoral Researchers"
 aliases:
   - "Md Rabiul Hasan"
 role: "Doctoral Researcher"
+focus: "Large language models for medical text: explainable summarization, clinical-note fine-tuning and faithful health-question reformulation."
 order: 2
 featured: false
 ---

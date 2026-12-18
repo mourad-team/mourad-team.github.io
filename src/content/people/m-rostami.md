@@ -3,6 +3,7 @@ name: "Mehrdad Rostami"
 status: current
 group: "Postdoctoral Researchers"
 role: "Postdoctoral Researcher"
+focus: "Personalized, explainable recommender systems, conversational AI for nutrition and behaviour change, and AI-supported digital twins for environmental decision-making."
 headshot: ../../assets/people/m-rostami.jpg
 links:
   university: https://www.oulu.fi/en/researchers/mehrdad-rostami

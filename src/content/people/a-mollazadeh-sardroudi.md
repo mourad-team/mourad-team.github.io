@@ -5,6 +5,7 @@ group: "Research Assistants"
 aliases:
   - "Amir Mollazadeh"
 role: "Research Assistant"
+focus: "Explainable mobile food recommendation and digital nudging for healthy, sustainable eating."
 order: 1
 featured: false
 ---
