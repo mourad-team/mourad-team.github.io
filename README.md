@@ -26,7 +26,7 @@ and each member's profile page lists their own papers from that record.
 | :--- | :--- |
 | **Mourad Oussalah** | Professor, Principal Investigator |
 | Mehrdad Rostami | Postdoctoral Researcher |
-| Aleka Melese Ayalew | Doctoral Researcher |
+| Aleka Ayalew | Doctoral Researcher |
 | Rabiul Hasan | Doctoral Researcher |
 | Moinul Islam | Doctoral Researcher |
 | Getnet Jenberia | Doctoral Researcher |
