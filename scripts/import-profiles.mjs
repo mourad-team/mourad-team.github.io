@@ -474,6 +474,7 @@ async function main() {
     return;
   }
 
+  let written = 0;
   for (const [slug, { person, photo }] of results) {
     if (photo) {
       await sharp(photo).rotate().resize(PHOTO_SIZE, PHOTO_SIZE, { fit: "cover", position: "attention" })
@@ -481,9 +482,13 @@ async function main() {
       person.doc.set("headshot", `../../assets/people/${slug}.jpg`);
     }
     const file = person.file ?? path.join(peopleDir, `${slug}.md`);
-    fs.writeFileSync(file, `---\n${String(person.doc).trimEnd()}\n---\n${person.body}`);
+    // lineWidth 0: never re-wrap long lines, so an unchanged profile stays byte-identical.
+    const text = `---\n${person.doc.toString({ lineWidth: 0 }).trimEnd()}\n---\n${person.body}`;
+    if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === text) continue;
+    fs.writeFileSync(file, text);
+    written++;
   }
-  console.log(`\nWrote ${results.size} profile(s).`);
+  console.log(`\nWrote ${written} profile(s).`);
 
   const gen = path.join(args.root, "scripts", "illustrations", "people.py");
   if (fs.existsSync(gen)) {
