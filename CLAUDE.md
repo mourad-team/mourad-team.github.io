@@ -125,10 +125,10 @@ the right to (open-access/CC, or your own author-reuse rights).
 > **Prompt:** “Add my photos in `src/assets/gallery/` as gallery entries with captions and dates.”
 Photos get a click-to-zoom lightbox automatically.
 
-## Step 6b — Events (workshops the group organizes)
+## Step 6b — Workshops (events the group organizes)
 
 Each event is one Markdown file in `src/content/events/` (schema in `content.config.ts`). It is
-listed on `/events`, links out to the event's own website (`url`), shows the group's papers
+listed on `/workshops` (the old `/events` URL redirects there), links out to the event's own website (`url`), shows the group's papers
 presented there (`papers:` publication slugs), and appears under "Events organized" on the profile
 of every organizer with a `person:` slug. See `hydroimaging-2026.md` for a full example.
 

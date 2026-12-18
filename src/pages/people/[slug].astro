@@ -67,11 +67,11 @@ const projects = (await getCollection("projects"))
   {
     organized.length > 0 && (
       <section class:list={[(hasBio || projects.length > 0) && "mt-10"]}>
-        <h2 class="mb-3 font-serif text-xl text-slate-900">Events organized</h2>
+        <h2 class="mb-3 font-serif text-xl text-slate-900">Workshops organized</h2>
         <ul class="space-y-2 text-sm">
           {organized.map((e) => (
             <li>
-              <a href={`/events#${e.id}`} class="font-medium text-slate-900 hover:text-primary-700 hover:underline">
+              <a href={`/workshops#${e.id}`} class="font-medium text-slate-900 hover:text-primary-700 hover:underline">
                 {e.data.shortName ?? e.data.title}
               </a>
               <span class="text-slate-600">

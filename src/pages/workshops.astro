@@ -1,0 +1,161 @@
+---
+import { getCollection, getEntries } from "astro:content";
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PubList from "../components/PubList.astro";
+
+// Workshops (and other events) the group organizes. Each one links out to its own website; the
+// group's papers presented there are listed with the event.
+const today = new Date();
+const all = (await getCollection("events")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const isPast = (e: (typeof all)[number]) => (e.data.endDate ?? e.data.date) < today;
+const upcoming = all.filter((e) => !isPast(e)).reverse(); // soonest first
+const past = all.filter(isPast); // most recent first
+
+const withPapers = await Promise.all(
+  [...upcoming, ...past].map(async (e) => ({
+    event: e,
+    papers: e.data.papers.length ? await getEntries(e.data.papers) : [],
+    past: isPast(e),
+  })),
+);
+
+const fmtDay = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", timeZone: "UTC" });
+const fmtMonthYear = (d: Date) =>
+  d.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+const fmtLong = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<BaseLayout
+  title="Workshops"
+  description="Workshops organized by the Mourad Oussalah Research Group, University of Oulu."
+>
+  <PageHeader
+    eyebrow="What we organize"
+    title="Workshops"
+    lead="Workshops organized by members of the group. Each workshop has its own website with the full programme."
+  />
+
+  <div class="container-page space-y-14 py-12">
+    {withPapers.length === 0 && <p class="text-slate-600">No workshops yet.</p>}
+
+    {[
+      { label: "Upcoming", items: withPapers.filter((x) => !x.past) },
+      { label: "Past workshops", items: withPapers.filter((x) => x.past) },
+    ]
+      .filter((g) => g.items.length > 0)
+      .map((g) => (
+        <section>
+          <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500"></div>
+          <h2 class="mb-6 font-serif text-3xl text-slate-900">{g.label}</h2>
+          <div class="space-y-8">
+            {g.items.map(({ event, papers }) => {
+              const d = event.data;
+              return (
+                <article id={event.id} class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                  <div class="grid gap-6 sm:grid-cols-[8.5rem_1fr] sm:gap-8">
+                    <!-- Date block -->
+                    <div class="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-1">
+                      <time datetime={d.date.toISOString().slice(0, 10)} class="font-serif text-5xl leading-none font-medium text-primary-700 num">
+                        {fmtDay(d.date)}
+                      </time>
+                      <span class="text-sm font-semibold text-slate-700">{fmtMonthYear(d.date)}</span>
+                      <span class="text-xs font-semibold tracking-[0.1em] text-accent-600 uppercase sm:mt-2">{d.kind}</span>
+                    </div>
+
+                    <div class="min-w-0">
+                      {d.host && (
+                        <p class="text-sm text-slate-600">
+                          Part of{" "}
+                          {d.host.url ? (
+                            <a href={d.host.url} target="_blank" rel="noopener noreferrer" class="font-medium text-primary-700 hover:underline">{d.host.name}</a>
+                          ) : (
+                            <span class="font-medium text-slate-800">{d.host.name}</span>
+                          )}
+                        </p>
+                      )}
+                      <h3 class="mt-2 font-serif text-3xl leading-tight text-slate-900 sm:text-4xl">
+                        <a href={d.url} target="_blank" rel="noopener noreferrer" class="hover:text-primary-700">{d.shortName ?? d.title}</a>
+                      </h3>
+                      {d.shortName && <p class="mt-1 font-serif text-lg text-slate-700">{d.title}</p>}
+                      <p class="mt-3 text-sm text-slate-600">
+                        {fmtLong(d.date)}{d.endDate && ` to ${fmtLong(d.endDate)}`} · {d.venue ? `${d.venue}, ` : ""}{d.location}
+                      </p>
+                      <p class="mt-4 max-w-3xl leading-relaxed text-slate-700">{d.summary}</p>
+
+                      {d.topics.length > 0 && (
+                        <ul class="mt-4 flex flex-wrap gap-2" aria-label="Topics">
+                          {d.topics.map((t) => (
+                            <li class="rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-800 ring-1 ring-primary-100">{t}</li>
+                          ))}
+                        </ul>
+                      )}
+
+                      <div class="mt-6 grid gap-6 md:grid-cols-2">
+                        {d.organizers.length > 0 && (
+                          <div>
+                            <h4 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">Organizers</h4>
+                            <ul class="mt-2 space-y-1 text-sm">
+                              {d.organizers.map((o) => (
+                                <li>{o.person ? (<a href={`/people/${o.person.id}`} class="font-medium text-slate-900 hover:text-primary-700 hover:underline">{o.name}</a>) : (<span class="font-medium text-slate-900">{o.name}</span>)}{o.affiliation && <span class="text-slate-600">, {o.affiliation}</span>}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {d.keynotes.length > 0 && (
+                          <div>
+                            <h4 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">
+                              {d.keynotes.length === 1 ? "Keynote" : "Keynotes"}
+                            </h4>
+                            <ul class="mt-2 space-y-2 text-sm">
+                              {d.keynotes.map((k) => (
+                                <li>
+                                  <span class="font-medium text-slate-900">{k.name}</span>{k.affiliation && <span class="text-slate-600">, {k.affiliation}</span>}
+                                  {k.talk && <span class="mt-0.5 block text-slate-700 italic">{k.talk}</span>}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+
+                      {papers.length > 0 && (
+                        <div class="mt-6">
+                          <h4 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">The group's papers at this event</h4>
+                          <PubList pubs={papers} />
+                        </div>
+                      )}
+
+                      {d.links.length > 0 && (
+                        <div class="mt-6 flex flex-wrap gap-3">
+                          {d.links.map((l, i) => (
+                            <a
+                              href={l.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class:list={[
+                                "rounded-md px-4 py-2 text-sm font-semibold transition-colors",
+                                i === 0
+                                  ? "bg-primary-700 text-white hover:bg-primary-800"
+                                  : "border border-slate-300 text-slate-700 hover:bg-slate-50",
+                              ]}
+                            >
+                              {l.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+  </div>
+</BaseLayout>
