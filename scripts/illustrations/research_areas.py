@@ -561,6 +561,8 @@ def build(slug, out_dir):
     SCENES[slug]()
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
            f'role="img" aria-hidden="true">' + DEFS + "\n".join(OUT) + "</svg>")
+    import xml.dom.minidom
+    xml.dom.minidom.parseString(svg)  # raises on malformed markup (e.g. a duplicate attribute)
     if svg.count("<svg") != 1 or "nan" in svg:
         raise ValueError(f"{slug}: malformed SVG output")
     p = os.path.join(out_dir, f"{slug}.svg")

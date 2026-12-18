@@ -159,7 +159,9 @@ The favicon in `public/` is a neutral placeholder, and `src/components/PipelineH
 the top). Edit a scene and re-run `python3 scripts/illustrations/research_areas.py`; when you add
 an area, add a scene with the same slug. Workshop banners work the same way:
 `scripts/illustrations/workshops.py` writes `public/illustrations/workshops/<event-slug>.svg`, and
-the event's `illustration:` field shows it at the top of its card on `/workshops`.
+the event's `illustration:` field shows it at the top of its card on `/workshops`. Project banners
+too: `scripts/illustrations/projects.py` writes `public/illustrations/projects/<project-slug>.svg`,
+shown at the top of the project's card on `/research` via its `illustration:` field.
 
 ## Step 8 — Ship it
 

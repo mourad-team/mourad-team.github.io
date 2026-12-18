@@ -198,6 +198,9 @@ const projects = defineCollection({
       .default([]),
     papers: z.array(reference("publications")).default([]),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    // Banner image under public/, e.g. "/illustrations/projects/<slug>.svg"
+    // (made by scripts/illustrations/projects.py).
+    illustration: z.string().startsWith("/").optional(),
     status: z.enum(["active", "completed"]).default("active"),
     order: z.number().default(0),
   }),

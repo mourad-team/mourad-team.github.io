@@ -128,6 +128,19 @@ const current = (await getCollection("people"))
             const d = project.data;
             return (
               <article id={project.id} class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                {d.illustration && (
+                  <a href={d.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" class="group -mx-2 -mt-2 mb-6 block overflow-hidden rounded-xl ring-1 ring-primary-100 sm:-mx-4 sm:-mt-4 sm:mb-8">
+                    <img
+                      src={d.illustration}
+                      alt=""
+                      width="960"
+                      height="280"
+                      loading="lazy"
+                      decoding="async"
+                      class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none"
+                    />
+                  </a>
+                )}
                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <h3 class="font-serif text-3xl leading-tight text-slate-900">
                     <a href={d.url} target="_blank" rel="noopener noreferrer" class="hover:text-primary-700">{d.shortName ?? d.name}</a>

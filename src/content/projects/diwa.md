@@ -2,6 +2,7 @@
 name: "Digital Waters Flagship"
 shortName: "DIWA"
 url: "https://digitalwaters.fi/"
+illustration: "/illustrations/projects/diwa.svg"
 funder: "the Finnish Ministry of Education and Culture and the Research Council of Finland"
 summary: "DIWA is a Finnish water research cluster and innovation ecosystem driving the digital transformation of the water sector, including digital twins of real-world water systems. Our group contributes AI for Earth observation, multimodal learning and decision support: snow and hydrology mapping from multi-sensor satellite data, machine learning for Nordic inland water quality, and AI-supported digital twins for environmental decision-making."
 members:
