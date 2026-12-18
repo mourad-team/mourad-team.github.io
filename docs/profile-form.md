@@ -11,8 +11,13 @@ maintainer downloads both ──► npm run import:profiles ──► review ─
 
 ## 1. Create the form (once, about 10 minutes)
 
-In [forms.office.com](https://forms.office.com), signed in with your University of Oulu
-account, create a new form called **Team profile** with this description:
+**Quickest route:** in [forms.office.com](https://forms.office.com), choose **Quick import**
+and upload [team-profile-form.docx](team-profile-form.docx). Forms builds all 16 questions from
+it. Then make the fixes Quick Import cannot do (listed after the table) and apply the settings
+below.
+
+**By hand:** in [forms.office.com](https://forms.office.com), signed in with your University of
+Oulu account, create a new form called **Team profile** with this description:
 
 > Use this form to create or update your profile on the Mourad Oussalah Research Group
 > website. Leave a question blank to keep what is already on the site. Type **remove** to
@@ -39,6 +44,16 @@ answers by title, so the wording before any brackets must match):
 | 14 | X / Twitter profile | Text | No | Full address |
 | 15 | Show my university email on the website? | Choice | No | Options: **Yes**, **No** |
 | 16 | Photo | File upload | No | 1 file, up to 10 MB, image types. A clear head-and-shoulders photo; it is cropped to a square automatically. |
+
+After a Quick Import, check these, because the Word file cannot set them:
+
+- **Photo** (question 16): change its type to **File upload** (1 file, 10 MB, image types).
+- **Short bio** (question 6): turn on **Long answer**.
+- **Required:** turn it on for **Full name** and **Is this a new profile or an update?**
+- Choice questions (2, 3 and 15) should show their options as choices. If one came in as a text
+  question, change it to **Choice** and add the options from the table.
+- Question titles may keep the short hints in brackets; the importer only needs the start of
+  each title to match the table.
 
 Then open **Settings** (the "…" menu, then Settings) and set:
 
