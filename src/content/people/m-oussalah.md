@@ -10,6 +10,7 @@ headshot: ../../assets/people/m-oussalah.jpg
 links:
   scholar: https://scholar.google.com/citations?user=X3E7Aj0AAAAJ&hl=en
   orcid: https://orcid.org/0000-0002-4422-8723
+  linkedin: https://www.linkedin.com/in/mourad-oussalah-599238296/
 order: 1
 featured: true
 ---
