@@ -78,6 +78,8 @@ const anyMarks = pubs.some((p) => starsFor(p).size > 0);
       const menteeLed = isMentee(d.authors[0] ?? "");
       const featured = menteeLed || (d.piFirstOrSenior && d.year >= 2019);
       const labPeople = labPeopleFor(p);
+      // Every lab member on the paper (headshot or not), for the People filter.
+      const memberSlugs = [...new Set(d.authors.map((x) => findPerson(x)?.slug).filter(Boolean))];
       // Collaboration unless the PI is the SOLE first or SOLE last author —
       // co-first / co-last (he shares the lead) and middle authorship all count.
       const piAt = (a: string) => findPerson(a)?.slug === PI_SLUG;
@@ -97,6 +99,7 @@ const anyMarks = pubs.some((p) => starsFor(p).size > 0);
           data-collaboration={collaboration}
           data-openaccess={d.openAccess}
           data-areas={d.areas.join(" ")}
+          data-people={memberSlugs.join(" ")}
           data-search={search}
         >
           <p class="font-medium text-slate-900">

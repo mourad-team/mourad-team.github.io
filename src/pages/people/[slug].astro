@@ -37,6 +37,13 @@ const mine = isPI ? all.slice(0, 15) : all;
           {isPI ? "Recent publications" : `Publications (${all.length})`}
         </h2>
         <PubList pubs={mine} />
+        {!isPI && (
+          <p class="mt-4 text-sm">
+            <a href={`/publications#${person.id}`} class="font-medium text-primary-700 hover:underline">
+              View with filters on the Publications page &rarr;
+            </a>
+          </p>
+        )}
         {isPI && (
           <p class="mt-4 text-sm">
             <a href="/publications" class="font-medium text-primary-700 hover:underline">

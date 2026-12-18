@@ -2,11 +2,32 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
-import { getPublications, getAreaCounts, AREA_LABELS, FILTER_GROUPS } from "../lib/content";
+import { getCollection } from "astro:content";
+import {
+  getPublications,
+  getAreaCounts,
+  AREA_LABELS,
+  FILTER_GROUPS,
+  GROUP_ORDER,
+  PI_SLUG,
+  publicationsForPerson,
+} from "../lib/content";
 
 const pubs = await getPublications();
 const areaCounts = await getAreaCounts();
 const areaChips = FILTER_GROUPS.flatMap((g) => g.slugs);
+
+// People chips: every current member except the PI (who is on every paper),
+// in People-page order, with how many of the PI's papers they co-authored.
+const members = (await getCollection("people"))
+  .filter((p) => p.id !== PI_SLUG && p.data.status === "current")
+  .sort(
+    (a, b) =>
+      GROUP_ORDER.indexOf(a.data.group) - GROUP_ORDER.indexOf(b.data.group) ||
+      a.data.order - b.data.order,
+  )
+  .map((p) => ({ slug: p.id, name: p.data.name, count: publicationsForPerson(p, pubs).length }))
+  .filter((m) => m.count > 0);
 
 const chip =
   "rounded-full border border-slate-300 px-3 py-1 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 data-[active]:border-primary-600 data-[active]:bg-primary-600 data-[active]:text-white";
@@ -27,7 +48,7 @@ const filters = [
   <PageHeader
     eyebrow="Research output"
     title="Publications"
-    lead="Peer-reviewed work from the lab and its collaborators. Filter by role or by research area, sort by date or citation count; counts are from Google Scholar."
+    lead="The full publication record of Prof. Mourad Oussalah and the group. Filter by team member, role or research area, and sort by date or citation count; citation counts are from Google Scholar."
   />
   <div class="container-page py-12">
     <div class="mb-8 space-y-3">
@@ -66,6 +87,18 @@ const filters = [
             </button>
           ))
         }
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mr-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">People</span>
+          <button class={chip} data-person="all" data-active>Everyone</button>
+          {
+            members.map((m) => (
+              <button class={chip} data-person={m.slug}>
+                {m.name} <span class="opacity-70">({m.count})</span>
+              </button>
+            ))
+          }
         </div>
       </div>
 
@@ -112,6 +145,7 @@ const filters = [
     const filterBtns = [...document.querySelectorAll<HTMLElement>("[data-filter]")];
     const areaBtns = [...document.querySelectorAll<HTMLElement>("[data-area]")];
     const sortBtns = [...document.querySelectorAll<HTMLElement>("[data-sort]")];
+    const personBtns = [...document.querySelectorAll<HTMLElement>("[data-person]")];
 
     // role filter key -> the li dataset flag it tests ("all" tests nothing)
     const FLAG: Record<string, string> = {
@@ -122,6 +156,7 @@ const filters = [
     };
     let filter = "all";
     let area = "all";
+    let person = "all";
     let sort = "date";
 
     const num = (li: HTMLElement, k: string) => Number(li.dataset[k] ?? 0);
@@ -153,7 +188,8 @@ const filters = [
         const okFilter = filter === "all" || li.dataset[FLAG[filter]] === "true";
         const okArea = area === "all" || (li.dataset.areas ?? "").split(" ").includes(area);
         const okSearch = !q || (li.dataset.search ?? "").includes(q);
-        const show = okFilter && okArea && okSearch;
+        const okPerson = person === "all" || (li.dataset.people ?? "").split(" ").includes(person);
+        const show = okFilter && okArea && okSearch && okPerson;
         li.hidden = !show;
         if (show) n++;
       }
@@ -186,15 +222,29 @@ const filters = [
         setActive(sortBtns, b);
         applySort();
       });
+    for (const b of personBtns)
+      b.addEventListener("click", () => {
+        person = b.dataset.person ?? "all";
+        setActive(personBtns, b);
+        history.replaceState(null, "", person === "all" ? location.pathname : `#${person}`);
+        applyFilter();
+      });
     search?.addEventListener("input", applyFilter);
 
-    // Deep link: /publications#<area-slug> pre-selects that area filter.
+    // Deep link: /publications#<area-slug> or #<person-slug> pre-selects that filter.
     const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
     if (hash) {
-      const btn = areaBtns.find((b) => b.dataset.area === hash);
-      if (btn) {
+      const aBtn = areaBtns.find((b) => b.dataset.area === hash);
+      const pBtn = personBtns.find((b) => b.dataset.person === hash);
+      if (aBtn) {
         area = hash;
-        setActive(areaBtns, btn);
+        setActive(areaBtns, aBtn);
+      }
+      if (pBtn) {
+        person = hash;
+        setActive(personBtns, pBtn);
+      }
+      if (aBtn || pBtn) {
         filtersPanel?.classList.remove("hidden"); // reveal on mobile so the active chip shows
         filtersToggle?.setAttribute("aria-expanded", "true");
       }
