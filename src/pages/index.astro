@@ -10,6 +10,7 @@ import {
   featuredSorter,
 } from "../lib/content";
 import PubList from "../components/PubList.astro";
+import teamPhoto from "../assets/gallery/team-dinner.jpg";
 
 const figures = await getConfirmedFigures();
 
@@ -226,4 +227,41 @@ const themes = [
     )
   }
 
+  <!-- Life in the group -->
+  <section class="border-t border-slate-200 bg-white">
+    <div class="container-page py-16">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500"></div>
+          <h2 class="font-serif text-2xl text-slate-900">Life in the group</h2>
+          <p class="mt-4 max-w-prose text-slate-600">
+            Research is a team effort. Beyond papers and deadlines, we share
+            meals, celebrate milestones and travel to conferences together.
+          </p>
+          <a
+            href="/lab-life"
+            class="group mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+          >
+            Explore lab life
+            <span
+              class="transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true">&rarr;</span
+            >
+          </a>
+        </div>
+        <a
+          href="/lab-life"
+          class="group block overflow-hidden rounded-2xl border border-slate-200 shadow-sm"
+        >
+          <Image
+            src={teamPhoto}
+            alt="Members of the Mourad Oussalah Research Group at a team dinner"
+            widths={[600, 800]}
+            sizes="(min-width: 1024px) 45vw, 90vw"
+            class="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        </a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
