@@ -2,8 +2,6 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
-import Icon from "../components/Icon.astro";
-import { AREA_ICONS } from "../lib/icons";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import {
@@ -17,6 +15,9 @@ import {
 // Data-driven: papers group by their `areas` tags. Each area shows its most
 // recent few with a link to the full, area-filtered Publications list.
 const groups = await getResearchGroups(4);
+// Areas with a card illustration in public/illustrations/areas/ (made by
+// scripts/illustrations/research_areas.py).
+const ILLUSTRATED = new Set(["nlp", "social", "health", "vision", "environment", "recsys", "fusion", "learning"]);
 
 const pubs = await getPublications();
 
@@ -197,28 +198,38 @@ const current = (await getCollection("people"))
           <div class="mt-8 space-y-12">
             {group.areas.map((area) => (
               <div id={area.slug} class="scroll-mt-24">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="flex items-center gap-3 font-serif text-2xl font-semibold text-slate-900">
-                    {AREA_ICONS[area.slug] && (
-                      <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700 ring-1 ring-primary-100">
-                        <Icon name={AREA_ICONS[area.slug]} class="h-[22px] w-[22px]" />
-                      </span>
-                    )}
-                    {area.label}
-                  </h3>
-                  {area.total > area.pubs.length && (
-                    <a
-                      href={`/publications#${area.slug}`}
-                      class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
-                    >
-                      All {area.total}
-                      <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-                        &rarr;
-                      </span>
-                    </a>
+                <div class="grid items-center gap-x-8 gap-y-4 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
+                  <div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 class="font-serif text-2xl font-semibold text-slate-900">{area.label}</h3>
+                      {area.total > area.pubs.length && (
+                        <a
+                          href={`/publications#${area.slug}`}
+                          class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+                        >
+                          All {area.total}
+                          <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                            &rarr;
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                    <p class="mt-2 max-w-3xl text-slate-600">{area.blurb}</p>
+                  </div>
+                  {ILLUSTRATED.has(area.slug) && (
+                    <div class="order-first overflow-hidden rounded-xl ring-1 ring-primary-100 md:order-none">
+                      <img
+                        src={`/illustrations/areas/${area.slug}.svg`}
+                        alt=""
+                        width="480"
+                        height="260"
+                        loading="lazy"
+                        decoding="async"
+                        class="block h-auto w-full"
+                      />
+                    </div>
                   )}
                 </div>
-                <p class="mt-2 max-w-3xl text-slate-600">{area.blurb}</p>
                 <div class="mt-4">
                   <PubList pubs={area.pubs} />
                 </div>
