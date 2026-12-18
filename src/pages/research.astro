@@ -18,9 +18,23 @@ import {
 // recent few with a link to the full, area-filtered Publications list.
 const groups = await getResearchGroups(4);
 
+const pubs = await getPublications();
+
+// Projects and programmes (e.g. DIWA), with their members and the group's papers in them.
+const people = await getCollection("people");
+const pubById = new Map(pubs.map((pub) => [pub.id, pub]));
+const projects = (await getCollection("projects"))
+  .sort((a, b) => a.data.order - b.data.order);
+const projectView = projects.map((pr) => ({
+  project: pr,
+  members: pr.data.members
+    .map((m) => ({ ...m, person: people.find((p) => p.id === m.person.id) }))
+    .filter((m) => m.person),
+  papers: pr.data.papers.map((r) => pubById.get(r.id)).filter((x) => x !== undefined),
+}));
+
 // "Current research": what each current member works on now, from their
 // `focus` line and their latest papers in the group's publication record.
-const pubs = await getPublications();
 const current = (await getCollection("people"))
   .filter((p) => p.id !== PI_SLUG && p.data.status === "current" && p.data.focus)
   .sort(
@@ -31,7 +45,8 @@ const current = (await getCollection("people"))
   .map((p) => {
     const mine = publicationsForPerson(p, pubs);
     const initials = p.data.name.split(/\s+/).map((t) => t[0]).slice(0, 2).join("").toUpperCase();
-    return { person: p, latest: mine.slice(0, 2), total: mine.length, initials };
+    const inProjects = projects.filter((pr) => pr.data.members.some((m) => m.person.id === p.id));
+    return { person: p, latest: mine.slice(0, 2), total: mine.length, initials, inProjects };
   });
 ---
 
@@ -52,7 +67,7 @@ const current = (await getCollection("people"))
         What our researchers are working on now, with their latest papers from the group's publication record.
       </p>
       <div class="mt-8 grid gap-6 md:grid-cols-2">
-        {current.map(({ person, latest, total, initials }) => (
+        {current.map(({ person, latest, total, initials, inProjects }) => (
           <article class="flex flex-col rounded-xl border border-slate-200 p-5">
             <div class="flex items-center gap-4">
               <a href={`/people/${person.id}`} class="h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-slate-200">
@@ -65,6 +80,13 @@ const current = (await getCollection("people"))
               <div>
                 <a href={`/people/${person.id}`} class="font-serif text-lg text-slate-900 hover:text-primary-700">{person.data.name}</a>
                 <p class="text-sm text-slate-600">{person.data.role}</p>
+                {inProjects.length > 0 && (
+                  <p class="mt-1 flex flex-wrap gap-1.5">
+                    {inProjects.map((pr) => (
+                      <a href={`#${pr.id}`} title={pr.data.name} class="rounded-full bg-primary-50 px-2 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-primary-800 ring-1 ring-primary-100 hover:bg-primary-100">{pr.data.shortName ?? pr.data.name}</a>
+                    ))}
+                  </p>
+                )}
               </div>
             </div>
             <p class="mt-3 text-sm text-slate-700">{person.data.focus}</p>
@@ -94,6 +116,78 @@ const current = (await getCollection("people"))
         ))}
       </div>
     </section>
+
+    {projectView.length > 0 && (
+      <section id="projects" class="scroll-mt-24">
+        <div class="mb-3 h-1 w-12 rounded-full bg-accent-500"></div>
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Projects</h2>
+        <p class="mt-3 max-w-3xl text-slate-600">Research programmes our members work in, with the group's papers from each.</p>
+        <div class="mt-8 space-y-8">
+          {projectView.map(({ project, members, papers }) => {
+            const d = project.data;
+            return (
+              <article id={project.id} class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 class="font-serif text-3xl leading-tight text-slate-900">
+                    <a href={d.url} target="_blank" rel="noopener noreferrer" class="hover:text-primary-700">{d.shortName ?? d.name}</a>
+                  </h3>
+                  {d.shortName && <p class="font-serif text-lg text-slate-700">{d.name}</p>}
+                </div>
+                {d.funder && <p class="mt-2 text-sm text-slate-600">Funded by {d.funder}</p>}
+                <p class="mt-4 max-w-3xl leading-relaxed text-slate-700">{d.summary}</p>
+
+                {members.length > 0 && (
+                  <div class="mt-6">
+                    <h4 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">Our members in {d.shortName ?? d.name}</h4>
+                    <ul class="mt-3 grid gap-4 md:grid-cols-3">
+                      {members.map((m) => (
+                        <li class="flex gap-3">
+                          <a href={`/people/${m.person!.id}`} class="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-slate-200">
+                            {m.person!.data.headshot && <Image src={m.person!.data.headshot} alt={m.person!.data.name} width={88} height={88} class="h-full w-full object-cover" />}
+                          </a>
+                          <div class="min-w-0 text-sm">
+                            <a href={`/people/${m.person!.id}`} class="font-medium text-slate-900 hover:text-primary-700 hover:underline">{m.person!.data.name}</a>
+                            <p class="text-slate-600">{m.role}</p>
+                            {m.links.map((l) => (
+                              <a href={l.url} target="_blank" rel="noopener noreferrer" class="mt-1 block text-primary-700 hover:underline">{l.label} &rarr;</a>
+                            ))}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {papers.length > 0 && (
+                  <div class="mt-6">
+                    <h4 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">The group's papers in {d.shortName ?? d.name}</h4>
+                    <PubList pubs={papers} />
+                  </div>
+                )}
+
+                {d.links.length > 0 && (
+                  <div class="mt-6 flex flex-wrap gap-3">
+                    {d.links.map((l, i) => (
+                      <a
+                        href={l.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class:list={[
+                          "rounded-md px-4 py-2 text-sm font-semibold transition-colors",
+                          i === 0 ? "bg-primary-700 text-white hover:bg-primary-800" : "border border-slate-300 text-slate-700 hover:bg-slate-50",
+                        ]}
+                      >
+                        {l.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    )}
 
     {
       groups.map((group) => (

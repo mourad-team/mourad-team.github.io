@@ -172,4 +172,32 @@ const events = defineCollection({
   }),
 });
 
-export const collections = { people, publications, figures, gallery, events };
+// Research projects and programmes members work in (e.g. the DIWA Flagship).
+// Shown on the Research page and on each member's profile.
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: z.object({
+    name: z.string(),
+    // Short name shown in badges and lists, e.g. "DIWA".
+    shortName: z.string().optional(),
+    url: z.url(),
+    funder: z.string().optional(),
+    summary: z.string(),
+    members: z
+      .array(
+        z.object({
+          person: reference("people"),
+          // What this person does in the project.
+          role: z.string(),
+          links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+        }),
+      )
+      .default([]),
+    papers: z.array(reference("publications")).default([]),
+    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    status: z.enum(["active", "completed"]).default("active"),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { people, publications, figures, gallery, events, projects };

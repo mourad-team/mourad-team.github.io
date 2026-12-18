@@ -11,7 +11,7 @@ watch the site update at http://localhost:4321 as you go.
 
 ## How this site is structured (so Claude gets it right)
 
-- **Content is Markdown** in `src/content/{people,publications,figures,gallery,events}/`. Schemas are in
+- **Content is Markdown** in `src/content/{people,publications,figures,gallery,events,projects}/`. Schemas are in
   `src/content.config.ts` — Claude should keep frontmatter valid against them.
 - **Site identity** (name, PI, contact, nav, social) lives in `src/data/site.ts`.
 - **The research taxonomy** (topic/approach tags) is the `areas` enum in `src/content.config.ts`,
@@ -134,6 +134,14 @@ of every organizer with a `person:` slug. See `hydroimaging-2026.md` for a full 
 
 > **Prompt:** "Add an event: [name], [date], [location], part of [conference], website [url],
 > organizers [names + affiliations], keynote [name, talk], our papers there [titles]."
+
+## Step 6c — Projects (programmes members work in)
+
+Each project is one Markdown file in `src/content/projects/` (schema in `content.config.ts`). It is
+shown in the "Projects" section of `/research`, lists the members working in it (`members:` with a
+`person:` slug, their `role` and optional `links`), the group's papers from it (`papers:`
+publication slugs), and appears under "Projects" on each member's profile, plus a small badge on
+their Current research card. See `diwa.md` (Digital Waters Flagship) for a full example.
 
 ## Step 7 — Logo & hero (make it yours)
 

@@ -24,6 +24,12 @@ const mine = isPI ? all.slice(0, 15) : all;
 const organized = (await getCollection("events"))
   .filter((e) => e.data.organizers.some((o) => o.person?.id === person.id))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+// Projects this person works in (from the projects collection).
+const projects = (await getCollection("projects"))
+  .map((pr) => ({ pr, me: pr.data.members.find((m) => m.person.id === person.id) }))
+  .filter((x) => x.me)
+  .sort((a, b) => a.pr.data.order - b.pr.data.order);
 ---
 
 <ProfileLayout person={person}>
@@ -36,8 +42,31 @@ const organized = (await getCollection("events"))
   }
 
   {
-    organized.length > 0 && (
+    projects.length > 0 && (
       <section class:list={[hasBio && "mt-10"]}>
+        <h2 class="mb-3 font-serif text-xl text-slate-900">Projects</h2>
+        <ul class="space-y-3 text-sm">
+          {projects.map(({ pr, me }) => (
+            <li>
+              <a href={`/research#${pr.id}`} class="font-medium text-slate-900 hover:text-primary-700 hover:underline">{pr.data.shortName ? `${pr.data.name} (${pr.data.shortName})` : pr.data.name}</a>
+              <p class="text-slate-600">{me!.role}</p>
+              {me!.links.length > 0 && (
+                <p class="mt-0.5 flex flex-wrap gap-x-4">
+                  {me!.links.map((l) => (
+                    <a href={l.url} target="_blank" rel="noopener noreferrer" class="text-primary-700 hover:underline">{l.label} &rarr;</a>
+                  ))}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    organized.length > 0 && (
+      <section class:list={[(hasBio || projects.length > 0) && "mt-10"]}>
         <h2 class="mb-3 font-serif text-xl text-slate-900">Events organized</h2>
         <ul class="space-y-2 text-sm">
           {organized.map((e) => (
@@ -57,7 +86,7 @@ const organized = (await getCollection("events"))
 
   {
     mine.length > 0 && (
-      <section class:list={[(hasBio || organized.length > 0) && "mt-10"]}>
+      <section class:list={[(hasBio || projects.length > 0 || organized.length > 0) && "mt-10"]}>
         <h2 class="mb-1 font-serif text-xl text-slate-900">
           {isPI ? "Recent publications" : `Publications (${all.length})`}
         </h2>
