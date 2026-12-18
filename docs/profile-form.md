@@ -131,7 +131,9 @@ flow**, name it "Team profile to website", pick the trigger **When a new respons
 2. **Get response details** (Microsoft Forms): Form Id = *Team profile*, Response Id = *Response Id*
    from step 1.
 3. **Initialize variable**: Name `photoUrl`, Type *String*, Value empty.
-4. **Condition**: *Photo* (from step 2) **is not equal to** an empty value.
+4. **Condition**: left value the expression `empty(<Photo>)` (click **fx**, type `empty(`,
+   pick *Photo* on the Dynamic content tab, type `)`), **is equal to**, right value the
+   expression `false`. `empty()` also covers an answer that comes back as nothing at all.
    In the **True** branch:
    1. **Create share link** (OneDrive for Business). For *File*, switch to an expression and
       enter `first(json(<Photo>))?['id']`, where `<Photo>` is the *Photo* answer picked from the
@@ -171,7 +173,8 @@ flow**, name it "Team profile to website", pick the trigger **When a new respons
    ```
 
 6. **Create a repository dispatch event** (GitHub). Sign in with the GitHub account above when
-   asked. Repository owner `mourad-team`, Repository name `mourad-team.github.io`, Event type
+   asked; on GitHub's authorization page click **Grant** next to **mourad-team** under
+   *Organization access* before **Authorize**, or the step later fails with 404. Repository owner `mourad-team`, Repository name `mourad-team.github.io`, Event type
    `profile-form-response`, Client payload = *Outputs* of the Compose step.
 
 Save the flow, then submit a test response to the form as yourself (for example, an unchanged
