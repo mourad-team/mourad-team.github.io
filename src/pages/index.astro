@@ -10,7 +10,6 @@ import {
   featuredSorter,
 } from "../lib/content";
 import PubList from "../components/PubList.astro";
-import labPhoto from "../assets/gallery/sample-1.jpg";
 
 const figures = await getConfirmedFigures();
 
@@ -41,29 +40,47 @@ for (const f of figures) {
   if (strip.length === 3) break;
 }
 
-// Homepage "Research areas" cards. Replace these with your lab's themes; each
-// `href` can deep-link into the Research page's grouped sections (e.g.
-// "/research#your-slug" once you set up the taxonomy in content.config.ts).
+// Homepage "Research areas" cards, one per research topic (deep-link into /research).
 const themes = [
   {
-    title: "Research area one",
-    href: "/research",
-    body: "A sentence describing this line of work and the questions it asks.",
+    title: "Natural language processing & LLMs",
+    href: "/research#nlp",
+    body: "Summarization, semantic similarity and large language models, with a focus on factual consistency and explainability.",
   },
   {
-    title: "Research area two",
-    href: "/research",
-    body: "A sentence describing this line of work and the questions it asks.",
+    title: "Social media & online harms",
+    href: "/research#social",
+    body: "Detecting hate speech, abusive language and misinformation, and tracking public response to crises.",
   },
   {
-    title: "Research area three",
-    href: "/research",
-    body: "A sentence describing this line of work and the questions it asks.",
+    title: "AI for health & wellbeing",
+    href: "/research#health",
+    body: "Trustworthy AI for clinical text, medical imaging, mental health and wearable digital phenotyping.",
   },
   {
-    title: "Methods & open tools",
-    href: "/research",
-    body: "Shared resources, datasets, and reproducible pipelines from the lab.",
+    title: "Computer vision & remote sensing",
+    href: "/research#vision",
+    body: "Tracking, segmentation and image forensics, and satellite and SAR imagery for environmental monitoring.",
+  },
+  {
+    title: "Environment, water & crisis informatics",
+    href: "/research#environment",
+    body: "Snow and hydrology monitoring, water quality, crisis communication and resilient smart cities.",
+  },
+  {
+    title: "Recommender systems & personalization",
+    href: "/research#recsys",
+    body: "Explainable, health- and sustainability-aware recommendation and conversational AI for behaviour change.",
+  },
+  {
+    title: "Data fusion & uncertainty reasoning",
+    href: "/research#fusion",
+    body: "Possibility theory, fuzzy sets, evidence theory and multi-sensor fusion for tracking and robotics.",
+  },
+  {
+    title: "Machine learning & data mining",
+    href: "/research#learning",
+    body: "Classical and deep learning, graph methods and ensembles that run through the group's work.",
   },
 ];
 ---
@@ -209,42 +226,4 @@ const themes = [
     )
   }
 
-  <!-- Life in the lab -->
-  <section class="border-t border-slate-200 bg-white">
-    <div class="container-page py-16">
-      <div class="grid items-center gap-10 lg:grid-cols-2">
-        <div>
-          <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500"></div>
-          <h2 class="font-serif text-2xl text-slate-900">Life in the lab</h2>
-          <p class="mt-4 max-w-prose text-slate-600">
-            Science is a team sport. Beyond the bench, we celebrate milestones,
-            travel to conferences, and get out together. Add your own photos in
-            <code>src/content/gallery/</code>.
-          </p>
-          <a
-            href="/lab-life"
-            class="group mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
-          >
-            Explore lab life
-            <span
-              class="transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true">&rarr;</span
-            >
-          </a>
-        </div>
-        <a
-          href="/lab-life"
-          class="group block overflow-hidden rounded-2xl border border-slate-200 shadow-sm"
-        >
-          <Image
-            src={labPhoto}
-            alt="Lab team photo"
-            widths={[600, 1000]}
-            sizes="(min-width: 1024px) 45vw, 90vw"
-            class="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
-        </a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

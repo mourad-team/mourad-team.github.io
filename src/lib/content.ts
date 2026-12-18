@@ -7,24 +7,27 @@ export type Figure = CollectionEntry<"figures">;
 // Tag vocabulary (must match the `areas` enum in content.config.ts). A paper may
 // carry several — a topic/population, a method/approach, and a publication type.
 //
-// ⚙️  CUSTOMIZE: these are EXAMPLE tags. Replace the slugs/labels/blurbs below
-//    (and the matching enum in content.config.ts) with your field's topics.
-//    Keep `review`/`letter` if you want those publication-type facets.
 export type AreaSlug =
-  | "topic-one"
-  | "topic-two"
-  | "topic-three"
-  | "methods"
-  | "theory"
+  | "nlp"
+  | "social"
+  | "health"
+  | "vision"
+  | "environment"
+  | "recsys"
+  | "fusion"
+  | "learning"
   | "review"
   | "letter";
 
 export const AREA_LABELS: Record<AreaSlug, string> = {
-  "topic-one": "Research topic one",
-  "topic-two": "Research topic two",
-  "topic-three": "Research topic three",
-  methods: "Methods & open tools",
-  theory: "Theory & modeling",
+  nlp: "Natural language processing & LLMs",
+  social: "Social media & online harms",
+  health: "AI for health & wellbeing",
+  vision: "Computer vision & remote sensing",
+  environment: "Environment, water & crisis informatics",
+  recsys: "Recommender systems & personalization",
+  fusion: "Data fusion & uncertainty reasoning",
+  learning: "Machine learning & data mining",
   review: "Review",
   letter: "Letter / commentary",
 };
@@ -34,25 +37,28 @@ export const RESEARCH_GROUPS: { title: string; areas: { slug: AreaSlug; blurb: s
   {
     title: "Research topics",
     areas: [
-      { slug: "topic-one", blurb: "A sentence describing this line of work and the questions it asks." },
-      { slug: "topic-two", blurb: "A sentence describing this line of work and the questions it asks." },
-      { slug: "topic-three", blurb: "A sentence describing this line of work and the questions it asks." },
+      { slug: "nlp", blurb: "Language technology from text summarization, paraphrase identification and semantic similarity to large language models, with attention to factual consistency, explainability and low-resource languages such as Arabic and Bengali." },
+      { slug: "social", blurb: "Mining social media to detect hate speech, abusive language, radicalization and misinformation, and to understand how communities respond to crises and public events." },
+      { slug: "health", blurb: "Trustworthy AI for clinical text, medical imaging and digital health, including discharge summarization with LLMs, disease detection, mental health, and wearable-based digital phenotyping." },
+      { slug: "vision", blurb: "Image and video understanding, from object tracking, segmentation and image forensics to satellite and SAR remote sensing for environmental monitoring." },
+      { slug: "environment", blurb: "AI for water, climate and disaster resilience: snow and hydrology monitoring, water-quality benchmarks, crisis communication and smart, sustainable cities." },
+      { slug: "recsys", blurb: "Personalized and explainable recommender systems, with a focus on health- and sustainability-aware food recommendation and conversational AI for behaviour change." },
+      { slug: "fusion", blurb: "Foundations of reasoning under uncertainty, including possibility theory, fuzzy sets, evidence theory and multi-sensor data fusion for tracking, localization and robotics." },
     ],
   },
   {
     title: "Approaches",
     areas: [
-      { slug: "methods", blurb: "Reproducible, open tooling and shared resources that make the lab's work possible." },
-      { slug: "theory", blurb: "Conceptual and computational frameworks that tie the lab's empirical work together." },
+      { slug: "learning", blurb: "Machine learning and data mining methods that run through the group's work, from classical classifiers and graph methods to deep learning and ensembles." },
     ],
   },
 ];
 
 // Publications filter chips, grouped (slugs reference AREA_LABELS).
 export const FILTER_GROUPS: { title: string; slugs: AreaSlug[] }[] = [
-  { title: "Topic", slugs: ["topic-one", "topic-two", "topic-three"] },
-  { title: "Approach", slugs: ["methods", "theory"] },
-  { title: "Type", slugs: ["review", "letter"] },
+  { title: "Topic", slugs: ["nlp", "social", "health", "vision", "environment", "recsys", "fusion"] },
+  { title: "Approach", slugs: ["learning"] },
+  { title: "Type", slugs: ["review"] },
 ];
 
 /** Research-page groups → each area with its most-recent pubs (capped) + total count. */
@@ -166,17 +172,31 @@ export function personKey(name: string): PersonKey {
 export function authorIsPerson(author: string, pk: PersonKey): boolean {
   if (!pk.last) return false;
   const m = author.trim().match(/^(.*?)\s+([A-Za-z]{1,4})$/);
-  const wholeLast = normAlpha(m ? m[1] : author);
+  const lastPart = m ? m[1] : author;
   const initials = m ? m[2].toLowerCase() : "";
-  const lastOk = wholeLast.includes(pk.last);
+  // Match the whole surname or one of its words ("Mollazadeh Sardroudi" matches
+  // "sardroudi"), never a substring: "Kiarostami" must not match "rostami".
+  const lastOk =
+    normAlpha(lastPart) === pk.last ||
+    lastPart.split(/[\s-]+/).some((t) => normAlpha(t) === pk.last);
   const initialOk = !pk.initial || !initials || initials[0] === pk.initial;
   return lastOk && initialOk;
 }
 
+/** Name keys for a person: their display name plus any `aliases` used on papers. */
+export function personKeys(person: Person): PersonKey[] {
+  return [person.data.name, ...(person.data.aliases ?? [])].map(personKey);
+}
+
+/** Does an author string match any of a person's name keys? */
+export function authorIsAnyKey(author: string, keys: PersonKey[]): boolean {
+  return keys.some((k) => authorIsPerson(author, k));
+}
+
 /** Publications authored by a person, newest-first (best-effort name match). */
 export function publicationsForPerson(person: Person, pubs: Publication[]) {
-  const pk = personKey(person.data.name);
-  return pubs.filter((p) => p.data.authors.some((a) => authorIsPerson(a, pk)));
+  const keys = personKeys(person);
+  return pubs.filter((p) => p.data.authors.some((a) => authorIsAnyKey(a, keys)));
 }
 
 // Everyone profiled is treated as a "mentee" for the publication badges EXCEPT
@@ -189,9 +209,9 @@ export const NON_MENTEE_SLUGS = new Set([PI_SLUG]);
 
 /** Build an `isMentee(authorString)` predicate from the people collection. */
 export function menteeMatcher(people: Person[]) {
-  const dir = people.map((p) => ({ slug: p.id, key: personKey(p.data.name) }));
+  const dir = people.map((p) => ({ slug: p.id, keys: personKeys(p) }));
   return (author: string) => {
-    const d = dir.find((x) => authorIsPerson(author, x.key));
+    const d = dir.find((x) => authorIsAnyKey(author, x.keys));
     return !!d && !NON_MENTEE_SLUGS.has(d.slug);
   };
 }

@@ -7,4 +7,6 @@ order: 1
 featured: false
 ---
 
-Fahim Istiak is a Project Researcher in Prof. Mourad Oussalah's group at the Center for Machine Vision and Signal Analysis (CMVS), University of Oulu.
+Fahim Istiak is a Project Researcher in the group working on large language models for mental health. A Master's thesis at the University of Oulu introduced MINDBENCH, a validated benchmark dataset for evaluating LLM performance in mental health disorder classification and counseling dialogue.
+
+**Research interests:** Large language models · Mental health NLP · Benchmark datasets · Counseling dialogue

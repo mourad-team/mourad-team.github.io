@@ -40,10 +40,10 @@ export const site: SiteConfig = {
   // Your production URL (used for canonical links + sitemap). Set your domain.
   url: "https://mourad-team.github.io",
   description:
-    "One or two sentences describing what your lab studies and why it matters. " +
-    "This shows as the homepage lead and the default meta description.",
-  email: "lab@example.edu",
-  phone: "000-000-0000",
+    "We develop trustworthy AI that understands language, images and sensor data, from large language models for clinical text and social media analysis to computer vision, remote sensing and data fusion, with applications in health, crisis response and environmental resilience.",
+  // Leave email/phone empty to hide them on the site.
+  email: "",
+  phone: "",
   address: [
     "Center for Machine Vision and Signal Analysis (CMVS)",
     "University of Oulu",
@@ -52,7 +52,7 @@ export const site: SiteConfig = {
   ],
   mapQuery: "University of Oulu, Pentti Kaiteran katu 1, 90570 Oulu, Finland",
   social: {
-    // scholar: "https://scholar.google.com/citations?user=XXXXXXXX&hl=en",
+    scholar: "https://scholar.google.com/citations?user=X3E7Aj0AAAAJ&hl=en",
     // twitter: "https://twitter.com/yourhandle",
     // github: "https://github.com/yourorg",
   },
@@ -60,8 +60,7 @@ export const site: SiteConfig = {
     { label: "People", href: "/people" },
     { label: "Research", href: "/research" },
     { label: "Publications", href: "/publications" },
-    { label: "Figures", href: "/figures" },
-    { label: "Lab Life", href: "/lab-life" },
+    // Add back when there is content: { label: "Figures", href: "/figures" }, { label: "Lab Life", href: "/lab-life" },
     { label: "Contact", href: "/contact" },
   ],
 };

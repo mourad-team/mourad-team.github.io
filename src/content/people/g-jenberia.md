@@ -2,6 +2,8 @@
 name: "Getnet Jenberia"
 status: current
 group: "Doctoral Researchers"
+aliases:
+  - "Getnet Demil"
 role: "Doctoral Researcher"
 headshot: ../../assets/people/g-jenberia.jpg
 links:

@@ -6,6 +6,20 @@ University of Oulu, Finland. The group is led by **Prof. Mourad Oussalah**.
 
 ### 🌐 Live site: **[mourad-team.github.io](https://mourad-team.github.io)**
 
+## Research areas
+
+- **Natural language processing & LLMs**: summarization, semantic similarity, factual consistency and explainable large language models
+- **Social media & online harms**: hate speech, abusive language, radicalization and misinformation detection
+- **AI for health & wellbeing**: clinical text, medical imaging, mental health and wearable digital phenotyping
+- **Computer vision & remote sensing**: tracking, segmentation, image forensics, satellite and SAR imagery
+- **Environment, water & crisis informatics**: hydrology and snow monitoring, water quality, crisis communication
+- **Recommender systems & personalization**: explainable, health- and sustainability-aware recommendation
+- **Data fusion & uncertainty reasoning**: possibility theory, fuzzy sets, evidence theory, multi-sensor fusion
+
+The [Publications](https://mourad-team.github.io/publications) page lists the group's full record
+(376 papers, imported from [Prof. Oussalah's Google Scholar profile](https://scholar.google.com/citations?user=X3E7Aj0AAAAJ&hl=en)),
+and each member's profile page lists their own papers from that record.
+
 ## The team
 
 | Name | Role |

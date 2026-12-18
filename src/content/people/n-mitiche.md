@@ -7,4 +7,6 @@ order: 2
 featured: false
 ---
 
-Nour Mitiche is a Project Researcher in Prof. Mourad Oussalah's group at the Center for Machine Vision and Signal Analysis (CMVS), University of Oulu.
+Nour Mitiche is a Project Researcher in the group. Recent work includes a data-driven ensemble approach for improving transparency and stability in robotic teleoperation.
+
+**Research interests:** Robotic teleoperation · Ensemble learning · Data-driven control

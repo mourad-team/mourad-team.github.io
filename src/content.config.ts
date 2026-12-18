@@ -29,6 +29,8 @@ const people = defineCollection({
         "Alumni",
       ]),
       role: z.string(),
+      // Other spellings of the name used on papers (e.g. "Getnet Demil").
+      aliases: z.array(z.string()).default([]),
       title: z.string().optional(),
       headshot: image().optional(),
       links: z
@@ -71,15 +73,17 @@ const publications = defineCollection({
     // Research tags — topic/population AREAS (drive the Research page) plus
     // cross-cutting facets. One field; a paper may carry several. The vocabulary
     // is mirrored in src/lib/content.ts — keep the two in sync when you edit it.
-    // ⚙️  CUSTOMIZE: replace these example slugs with your field's topics.
     areas: z
       .array(
         z.enum([
-          "topic-one",
-          "topic-two",
-          "topic-three",
-          "methods",
-          "theory",
+          "nlp",
+          "social",
+          "health",
+          "vision",
+          "environment",
+          "recsys",
+          "fusion",
+          "learning",
           "review",
           "letter",
         ]),

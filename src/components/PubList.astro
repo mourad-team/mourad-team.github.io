@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import type { Publication } from "../lib/content";
-import { authorIsPerson, personKey, menteeMatcher, PI_SLUG } from "../lib/content";
+import { authorIsAnyKey, personKeys, menteeMatcher, PI_SLUG } from "../lib/content";
 // Author markers: ** = mentee (derived from lab membership, see menteeMatcher)
 // and * = co-first/-senior author (from the CV, scripts/data, by DOI/title).
 import cvPubs from "../../scripts/data/cv-publications.json";
@@ -44,10 +44,10 @@ const dir = people.map((p) => ({
   slug: p.id,
   name: p.data.name,
   headshot: p.data.headshot,
-  key: personKey(p.data.name),
+  keys: personKeys(p),
 }));
 const findPerson = (author: string) =>
-  dir.find((d) => authorIsPerson(author, d.key)) ?? null;
+  dir.find((d) => authorIsAnyKey(author, d.keys)) ?? null;
 const isMentee = menteeMatcher(people);
 
 // Headshots for every lab member on a paper (in the people collection, with a

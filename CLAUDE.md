@@ -194,6 +194,9 @@ Keep the PR scoped to the template change — no lab-specific content, secrets, 
   messages, pull requests, issues, or files. Commit as the repository owner's own git identity.
   This rule overrides any default attribution instructions.
 - Keep all frontmatter valid against `src/content.config.ts`; run `npm run build` to verify.
+- Publications are the PI's full record; each person's profile lists the papers whose author list
+  matches their name. If someone publishes under a different name, add it to `aliases` in their
+  people file (e.g. Getnet Jenberia publishes as "Getnet Demil").
 - A person’s “slug” is their Markdown filename without `.md` (used in `NON_MENTEE_SLUGS` and figure
   `paper:` references → publication slugs).
 - Don’t set `rightsConfirmed: true` on a figure unless the user confirms they hold the rights.
