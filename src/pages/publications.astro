@@ -120,6 +120,17 @@ const filters = [
 
     <PubList pubs={pubs} />
 
+    <!-- Only the first PAGE matches are shown until "See more" is clicked. -->
+    <div id="pub-more-wrap" class="mt-8 flex justify-center" hidden>
+      <button
+        type="button"
+        id="pub-more"
+        aria-controls="pub-list"
+        aria-expanded="false"
+        class="rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-primary-600 hover:text-primary-700"
+      ></button>
+    </div>
+
     <p id="pub-empty" class="hidden py-10 text-center text-slate-600">
       No publications match your filters.
     </p>
@@ -132,6 +143,11 @@ const filters = [
       : [];
     const search = document.getElementById("pub-search") as HTMLInputElement | null;
     const countEl = document.getElementById("pub-count");
+    const moreWrap = document.getElementById("pub-more-wrap");
+    const moreBtn = document.getElementById("pub-more");
+    // How many matching publications to show before "See more".
+    const PAGE = 10;
+    let expanded = false;
     const emptyEl = document.getElementById("pub-empty");
     // Mobile: toggle the (collapsed) filter panel.
     const filtersToggle = document.getElementById("filters-toggle");
@@ -184,16 +200,26 @@ const filters = [
     function applyFilter() {
       const q = (search?.value ?? "").trim().toLowerCase();
       let n = 0;
-      for (const li of items) {
+      // Walk the list in its current (sorted) order so "the first 10" follows the sort.
+      const ordered = list
+        ? [...list.querySelectorAll<HTMLElement>(":scope > [data-pub]")]
+        : items;
+      for (const li of ordered) {
         const okFilter = filter === "all" || li.dataset[FLAG[filter]] === "true";
         const okArea = area === "all" || (li.dataset.areas ?? "").split(" ").includes(area);
         const okSearch = !q || (li.dataset.search ?? "").includes(q);
         const okPerson = person === "all" || (li.dataset.people ?? "").split(" ").includes(person);
         const show = okFilter && okArea && okSearch && okPerson;
-        li.hidden = !show;
         if (show) n++;
+        li.hidden = !show || (!expanded && n > PAGE);
       }
       if (countEl) countEl.textContent = `${n} of ${items.length}`;
+      const extra = n - PAGE;
+      if (moreWrap) moreWrap.hidden = extra <= 0;
+      if (moreBtn) {
+        moreBtn.textContent = expanded ? "Show fewer" : `See more (${extra} more)`;
+        moreBtn.setAttribute("aria-expanded", String(expanded));
+      }
       if (emptyEl) emptyEl.classList.toggle("hidden", n !== 0);
     }
 
@@ -221,6 +247,7 @@ const filters = [
         sort = b.dataset.sort ?? "date";
         setActive(sortBtns, b);
         applySort();
+        applyFilter(); // the first 10 depend on the order
       });
     for (const b of personBtns)
       b.addEventListener("click", () => {
@@ -230,6 +257,12 @@ const filters = [
         applyFilter();
       });
     search?.addEventListener("input", applyFilter);
+    moreBtn?.addEventListener("click", () => {
+      expanded = !expanded;
+      applyFilter();
+      // After "Show fewer", bring the top of the list back into view.
+      if (!expanded) list?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     // Deep link: /publications#<area-slug> or #<person-slug> pre-selects that filter.
     const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
