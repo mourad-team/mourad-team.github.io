@@ -1,7 +1,7 @@
 ---
 name: "Rabiul Hasan"
 status: current
-group: Students
+group: "Doctoral Researchers"
 role: "Doctoral Researcher"
 order: 2
 featured: false

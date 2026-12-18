@@ -1,7 +1,7 @@
 ---
 name: "Moinul Islam"
 status: current
-group: Students
+group: "Doctoral Researchers"
 role: "Doctoral Researcher"
 order: 3
 featured: false

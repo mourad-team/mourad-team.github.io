@@ -22,7 +22,7 @@ const people = defineCollection({
         "Faculty",
         "Researchers",
         "Staff",
-        "Students",
+        "Doctoral Researchers",
         "Affiliates",
         "Alumni",
       ]),

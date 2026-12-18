@@ -1,7 +1,7 @@
 ---
 name: "Getnet Jenberia"
 status: current
-group: Students
+group: "Doctoral Researchers"
 role: "Doctoral Researcher"
 order: 4
 featured: false

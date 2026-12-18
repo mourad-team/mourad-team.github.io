@@ -1,7 +1,7 @@
 ---
 name: "Vishal Kumar"
 status: current
-group: Students
+group: "Doctoral Researchers"
 role: "Doctoral Researcher"
 order: 5
 featured: false

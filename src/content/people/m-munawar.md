@@ -1,7 +1,7 @@
 ---
 name: "Maryam Munawar"
 status: current
-group: Students
+group: "Doctoral Researchers"
 role: "Doctoral Researcher"
 order: 6
 featured: false

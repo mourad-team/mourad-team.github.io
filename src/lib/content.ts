@@ -82,7 +82,7 @@ export const GROUP_ORDER = [
   "Faculty",
   "Researchers",
   "Staff",
-  "Students",
+  "Doctoral Researchers",
   "Affiliates",
   "Alumni",
 ] as const;
