@@ -1,0 +1,148 @@
+---
+/**
+ * Homepage hero illustration: the group's work as one picture.
+ * Three kinds of data (text, images, sensor signals) flow into a fusion step,
+ * where two broad, uncertain estimates combine into one sharper estimate
+ * (the pink curve), which then feeds three application areas.
+ *
+ * Pure inline SVG, no text inside (it scales down cleanly on phones), drawn in
+ * the site's primary/accent palette. Decorative: hidden from screen readers,
+ * because the hero paragraph already says the same thing in words. The flow
+ * animation stops for visitors who prefer reduced motion.
+ */
+import { ICONS } from "../lib/icons";
+
+// --- Gaussian curves for the fusion panel (computed at build time) ---------
+const BASE = 168; // baseline y inside the panel
+const X0 = 418, X1 = 542; // curve span
+const gauss = (mu: number, s: number, amp: number) => {
+  const pts: string[] = [];
+  for (let x = X0; x <= X1; x += 2) {
+    const y = BASE - amp * Math.exp(-((x - mu) ** 2) / (2 * s * s));
+    pts.push(`${x},${y.toFixed(1)}`);
+  }
+  return `M${X0},${BASE} L${pts.join(" L")} L${X1},${BASE} Z`;
+};
+// Two estimates of the same quantity, then their product (narrower, taller):
+// fused sigma = sqrt(s1^2 s2^2 / (s1^2 + s2^2)), mean weighted by precision.
+const a = { mu: 464, s: 19 }, b = { mu: 498, s: 23 };
+const sF = Math.sqrt((a.s ** 2 * b.s ** 2) / (a.s ** 2 + b.s ** 2));
+const muF = (a.mu / a.s ** 2 + b.mu / b.s ** 2) / (1 / a.s ** 2 + 1 / b.s ** 2);
+const curveA = gauss(a.mu, a.s, 44);
+const curveB = gauss(b.mu, b.s, 38);
+const curveF = gauss(muF, sF, 44 * (a.s / sF) * 0.85);
+
+// --- Layout ---------------------------------------------------------------
+const rows = [53, 130, 207]; // y centres of the three input/output cards
+const IN_X = 80, OUT_X = 730, CARD_W = 150, CARD_H = 58;
+const C = { x: 480, y: 130, r: 86 }; // fusion panel
+const outputs = ["heart-pulse", "life-buoy", "sprout"] as const; // health, crisis, environment
+
+// Sensor waveform for the third input card.
+const wave = Array.from({ length: 64 }, (_, i) => {
+  const x = IN_X + 14 + i * 2;
+  const y = 207 + Math.sin(i / 3.2) * 7 + Math.sin(i / 1.3) * 3 * (i > 30 && i < 44 ? 2.4 : 0.6);
+  return `${x},${y.toFixed(1)}`;
+}).join(" ");
+---
+
+<figure class="fusion-hero mx-auto mt-12 w-full max-w-4xl" aria-hidden="true">
+  <svg viewBox="0 0 960 260" class="h-auto w-full" fill="none">
+    <defs>
+      <linearGradient id="fh-flow" x1="0" x2="1">
+        <stop offset="0" stop-color="#79b5e2" />
+        <stop offset="1" stop-color="#1f73b8" />
+      </linearGradient>
+      <pattern id="fh-grid" width="8" height="8" patternUnits="userSpaceOnUse">
+        <path d="M8 0H0V8" stroke="#d6e9f7" stroke-width="1" />
+      </pattern>
+      <clipPath id="fh-tile"><rect x={IN_X + 12} y={rows[1] - 19} width={CARD_W - 24} height="38" rx="4" /></clipPath>
+    </defs>
+
+    <!-- Flows in: three inputs converge on the fusion panel -->
+    {rows.map((y) => (
+      <path
+        class="fh-dash"
+        d={`M${IN_X + CARD_W},${y} C${IN_X + CARD_W + 90},${y} ${C.x - C.r - 80},${C.y} ${C.x - C.r},${C.y}`}
+        stroke="url(#fh-flow)"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    ))}
+    <!-- Flows out: the fused result feeds three application areas -->
+    {rows.map((y) => (
+      <path
+        class="fh-dash fh-out"
+        d={`M${C.x + C.r},${C.y} C${C.x + C.r + 80},${C.y} ${OUT_X - 90},${y} ${OUT_X},${y}`}
+        stroke="#ef8bc8"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    ))}
+
+    <!-- Input 1: text -->
+    <rect x={IN_X} y={rows[0] - CARD_H / 2} width={CARD_W} height={CARD_H} rx="10" fill="#fff" stroke="#aed3ef" />
+    {[[0, 104], [12, 118], [24, 72]].map(([dy, w]) => (
+      <path d={`M${IN_X + 16},${rows[0] - 12 + dy} h${w}`} stroke="#4090d1" stroke-width="4" stroke-linecap="round" />
+    ))}
+    <path d={`M${IN_X + 96},${rows[0] + 12} h${30}`} stroke="#e65bad" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Input 2: an image tile (fields and a river, as in remote sensing) -->
+    <rect x={IN_X} y={rows[1] - CARD_H / 2} width={CARD_W} height={CARD_H} rx="10" fill="#fff" stroke="#aed3ef" />
+    <g clip-path="url(#fh-tile)">
+      <rect x={IN_X + 12} y={rows[1] - 19} width={CARD_W - 24} height="38" fill="url(#fh-grid)" />
+      <rect x={IN_X + 18} y={rows[1] - 15} width="34" height="14" rx="2" fill="#d6e9f7" />
+      <rect x={IN_X + 92} y={rows[1] + 2} width="40" height="13" rx="2" fill="#d6e9f7" />
+      <path d={`M${IN_X + 10},${rows[1] + 14} C${IN_X + 50},${rows[1] + 4} ${IN_X + 70},${rows[1] - 18} ${IN_X + 140},${rows[1] - 10}`} stroke="#1f73b8" stroke-width="5" stroke-linecap="round" />
+    </g>
+    <path d={`M${IN_X + 96},${rows[1] - 17} h-6 v8 M${IN_X + 124},${rows[1] - 17} h6 v8 M${IN_X + 96},${rows[1] - 1} h-6 v-8 M${IN_X + 124},${rows[1] - 1} h6 v-8`} stroke="#d6409f" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- Input 3: a sensor signal -->
+    <rect x={IN_X} y={rows[2] - CARD_H / 2} width={CARD_W} height={CARD_H} rx="10" fill="#fff" stroke="#aed3ef" />
+    <path d={`M${IN_X + 14},${rows[2]} h${CARD_W - 28}`} stroke="#d6e9f7" stroke-width="1" />
+    <polyline points={wave} stroke="#155e9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+
+    <!-- Fusion panel: two broad estimates combine into one sharper estimate -->
+    <circle cx={C.x} cy={C.y} r={C.r + 14} stroke="#d6e9f7" stroke-dasharray="2 6" stroke-linecap="round" class="fh-ring" />
+    <circle cx={C.x} cy={C.y} r={C.r} fill="#fff" stroke="#aed3ef" />
+    <path d={curveA} fill="#d6e9f7" fill-opacity="0.7" stroke="#79b5e2" stroke-width="1.5" />
+    <path d={curveB} fill="#d6e9f7" fill-opacity="0.7" stroke="#79b5e2" stroke-width="1.5" />
+    <path d={curveF} fill="#fbdcef" fill-opacity="0.8" stroke="#d6409f" stroke-width="2" class="fh-fused" />
+    <path d={`M${X0 - 4},${BASE} H${X1 + 4}`} stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Outputs: health, crisis response, environment -->
+    {rows.map((y, i) => (
+      <g>
+        <rect x={OUT_X} y={y - CARD_H / 2} width={CARD_W} height={CARD_H} rx="10" fill="#fff" stroke="#aed3ef" />
+        <svg x={OUT_X + 14} y={y - 15} width="30" height="30" viewBox="0 0 24 24" stroke="#124d80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" set:html={ICONS[outputs[i]]} />
+        <path d={`M${OUT_X + 58},${y - 7} h${[70, 54, 62][i]}`} stroke="#79b5e2" stroke-width="4" stroke-linecap="round" />
+        <path d={`M${OUT_X + 58},${y + 7} h${[38, 52, 30][i]}`} stroke="#e65bad" stroke-width="4" stroke-linecap="round" />
+      </g>
+    ))}
+  </svg>
+</figure>
+
+<style>
+  .fh-dash {
+    stroke-dasharray: 5 7;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-dash {
+      animation: fh-flow 2.4s linear infinite;
+    }
+    .fh-ring {
+      transform-origin: 480px 130px;
+      animation: fh-spin 60s linear infinite;
+    }
+  }
+  @keyframes fh-flow {
+    to {
+      stroke-dashoffset: -48;
+    }
+  }
+  @keyframes fh-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

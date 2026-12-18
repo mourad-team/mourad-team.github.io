@@ -5,13 +5,39 @@ interface Props {
   lead?: string;
 }
 const { eyebrow, title, lead } = Astro.props;
+
+// Small brand motif for wide screens: two broad estimates (blue) and their
+// fused, sharper estimate (pink), the same idea as the homepage illustration.
+const BASE = 150, X0 = 10, X1 = 330;
+const gauss = (mu: number, s: number, amp: number) => {
+  const pts: string[] = [];
+  for (let x = X0; x <= X1; x += 4) {
+    pts.push(`${x},${(BASE - amp * Math.exp(-((x - mu) ** 2) / (2 * s * s))).toFixed(1)}`);
+  }
+  return `M${X0},${BASE} L${pts.join(" L")} L${X1},${BASE} Z`;
+};
+const motif = [
+  { d: gauss(130, 48, 70), fill: "#d6e9f7", stroke: "#79b5e2" },
+  { d: gauss(215, 56, 60), fill: "#d6e9f7", stroke: "#79b5e2" },
+  { d: gauss(168, 36, 112), fill: "#fbdcef", stroke: "#d6409f" },
+];
 ---
 
-<header class="bg-gradient-to-b from-primary-50 to-white">
-  <div class="container-page py-14 sm:py-20">
+<header class="relative overflow-hidden bg-gradient-to-b from-primary-50 to-white">
+  <svg
+    class="pointer-events-none absolute right-[max(2rem,calc((100vw-72rem)/2))] bottom-0 hidden h-[160px] w-[340px] xl:block"
+    viewBox="0 0 340 160"
+    fill="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {motif.map((m) => <path d={m.d} fill={m.fill} fill-opacity="0.6" stroke={m.stroke} stroke-width="1.5" />)}
+    <path d={`M0,${BASE} H340`} stroke="#cbd5e1" stroke-width="1.5" />
+  </svg>
+  <div class="relative container-page py-14 sm:py-20">
     {
       eyebrow && (
-        <p class="text-sm font-semibold tracking-wide text-accent-600 uppercase">
+        <p class="text-xs font-semibold tracking-[0.12em] text-accent-600 uppercase sm:text-[0.8125rem]">
           {eyebrow}
         </p>
       )
@@ -19,7 +45,7 @@ const { eyebrow, title, lead } = Astro.props;
     <div
       class:list={["h-0.5 w-12 rounded-full bg-accent-500", eyebrow ? "mt-4" : ""]}
     />
-    <h1 class="mt-4 text-4xl font-semibold text-slate-900 sm:text-5xl">{title}</h1>
-    {lead && <p class="mt-5 max-w-2xl text-lg text-slate-600">{lead}</p>}
+    <h1 class="mt-4 text-[2.6rem] leading-[1.05] font-medium text-slate-900 sm:text-6xl">{title}</h1>
+    {lead && <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">{lead}</p>}
   </div>
 </header>

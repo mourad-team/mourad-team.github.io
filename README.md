@@ -100,3 +100,7 @@ author-reuse rights.
 Built on the open-source
 [lab-website-template](https://github.com/bchcohenlab/lab-website-template) by the Cohen
 Laboratory of Translational Neuroimaging, released under the MIT License. See [LICENSE](./LICENSE).
+
+Topic icons are from [Lucide](https://lucide.dev) (ISC License). Type is set in
+[Newsreader](https://github.com/productiontype/Newsreader) and [Inter](https://rsms.me/inter/)
+(SIL Open Font License).

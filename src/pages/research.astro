@@ -2,6 +2,8 @@
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
+import Icon from "../components/Icon.astro";
+import { AREA_ICONS } from "../lib/icons";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import {
@@ -102,7 +104,14 @@ const current = (await getCollection("people"))
             {group.areas.map((area) => (
               <div id={area.slug} class="scroll-mt-24">
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="font-serif text-2xl font-semibold text-slate-900">{area.label}</h3>
+                  <h3 class="flex items-center gap-3 font-serif text-2xl font-semibold text-slate-900">
+                    {AREA_ICONS[area.slug] && (
+                      <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700 ring-1 ring-primary-100">
+                        <Icon name={AREA_ICONS[area.slug]} class="h-[22px] w-[22px]" />
+                      </span>
+                    )}
+                    {area.label}
+                  </h3>
                   {area.total > area.pubs.length && (
                     <a
                       href={`/publications#${area.slug}`}

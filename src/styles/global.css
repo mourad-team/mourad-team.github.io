@@ -47,6 +47,12 @@
 
   body {
     @apply font-sans text-slate-800 bg-white antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    hanging-punctuation: first last;
+    /* Inter: a tailed l and a serifed capital I, so names such as "Islam"
+       and "Il" are not misread. */
+    font-feature-settings: "cv05", "cv08";
   }
 
   h1,
@@ -55,6 +61,31 @@
   h4 {
     @apply font-serif text-slate-900;
     text-wrap: balance;
+    font-optical-sizing: auto;
+    /* Never fake a weight or a slant the font files do not have. */
+    font-synthesis: none;
+    font-feature-settings: "kern", "liga";
+    letter-spacing: -0.01em;
+  }
+  h1 {
+    letter-spacing: -0.022em;
+  }
+  h2 {
+    letter-spacing: -0.016em;
+  }
+
+  /* Avoid single-word last lines in running text. */
+  p,
+  li,
+  figcaption,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* Figures that line up in lists and counts. */
+  time,
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   /* Body-content links are colored; nav/footer style their own links. */

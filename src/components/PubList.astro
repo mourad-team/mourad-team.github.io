@@ -125,20 +125,9 @@ const anyMarks = pubs.some((p) => starsFor(p).size > 0);
                 // bolded name links + headshots, so they get no marker.
                 const mark = stars.has(a) ? "*" : "";
                 return (
-                  <span class="au">
-                    {i > 0 && ", "}
-                    {person ? (
-                      <a
-                        href={`/people/${person.slug}`}
-                        class="font-medium text-slate-900 hover:text-primary-700 hover:underline"
-                      >
-                        {a}
-                      </a>
-                    ) : (
-                      a
-                    )}
-                    {mark && <sup class="font-semibold text-slate-600">{mark}</sup>}
-                  </span>
+                  // Kept on one line: line breaks inside the span would render
+                  // as a space before each comma ("Ayalew AM , Hasan MR").
+                  <span class="au">{i > 0 && ", "}{person ? (<a href={`/people/${person.slug}`} class="font-medium text-slate-900 hover:text-primary-700 hover:underline">{a}</a>) : a}{mark && <sup class="font-semibold text-slate-600">{mark}</sup>}</span>
                 );
               })}
             </span>
@@ -186,8 +175,8 @@ const anyMarks = pubs.some((p) => starsFor(p).size > 0);
           )}
 
           <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
-            {typeof d.citations === "number" && (
-              <span class="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
+            {typeof d.citations === "number" && d.citations > 0 && (
+              <span class="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800 tabular-nums">
                 Cited by {d.citations}
               </span>
             )}

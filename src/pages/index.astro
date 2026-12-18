@@ -10,6 +10,9 @@ import {
   featuredSorter,
 } from "../lib/content";
 import PubList from "../components/PubList.astro";
+import FusionHero from "../components/FusionHero.astro";
+import Icon from "../components/Icon.astro";
+import { AREA_ICONS } from "../lib/icons";
 import teamPhoto from "../assets/gallery/team-dinner.jpg";
 
 const figures = await getConfirmedFigures();
@@ -91,15 +94,15 @@ const themes = [
   <section class="bg-gradient-to-b from-primary-50 to-white">
     <div class="container-page py-16 sm:py-20">
       <div class="mx-auto max-w-3xl text-center">
-        <p class="text-sm font-semibold tracking-wide text-accent-600 uppercase">
+        <p class="text-xs font-semibold tracking-[0.12em] text-accent-600 uppercase sm:text-[0.8125rem]">
           {site.institution} · {site.university}
         </p>
         <h1
-          class="mt-4 text-4xl leading-tight font-semibold text-slate-900 sm:text-5xl"
+          class="mt-5 text-[2.6rem] leading-[1.04] font-medium text-slate-900 sm:text-6xl lg:text-[4.25rem]"
         >
           {site.name}
         </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600">{site.description}</p>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-xl sm:leading-relaxed">{site.description}</p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <a
             href="/research"
@@ -113,9 +116,9 @@ const themes = [
           >
         </div>
       </div>
-      {/* Want a custom illustrated hero? src/components/PipelineHero.astro is a
-          worked example (the Cohen Lab's bedside-to-bedside pipeline). Drop it in
-          here, or ask Claude to generate an SVG hero motif for your own field. */}
+      {/* Illustration: text, images and sensor data fused into one sharper
+          estimate, applied to health, crisis response and the environment. */}
+      <FusionHero />
     </div>
   </section>
 
@@ -127,7 +130,7 @@ const themes = [
           <div class="mb-7 flex items-end justify-between gap-4">
             <div>
               <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500" />
-              <h2 class="font-serif text-2xl text-slate-900">From our work</h2>
+              <h2 class="font-serif text-3xl text-slate-900">From our work</h2>
             </div>
             <a
               href="/figures"
@@ -180,7 +183,7 @@ const themes = [
   <!-- Research themes -->
   <section class="container-page py-16">
     <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500"></div>
-    <h2 class="mb-8 font-serif text-2xl text-slate-900">Research areas</h2>
+    <h2 class="mb-8 font-serif text-3xl text-slate-900">Research areas</h2>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {
         themes.map((t) => (
@@ -188,7 +191,10 @@ const themes = [
             href={t.href}
             class="group rounded-xl border border-slate-200 p-6 transition-colors hover:border-primary-300 hover:bg-primary-50/40"
           >
-            <h3 class="font-serif text-xl text-slate-900 group-hover:text-primary-700">
+            <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-50 text-primary-700 ring-1 ring-primary-100 transition-colors group-hover:bg-white">
+              <Icon name={AREA_ICONS[t.href.split("#")[1]] ?? "merge"} class="h-6 w-6" />
+            </span>
+            <h3 class="font-serif text-xl leading-snug text-slate-900 group-hover:text-primary-700">
               {t.title}
             </h3>
             <p class="mt-2 text-sm text-slate-600">{t.body}</p>
@@ -206,7 +212,7 @@ const themes = [
           <div class="mb-6 flex items-end justify-between gap-4">
             <div>
               <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500" />
-              <h2 class="font-serif text-2xl text-slate-900">Recent work</h2>
+              <h2 class="font-serif text-3xl text-slate-900">Recent work</h2>
             </div>
             <a
               href="/publications"
@@ -233,7 +239,7 @@ const themes = [
       <div class="grid items-center gap-10 lg:grid-cols-2">
         <div>
           <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500"></div>
-          <h2 class="font-serif text-2xl text-slate-900">Life in the group</h2>
+          <h2 class="font-serif text-3xl text-slate-900">Life in the group</h2>
           <p class="mt-4 max-w-prose text-slate-600">
             Research is a team effort. Beyond papers and deadlines, we share
             meals, celebrate milestones and travel to conferences together.
