@@ -32,7 +32,7 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: "Oussalah Research Group", // TODO: confirm the group's official name
+  name: "Mourad Oussalah Research Group",
   shortName: "Oussalah Group",
   pi: "Prof. Mourad Oussalah",
   institution: "Center for Machine Vision and Signal Analysis (CMVS)",
