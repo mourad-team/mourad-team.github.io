@@ -1,60 +1,95 @@
 ---
 import { site } from "../data/site";
 
+interface Props {
+  /**
+   * "default": white bar, name on the left, links on the right (inner pages).
+   * "dispatch": the homepage opening. Dark navy, the name centred with the
+   * links balanced on both sides.
+   */
+  variant?: "default" | "dispatch";
+}
+const { variant = "default" } = Astro.props;
+const dark = variant === "dispatch";
+
 const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
   href === "/"
     ? pathname === "/"
     : pathname === href || pathname.startsWith(href + "/");
 
-const linkClass = (href: string, mobile = false) => {
-  const active = isActive(href);
-  const inactive = "text-slate-600 hover:text-primary-700 hover:bg-slate-50";
-  if (mobile)
-    return active
-      ? "border-l-2 border-accent-500 bg-primary-50 text-primary-800"
-      : inactive;
-  return active
-    ? "relative text-primary-800 after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-accent-500"
-    : inactive;
-};
+// Split the links around the centred name (left gets the extra one if odd).
+const half = Math.ceil(site.nav.length / 2);
+const leftLinks = site.nav.slice(0, half);
+const rightLinks = site.nav.slice(half);
+
+const desktopLink = (href: string) =>
+  [
+    "rounded-md px-2.5 py-2 text-base font-[480] transition-colors underline-offset-[6px] decoration-2",
+    dark
+      ? "text-[#eef1f8]/85 hover:text-white"
+      : "text-slate-700 hover:text-primary-700",
+    isActive(href) && (dark ? "text-white underline" : "text-primary-800 underline decoration-primary-700"),
+  ];
+const mobileLink = (href: string) => [
+  "block rounded-md px-3 py-2.5 text-base font-[480] transition-colors",
+  dark ? "text-[#eef1f8] hover:bg-white/10" : "text-slate-700 hover:bg-slate-50",
+  isActive(href) && (dark ? "bg-white/10" : "bg-primary-50 text-primary-800"),
+];
 ---
 
 <header
-  class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75"
+  class:list={[
+    "z-40",
+    dark
+      ? "bg-primary-950 text-[#eef1f8]"
+      : "sticky top-0 border-b border-slate-200 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80",
+  ]}
 >
   <nav
-    class="container-page flex h-16 items-center justify-between"
+    class:list={[
+      "flex items-center justify-between",
+      dark
+        ? "h-20 px-[clamp(1.25rem,3.8vw,6rem)] md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6"
+        : "container-page h-16",
+    ]}
     aria-label="Primary"
   >
-    <a href="/" class="group flex items-center gap-2.5">
-      <img
-        src="/favicon.svg"
-        alt=""
-        width="32"
-        height="32"
-        class="h-8 w-8"
-      />
+    {
+      dark && (
+        <ul class="hidden items-center gap-1 md:flex md:justify-end">
+          {leftLinks.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined} class:list={desktopLink(item.href)}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <a
+      href="/"
+      rel="home"
+      class:list={["group flex items-center gap-2.5", dark && "md:justify-self-center md:px-4"]}
+    >
+      <img src={dark ? "/brand/unioulu-symbol-white.svg" : "/favicon.svg"} alt="" width="32" height="32" class="h-8 w-8" />
       <span
-        class="font-serif text-lg font-semibold text-slate-900 group-hover:text-primary-700"
+        class:list={[
+          "text-lg font-[680] tracking-[-0.015em]",
+          dark ? "text-white md:text-xl" : "text-slate-900 group-hover:text-primary-700",
+        ]}
       >
         {site.shortName}
       </span>
     </a>
 
-    <!-- Desktop links -->
-    <ul class="hidden items-center gap-1 md:flex">
+    <ul class:list={["hidden items-center gap-1 md:flex", dark && "md:justify-start"]}>
       {
-        site.nav.map((item) => (
+        (dark ? rightLinks : site.nav).map((item) => (
           <li>
-            <a
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              class:list={[
-                "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                linkClass(item.href),
-              ]}
-            >
+            <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined} class:list={desktopLink(item.href)}>
               {item.label}
             </a>
           </li>
@@ -66,32 +101,18 @@ const linkClass = (href: string, mobile = false) => {
     <button
       type="button"
       id="nav-toggle"
-      class="inline-flex items-center justify-center rounded-md p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+      class:list={[
+        "inline-flex items-center justify-center rounded-md p-2 md:hidden",
+        dark ? "text-[#eef1f8] hover:bg-white/10" : "text-slate-700 hover:bg-slate-100",
+      ]}
       aria-controls="mobile-menu"
       aria-expanded="false"
     >
       <span class="sr-only">Toggle navigation menu</span>
-      <svg
-        class="nav-icon-open h-6 w-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"></path>
+      <svg class="nav-icon-open h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"></path>
       </svg>
-      <svg
-        class="nav-icon-close h-6 w-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
+      <svg class="nav-icon-close h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
       </svg>
     </button>
@@ -100,20 +121,13 @@ const linkClass = (href: string, mobile = false) => {
   <!-- Mobile menu -->
   <div
     id="mobile-menu"
-    class="hidden border-t border-slate-200 bg-white md:hidden"
+    class:list={["hidden md:hidden", dark ? "border-t border-white/15" : "border-t border-slate-200 bg-white"]}
   >
-    <ul class="container-page space-y-1 py-3">
+    <ul class:list={["space-y-1 py-3", dark ? "px-[clamp(1.25rem,3.8vw,6rem)]" : "container-page"]}>
       {
         site.nav.map((item) => (
           <li>
-            <a
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              class:list={[
-                "block rounded-md px-3 py-2 text-base font-medium transition-colors",
-                linkClass(item.href, true),
-              ]}
-            >
+            <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined} class:list={mobileLink(item.href)}>
               {item.label}
             </a>
           </li>
@@ -122,16 +136,6 @@ const linkClass = (href: string, mobile = false) => {
     </ul>
   </div>
 </header>
-
-<script>
-  const toggle = document.getElementById("nav-toggle");
-  const menu = document.getElementById("mobile-menu");
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    menu?.classList.toggle("hidden");
-  });
-</script>
 
 <style>
   #nav-toggle .nav-icon-close {
@@ -144,3 +148,21 @@ const linkClass = (href: string, mobile = false) => {
     display: block;
   }
 </style>
+
+<script>
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("mobile-menu");
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    menu?.classList.toggle("hidden");
+  });
+  // Escape closes the menu and returns focus to the toggle.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      toggle.setAttribute("aria-expanded", "false");
+      menu?.classList.add("hidden");
+      (toggle as HTMLElement).focus();
+    }
+  });
+</script>

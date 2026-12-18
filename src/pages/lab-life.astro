@@ -11,12 +11,11 @@ const items = (await getCollection("gallery")).sort(
 
 <BaseLayout
   title="Lab Life"
-  description="Photos from life in the lab."
+  description="Photos from the Mourad Oussalah Research Group."
 >
   <PageHeader
-    eyebrow="Beyond the bench"
     title="Lab Life"
-    lead="Conferences, celebrations, and everyday life in the lab."
+    lead="Photos from the group away from the papers."
   />
   <div class="container-page py-12">
     {
@@ -29,15 +28,15 @@ const items = (await getCollection("gallery")).sort(
             <circle cx="8.5" cy="10" r="1.5" />
             <path stroke-linecap="round" stroke-linejoin="round" d="m4 17 4.5-4.5 3 3L15 12l5 5" />
           </svg>
-          <p class="mt-4 font-serif text-lg text-slate-900">Photos coming soon</p>
+          <p class="mt-4 text-lg text-slate-900">Photos coming soon</p>
           <p class="mt-1 text-sm text-slate-600">
             We're putting together snapshots of conferences, celebrations, and everyday life in the lab.
           </p>
           <a
             href="/people"
-            class="mt-5 text-sm font-medium text-primary-700 hover:text-accent-600"
+            class="mt-5 text-sm font-medium text-primary-700 hover:text-primary-900 hover:underline"
           >
-            Meet the team &rarr;
+            Meet the team
           </a>
         </div>
       )

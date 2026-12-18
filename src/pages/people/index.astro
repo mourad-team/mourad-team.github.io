@@ -9,12 +9,11 @@ const groups = await getGroupedPeople();
 
 <BaseLayout
   title="People"
-  description="Faculty, researchers, and alumni of the lab."
+  description="Prof. Mourad Oussalah and the researchers of the Mourad Oussalah Research Group, University of Oulu."
 >
   <PageHeader
-    eyebrow="The team"
     title="People"
-    lead="The faculty, researchers, and alumni who make up the lab."
+    lead="Prof. Mourad Oussalah and the researchers in the group."
   />
   <div class="container-page py-12">
     {groups.map((g) => <PersonGroup title={g.group} people={g.people} />)}

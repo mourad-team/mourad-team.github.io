@@ -51,7 +51,7 @@ const findPerson = (author: string) =>
 const isMentee = menteeMatcher(people);
 
 // Headshots for every lab member on a paper (in the people collection, with a
-// headshot), in author order — including the PI on any paper he co-authored.
+// headshot), in author order — including the PI on any paper they co-authored.
 const labPeopleFor = (p: Publication) => {
   const seen = new Set<string>();
   const out: typeof dir = [];
@@ -81,7 +81,7 @@ const anyMarks = pubs.some((p) => starsFor(p).size > 0);
       // Every lab member on the paper (headshot or not), for the People filter.
       const memberSlugs = [...new Set(d.authors.map((x) => findPerson(x)?.slug).filter(Boolean))];
       // Collaboration unless the PI is the SOLE first or SOLE last author —
-      // co-first / co-last (he shares the lead) and middle authorship all count.
+      // co-first / co-last (they share the lead) and middle authorship all count.
       const piAt = (a: string) => findPerson(a)?.slug === PI_SLUG;
       const piStar = d.authors.some((a) => piAt(a) && stars.has(a));
       const soleFirst = piAt(d.authors[0] ?? "") && !piStar;
@@ -185,53 +185,24 @@ const anyMarks = pubs.some((p) => starsFor(p).size > 0);
             </div>
           )}
 
-          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
-            {typeof d.citations === "number" && (
-              <span class="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-800">
-                Cited by {d.citations}
-              </span>
+          {/* Plain facts, separated by middots (no badges). */}
+          <p class="pub-meta mt-2 text-sm text-slate-600">
+            {typeof d.citations === "number" && d.citations > 0 && (
+              <span>Cited {d.citations} {d.citations === 1 ? "time" : "times"}</span>
             )}
-            {menteeLed && (
-              <span class="rounded-full bg-accent-100 px-2 py-0.5 font-medium text-accent-700">
-                Mentee-led
-              </span>
-            )}
-            {d.piFirstOrSenior && (
-              <span class="rounded-full bg-primary-100 px-2 py-0.5 font-medium text-primary-700">
-                PI first/senior
-              </span>
-            )}
-            {collaboration && (
-              <span class="rounded-full bg-slate-200 px-2 py-0.5 font-medium text-slate-600">
-                Collaboration
-              </span>
-            )}
-            {d.openAccess && (
-              <span class="rounded-full bg-emerald-100 px-2 py-0.5 font-medium text-emerald-700">
-                Open access
-              </span>
-            )}
+            {menteeLed && <span>Led by a group member</span>}
+            {d.openAccess && <span>Open access</span>}
             {d.doi && (
-              <a
-                href={`https://doi.org/${d.doi}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-primary-700 hover:underline"
-              >
+              <a href={`https://doi.org/${d.doi}`} target="_blank" rel="noopener noreferrer" class="text-primary-700 hover:underline">
                 DOI
               </a>
             )}
             {d.scholarUrl && (
-              <a
-                href={d.scholarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-primary-700 hover:underline"
-              >
-                Scholar
+              <a href={d.scholarUrl} target="_blank" rel="noopener noreferrer" class="text-primary-700 hover:underline">
+                Google Scholar
               </a>
             )}
-          </div>
+          </p>
         </li>
       );
     })
@@ -257,3 +228,13 @@ const anyMarks = pubs.some((p) => starsFor(p).size > 0);
     });
   });
 </script>
+
+<style>
+  .pub-meta > * + *::before {
+    content: "·";
+    margin-inline: 0.5em;
+    color: #94a3b8;
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>

@@ -1,6 +1,5 @@
 ---
-import "@fontsource-variable/inter";
-import "@fontsource-variable/newsreader";
+import "@fontsource-variable/figtree";
 import "../styles/global.css";
 import SEO from "./SEO.astro";
 import Nav from "./Nav.astro";
@@ -10,9 +9,11 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** "dispatch" renders the dark, centred homepage menu. */
+  navVariant?: "default" | "dispatch";
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, navVariant = "default" } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,7 +28,7 @@ const { title, description, image } = Astro.props;
     >
       Skip to content
     </a>
-    <Nav />
+    <Nav variant={navVariant} />
     <main id="main" class="flex-1">
       <slot />
     </main>

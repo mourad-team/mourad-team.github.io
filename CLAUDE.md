@@ -202,3 +202,24 @@ Keep the PR scoped to the template change — no lab-specific content, secrets, 
 - Don’t set `rightsConfirmed: true` on a figure unless the user confirms they hold the rights.
 - Prefer editing content + `site.ts` + `lib/content.ts` over editing the page components.
 - Match the existing code style; keep components data-driven.
+
+## Design conventions
+
+The frontend follows the [taste-skill](https://github.com/getnetdemil/taste-skill) design rules.
+Keep to them when changing pages:
+
+- **Type:** Figtree for everything (`@fontsource-variable/figtree`, SIL OFL, licence in
+  `public/fonts/Figtree-OFL.txt`). No serif face.
+- **Colour:** University of Oulu blue `primary-700` (#24408f) with a deep navy `primary-950`
+  for the homepage opening; brand pink `accent-500` (#ec008c) only in the logo. Tokens are in
+  `src/styles/global.css`.
+- **Logo:** the University of Oulu symbol with rays appears once per page (the header); the
+  footer uses the wordmark without rays; on the dark homepage menu use
+  `public/brand/unioulu-symbol-white.svg`.
+- **Skip:** eyebrow labels above headings, small decorative accent bars, uppercase labels,
+  routine arrows on links, badges and card trios. Use plain text and middots instead.
+- **Buttons:** `.ts-button` (solid blue), with `.is-light` on dark and `.is-quiet` for the second action.
+- **Copy:** plain B2 English, one short paragraph per section, no invented claims. Avoid
+  gendered pronouns for people unless their pronouns are known.
+- **Homepage:** every section is computed from the content collections in
+  `src/pages/index.astro`, so it updates itself when people or papers change.

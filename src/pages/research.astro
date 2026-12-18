@@ -38,14 +38,12 @@ const current = (await getCollection("people"))
   description="Research topics of the Mourad Oussalah Research Group at CMVS, University of Oulu."
 >
   <PageHeader
-    eyebrow="What we do"
     title="Research"
-    lead="Our work spans language, vision and uncertainty: from large language models and social media analysis to computer vision, remote sensing and data fusion, applied to health, crisis response and the environment. Below is what each researcher is working on now, followed by our research topics with their most recent papers."
+    lead="What each researcher is working on now, then the group's research topics with their latest papers."
   />
   <div class="container-page space-y-16 py-12">
     <section id="current">
-      <div class="mb-3 h-1 w-12 rounded-full bg-accent-500"></div>
-      <h2 class="font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Current research</h2>
+      <h2 class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Current research</h2>
       <p class="mt-3 max-w-3xl text-slate-600">
         What our researchers are working on now, with their latest papers from the group's publication record.
       </p>
@@ -61,7 +59,7 @@ const current = (await getCollection("people"))
                 )}
               </a>
               <div>
-                <a href={`/people/${person.id}`} class="font-serif text-lg text-slate-900 hover:text-primary-700">{person.data.name}</a>
+                <a href={`/people/${person.id}`} class="text-lg text-slate-900 hover:text-primary-700">{person.data.name}</a>
                 <p class="text-sm text-slate-600">{person.data.role}</p>
               </div>
             </div>
@@ -85,7 +83,7 @@ const current = (await getCollection("people"))
             )}
             {total > 0 && (
               <a href={`/publications#${person.id}`} class="mt-auto pt-3 text-sm font-medium text-primary-700 hover:underline">
-                {total === 1 ? "1 paper" : `All ${total} papers`} &rarr;
+                {total === 1 ? "1 paper" : `All ${total} papers`}
               </a>
             )}
           </article>
@@ -96,22 +94,18 @@ const current = (await getCollection("people"))
     {
       groups.map((group) => (
         <section>
-          <div class="mb-3 h-1 w-12 rounded-full bg-accent-500"></div>
-          <h2 class="font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{group.title}</h2>
+          <h2 class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{group.title}</h2>
           <div class="mt-8 space-y-12">
             {group.areas.map((area) => (
               <div id={area.slug} class="scroll-mt-24">
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="font-serif text-2xl font-semibold text-slate-900">{area.label}</h3>
+                  <h3 class="text-2xl font-semibold text-slate-900">{area.label}</h3>
                   {area.total > area.pubs.length && (
                     <a
                       href={`/publications#${area.slug}`}
-                      class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+                      class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-primary-900 hover:underline"
                     >
                       All {area.total}
-                      <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-                        &rarr;
-                      </span>
                     </a>
                   )}
                 </div>

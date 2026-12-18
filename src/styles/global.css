@@ -1,42 +1,41 @@
 @import "tailwindcss";
 
 /*
-  Brand theme — Tailwind v4, CSS-first (@theme).
-  ⚙️  CUSTOMIZE your palette here. Example: an ocean-blue primary + a
-  magenta-pink accent, with serif (Newsreader) headings and Inter body.
-  Light-first; dark-mode tokens are stubbed below but unused by default.
+  Brand theme (Tailwind v4, CSS-first @theme).
+  Colours follow the University of Oulu brand: blue #24408f (primary-700)
+  and pink #ec008c (accent-500, used sparingly). Type is Figtree
+  (SIL Open Font License, see public/fonts/Figtree-OFL.txt), loaded via
+  @fontsource-variable/figtree in BaseLayout.
 */
 @theme {
-  /* ---- Ocean-blue primary (brand) ---- */
-  --color-primary-50: #eef6fc;
-  --color-primary-100: #d6e9f7;
-  --color-primary-200: #aed3ef;
-  --color-primary-300: #79b5e2;
-  --color-primary-400: #4090d1;
-  --color-primary-500: #1f73b8;
-  --color-primary-600: #155e9c;
-  --color-primary-700: #124d80;
-  --color-primary-800: #103f68;
-  --color-primary-900: #0d3252;
-  --color-primary-950: #08213a;
+  --color-primary-50: #f2f4fa;
+  --color-primary-100: #e2e7f3;
+  --color-primary-200: #c5cfe7;
+  --color-primary-300: #9cacd6;
+  --color-primary-400: #6c82bf;
+  --color-primary-500: #4661a8;
+  --color-primary-600: #2f4d9a;
+  --color-primary-700: #24408f;
+  --color-primary-800: #1d3474;
+  --color-primary-900: #182b5d;
+  --color-primary-950: #101c3f;
 
-  /* ---- Brain-motif pink / magenta accent ---- */
-  --color-accent-50: #fdeff8;
-  --color-accent-100: #fbdcef;
-  --color-accent-200: #f6b9df;
-  --color-accent-300: #ef8bc8;
-  --color-accent-400: #e65bad;
-  --color-accent-500: #d6409f;
-  --color-accent-600: #b92d85;
-  --color-accent-700: #97226b;
-  --color-accent-800: #7c1f59;
-  --color-accent-900: #681d4b;
+  --color-accent-50: #fdf0f7;
+  --color-accent-100: #fbd9ec;
+  --color-accent-200: #f8b3d9;
+  --color-accent-300: #f37fbe;
+  --color-accent-400: #ee43a0;
+  --color-accent-500: #ec008c;
+  --color-accent-600: #c70077;
+  --color-accent-700: #a10061;
+  --color-accent-800: #80004d;
+  --color-accent-900: #66003e;
 
-  /* ---- Typography (loaded via @fontsource-variable in BaseLayout) ---- */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-serif: "Newsreader Variable", ui-serif, Georgia, Cambria,
-    "Times New Roman", serif;
+  /* No serif face: headings use Figtree too. Kept as an alias so any
+     leftover font-serif class renders in the same family. */
+  --font-serif: var(--font-sans);
 }
 
 @layer base {
@@ -53,7 +52,9 @@
   h2,
   h3,
   h4 {
-    @apply font-serif text-slate-900;
+    @apply text-slate-900;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -78,4 +79,63 @@
 /* Clamp long author lists to the first 12 (toggle reveals the rest). */
 .authors.clamped .au:nth-child(n + 13) {
   display: none;
+}
+
+/* Primary action button (adapted from the taste-skill solid button; the fill
+   sits on the element itself so contrast checkers see the real surface). */
+.ts-button {
+  --ts-fill: var(--color-primary-700);
+  --ts-label: #ffffff;
+  display: inline-block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 3em;
+  padding: 0.75em min(1.4em, 24px);
+  border-radius: 0.48em;
+  color: var(--ts-label);
+  background-color: var(--ts-fill);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 590;
+  line-height: 1.28;
+  text-align: center;
+  touch-action: manipulation;
+}
+.ts-button.is-light {
+  --ts-fill: #eef1f8;
+  --ts-label: var(--color-primary-950);
+}
+.ts-button.is-quiet {
+  --ts-fill: transparent;
+  --ts-label: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.ts-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ts-button {
+    transition: transform 230ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ts-button:hover {
+    transform: translateY(-1px);
+    --ts-fill: var(--color-primary-800);
+  }
+  .ts-button.is-light:hover {
+    --ts-fill: #ffffff;
+  }
+  .ts-button.is-quiet:hover {
+    --ts-fill: rgb(127 127 127 / 0.08);
+  }
+}
+.ts-button:active {
+  transform: scale(0.98);
+}
+@media (forced-colors: active) {
+  .ts-button {
+    border: 1px solid;
+  }
 }

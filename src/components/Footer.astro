@@ -13,12 +13,12 @@ const linkClass =
   "text-slate-600 hover:text-primary-700 transition-colors";
 ---
 
-<footer class="mt-20 border-t border-slate-200 bg-slate-50">
+<footer class="mt-24 border-t border-slate-200 bg-slate-50">
   <div
     class="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-3"
   >
     <div>
-      <p class="font-serif text-lg text-slate-900">{site.name}</p>
+      <p class="text-lg font-semibold text-slate-900">{site.name}</p>
       <p class="mt-2 text-sm text-slate-600">
         {site.institution} · {site.university}
       </p>
@@ -42,9 +42,7 @@ const linkClass =
     </div>
 
     <div>
-      <h2 class="text-sm font-semibold tracking-wide text-slate-600 uppercase">
-        Contact
-      </h2>
+      <h2 class="text-base font-semibold text-slate-900">Contact</h2>
       <ul class="mt-3 space-y-1 text-sm">
         {site.email && (
           <li>
@@ -65,9 +63,7 @@ const linkClass =
     </div>
 
     <div>
-      <h2 class="text-sm font-semibold tracking-wide text-slate-600 uppercase">
-        Elsewhere
-      </h2>
+      <h2 class="text-base font-semibold text-slate-900">Elsewhere</h2>
       <ul class="mt-3 space-y-1 text-sm">
         {
           socialLinks.map((link) => (
