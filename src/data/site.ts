@@ -58,8 +58,7 @@ export const site: SiteConfig = {
   ],
   mapQuery: "University of Oulu, Pentti Kaiteran katu 1, 90570 Oulu, Finland",
   // Paste the form's share link here once it exists (see docs/profile-form.md).
-  profileFormUrl:
-    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=muScnwFRo0qMdQ1ZNa1lJRdY31hRFa9BnWvlfRxT_0RUMzRMUzFURFBLTTZZT1JWNU1DWk4yTlJNRi4u",
+  profileFormUrl: "",
   social: {
     scholar: "https://scholar.google.com/citations?user=X3E7Aj0AAAAJ&hl=en",
     // twitter: "https://twitter.com/yourhandle",
