@@ -11,7 +11,7 @@ watch the site update at http://localhost:4321 as you go.
 
 ## How this site is structured (so Claude gets it right)
 
-- **Content is Markdown** in `src/content/{people,publications,figures,gallery}/`. Schemas are in
+- **Content is Markdown** in `src/content/{people,publications,figures,gallery,events}/`. Schemas are in
   `src/content.config.ts` — Claude should keep frontmatter valid against them.
 - **Site identity** (name, PI, contact, nav, social) lives in `src/data/site.ts`.
 - **The research taxonomy** (topic/approach tags) is the `areas` enum in `src/content.config.ts`,
@@ -124,6 +124,16 @@ the right to (open-access/CC, or your own author-reuse rights).
 
 > **Prompt:** “Add my photos in `src/assets/gallery/` as gallery entries with captions and dates.”
 Photos get a click-to-zoom lightbox automatically.
+
+## Step 6b — Events (workshops the group organizes)
+
+Each event is one Markdown file in `src/content/events/` (schema in `content.config.ts`). It is
+listed on `/events`, links out to the event's own website (`url`), shows the group's papers
+presented there (`papers:` publication slugs), and appears under "Events organized" on the profile
+of every organizer with a `person:` slug. See `hydroimaging-2026.md` for a full example.
+
+> **Prompt:** "Add an event: [name], [date], [location], part of [conference], website [url],
+> organizers [names + affiliations], keynote [name, talk], our papers there [titles]."
 
 ## Step 7 — Logo & hero (make it yours)
 

@@ -1,5 +1,5 @@
 ---
-title: "HYDRO-DATASET: A MULTI-MODAL OPEN-SOURCE PIPELINE FOR NORDIC HYDROLOGICAL RESEARCH AND FOUNDATION MODEL BENCHMARKING"
+title: "HYDRO-DATASET: A Multi-Modal Open-Source Pipeline for Nordic Hydrological Research and Foundation Model Benchmarking"
 authors:
   - "Demil G"
   - "Islam M"

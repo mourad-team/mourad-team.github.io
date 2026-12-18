@@ -133,4 +133,43 @@ const gallery = defineCollection({
     }),
 });
 
-export const collections = { people, publications, figures, gallery };
+// Events — workshops, special sessions and other events the group organizes.
+// Each event usually has its own website (`url`); this page links to it.
+const events = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/events" }),
+  schema: z.object({
+    title: z.string(),
+    // Short name shown in lists, e.g. "HydroImaging 2026".
+    shortName: z.string().optional(),
+    kind: z.enum(["Workshop", "Special session", "Conference", "Summer school", "Seminar", "Other"]).default("Workshop"),
+    date: z.coerce.date(),
+    endDate: z.coerce.date().optional(),
+    location: z.string(),
+    venue: z.string().optional(),
+    // The conference the event is part of, if any.
+    host: z.object({ name: z.string(), url: z.url().optional() }).optional(),
+    // The event's own website.
+    url: z.url(),
+    summary: z.string(),
+    organizers: z
+      .array(
+        z.object({
+          name: z.string(),
+          affiliation: z.string().optional(),
+          // Slug of a group member, to link their profile and list the event there.
+          person: reference("people").optional(),
+        }),
+      )
+      .default([]),
+    keynotes: z
+      .array(z.object({ name: z.string(), affiliation: z.string().optional(), talk: z.string().optional() }))
+      .default([]),
+    topics: z.array(z.string()).default([]),
+    // The group's own papers presented at the event (publication slugs).
+    papers: z.array(reference("publications")).default([]),
+    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    featured: z.boolean().default(false),
+  }),
+});
+
+export const collections = { people, publications, figures, gallery, events };
