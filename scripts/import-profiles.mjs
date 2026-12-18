@@ -3,6 +3,13 @@
  * Import profile updates from the Microsoft Forms "Team profile" form.
  *
  *   npm run import:profiles -- <responses.xlsx|.csv> [--photos <folder>] [--write]
+ *   npm run import:profiles -- <response.json> --require-identity --strict --write
+ *
+ * The .json form is what the GitHub Action receives from Power Automate when someone
+ * submits the form (see docs/profile-form.md): {"answers": {...}, "email", "submitted",
+ * "photoUrl"}. --require-identity only applies a response when the respondent's
+ * university email matches the profile; --strict exits with code 2 if any response
+ * was skipped, so the automatic run is reported as failed.
  *
  * Without --write it is a dry run: it prints what would change and touches nothing.
  * With --write it updates src/content/people/*.md, crops photos into
@@ -26,6 +33,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { execFileSync } from "node:child_process";
 import { parseDocument } from "yaml";
 import ExcelJS from "exceljs";
@@ -70,12 +78,14 @@ const PHOTO_SIZE = 600;
 
 // ------------------------------------------------------------------ args
 function parseArgs(argv) {
-  const args = { file: null, photos: null, write: false, root: process.cwd() };
+  const args = { file: null, photos: null, write: false, root: process.cwd(), requireIdentity: false, strict: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--write") args.write = true;
     else if (a === "--photos") args.photos = argv[++i];
     else if (a === "--root") args.root = argv[++i];
+    else if (a === "--require-identity") args.requireIdentity = true;
+    else if (a === "--strict") args.strict = true;
     else if (a === "-h" || a === "--help") args.help = true;
     else if (!args.file) args.file = a;
     else throw new Error(`unexpected argument: ${a}`);
@@ -124,10 +134,25 @@ function parseCsv(text) {
   return rows.filter((r) => r.some((x) => x.trim()));
 }
 
+// A Power Automate payload: {"answers": {<question key or title>: value}, "email", "submitted", "photoUrl"}.
+function payloadToTable(payload) {
+  const answers = payload?.answers;
+  if (!answers || typeof answers !== "object") throw new Error('the JSON payload has no "answers" object');
+  const header = [], row = [];
+  for (const [k, v] of Object.entries(answers)) {
+    header.push(COLUMNS[k] ?? k);
+    row.push(v == null ? "" : typeof v === "string" ? v : JSON.stringify(v));
+  }
+  header.push("Email", "Completion time");
+  row.push(payload.email ?? "", payload.submitted ?? "");
+  return [header, row];
+}
+
 async function readTable(file) {
   const ext = path.extname(file).toLowerCase();
+  if (ext === ".json") return payloadToTable(JSON.parse(fs.readFileSync(file, "utf8")));
   if (ext === ".csv") return parseCsv(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
-  if (ext !== ".xlsx") throw new Error(`expected an .xlsx or .csv file, got ${ext || "no extension"}`);
+  if (ext !== ".xlsx") throw new Error(`expected an .xlsx, .csv or .json file, got ${ext || "no extension"}`);
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.readFile(file);
   const ws = wb.worksheets[0];
@@ -197,6 +222,19 @@ function findPerson(people, r) {
   return undefined;
 }
 
+// Does the respondent's university email belong to this person? Every word of the
+// email's local part (getnet.demil -> "getnet", "demil") must appear in the person's
+// name or aliases, or the email must equal the one on the profile.
+function identityMatches(names, profileEmail, email) {
+  const e = String(email || "").trim().toLowerCase();
+  if (!e.includes("@")) return false;
+  if (profileEmail && profileEmail.toLowerCase() === e) return true;
+  const words = norm(e.split("@")[0]).split(" ").filter((w) => w.length > 1);
+  if (!words.length) return false;
+  const have = new Set(names.flatMap((n) => norm(n).split(" ")));
+  return words.every((w) => have.has(w));
+}
+
 function newSlug(name, people) {
   const parts = norm(name).split(" ").filter(Boolean);
   if (parts.length < 2) throw new Error(`"${name}": give first name and surname`);
@@ -231,10 +269,18 @@ function orcidUrl(v) {
 const splitList = (v) => v.split(/[,;·\n]/).map((s) => s.trim()).filter(Boolean);
 
 // ------------------------------------------------------------------ apply one response
-function plan(r, people) {
+function plan(r, people, opts = {}) {
   const changes = [];
   const isNew = /new/i.test(r.kind);
   let person = findPerson(people, r);
+  if (opts.requireIdentity) {
+    const names = person ? [person.doc.get("name"), ...(person.doc.toJS().aliases ?? [])] : [r.fullName];
+    const profileEmail = person?.doc.toJS().links?.email;
+    if (!identityMatches(names, profileEmail, r.email)) {
+      throw new Error(`the respondent's email does not match ${person ? `the profile "${person.doc.get("name")}"` : `the name "${r.fullName}"`}; ` +
+        "people can only create or update their own profile. A maintainer can import it by hand.");
+    }
+  }
   if (isNew && person) changes.push(`note: "${r.fullName}" already has a profile (${person.slug}); updating it instead`);
   if (!isNew && !person) {
     throw new Error(`"${r.fullName}" asked for an update, but no profile has that name. ` +
@@ -341,6 +387,26 @@ function findPhoto(dir, r, slug) {
   return byName.length === 1 ? path.join(dir, byName[0]) : null;
 }
 
+// Download a photo from a OneDrive / SharePoint share link (made by the Power Automate flow).
+const PHOTO_HOSTS = [/\.sharepoint\.com$/i, /^1drv\.ms$/i, /^onedrive\.live\.com$/i];
+async function downloadPhoto(url, dir) {
+  let u;
+  try { u = new URL(url); } catch { throw new Error(`photo link is not a web address: ${url}`); }
+  if (u.protocol !== "https:" || !PHOTO_HOSTS.some((h) => h.test(u.hostname))) {
+    throw new Error(`photo link must be a OneDrive or SharePoint share link, got ${u.hostname}`);
+  }
+  if (/\.sharepoint\.com$/i.test(u.hostname)) u.searchParams.set("download", "1");
+  const res = await fetch(u, { redirect: "follow" });
+  if (!res.ok) throw new Error(`could not download the photo (HTTP ${res.status}); is the share link open to "Anyone"?`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > 15 * 1024 * 1024) throw new Error("the photo is larger than 15 MB");
+  const meta = await sharp(buf).metadata().catch(() => null);
+  if (!meta?.width) throw new Error("the photo link did not return an image (sign-in page instead of the file?)");
+  const file = path.join(dir, `form-photo.${meta.format}`);
+  fs.writeFileSync(file, buf);
+  return file;
+}
+
 // ------------------------------------------------------------------ main
 async function main() {
   const args = parseArgs(process.argv.slice(2));
@@ -354,15 +420,28 @@ async function main() {
 
   const people = loadPeople(peopleDir);
   const responses = toResponses(await readTable(args.file));
+  const photoUrl = path.extname(args.file).toLowerCase() === ".json"
+    ? String(JSON.parse(fs.readFileSync(args.file, "utf8")).photoUrl || "").trim()
+    : "";
 
   const results = new Map(); // slug -> { person, changes, photo }
   const problems = [];
   for (const r of responses) {
     try {
-      const { person, changes } = plan(r, people);
+      const { person, changes } = plan(r, people, args);
       if (person.created && !people.includes(person)) people.push(person);
-      const photo = r.photo || args.photos ? findPhoto(args.photos, r, person.slug) : null;
-      if (r.photo && !photo) {
+      let photo = r.photo || args.photos ? findPhoto(args.photos, r, person.slug) : null;
+      if (!photo && photoUrl) {
+        if (args.write) {
+          // A photo that cannot be fetched should not hold back the text answers.
+          try {
+            photo = await downloadPhoto(photoUrl, fs.mkdtempSync(path.join(os.tmpdir(), "profile-photo-")));
+          } catch (e) {
+            problems.push(`row ${r._row} (${r.fullName}): the profile text was applied, but the photo was not: ${e.message}`);
+          }
+        } else changes.push("photo: will be downloaded from the form's share link with --write");
+      }
+      if (r.photo && !photo && !photoUrl) {
         changes.push(args.photos
           ? `note: photo "${photoNames(r.photo).join(", ")}" not found in ${args.photos}`
           : "note: a photo was uploaded; pass the downloaded folder with --photos to use it");
@@ -389,6 +468,7 @@ async function main() {
     for (const p of problems) console.log(`  ! ${p}`);
   }
 
+  if (args.strict && problems.length) process.exitCode = 2;
   if (!args.write) {
     console.log("\nDry run: nothing was written. Re-run with --write to apply.");
     return;

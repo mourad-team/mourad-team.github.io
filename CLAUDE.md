@@ -61,11 +61,14 @@ to adjust `getGroupedPeople()` in `src/lib/content.ts` — it can derive the sur
 
 ## Step 3b — Team members update their own profiles (Microsoft Forms)
 
-Members fill in the "Team profile" Microsoft Form; a maintainer downloads the responses and runs
+Members fill in the "Team profile" Microsoft Form; the link is shared by email, not on the site
+(keep `profileFormUrl` in `src/data/site.ts` empty). A Power Automate flow sends each response to
+GitHub as a `profile-form-response` repository dispatch, and `.github/workflows/profile-form.yml`
+applies it with `scripts/import-profiles.mjs --require-identity --strict --write`, builds, commits
+and deploys. Without the flow, a maintainer downloads the responses and runs
 `npm run import:profiles -- responses.xlsx --photos <downloaded photo folder>` (dry run), then
-again with `--write`. The form's questions, its settings and the full routine are in
-[docs/profile-form.md](./docs/profile-form.md). Set `profileFormUrl` in `src/data/site.ts` to show
-"Update your profile" links on the site.
+again with `--write`. The form's questions, the flow setup and the manual routine are in
+[docs/profile-form.md](./docs/profile-form.md).
 
 ## Step 4 — Publications
 

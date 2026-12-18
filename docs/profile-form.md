@@ -1,13 +1,18 @@
 # Team profile form (Microsoft Forms)
 
-Team members update their own People page profile through a Microsoft Form. A
-maintainer downloads the answers and runs one command that writes them into the site.
+Team members update their own People page profile through a Microsoft Form. The form link is
+**not published on the website**: send it to the team by email. Each submitted response updates
+the website by itself, a few minutes later.
 
 ```
-member fills in the form ──► Forms keeps the answers (Excel) and photos (OneDrive)
-                                         │
-maintainer downloads both ──► npm run import:profiles ──► review ──► commit & push ──► live
+member submits the form ──► Power Automate flow ──► GitHub Action "Profile form response"
+                                                     │  checks the answers and the sender
+                                                     │  writes src/content/people/<slug>.md
+                                                     └► builds, commits and deploys ──► live
 ```
+
+If the automation is not set up (or for a batch of old responses), the manual import in
+section 2 does the same job from the Excel export.
 
 ## 1. Create the form (once, about 10 minutes)
 
@@ -62,9 +67,9 @@ Then open **Settings** (the "…" menu, then Settings) and set:
   "Show my university email" and to recognise people who type their name differently.
 - **One response per person:** off, so people can send corrections later.
 
-Copy the form's share link and put it in `src/data/site.ts` as `profileFormUrl`. Every profile
-page then shows an "Update your profile" link, and the People page links to the form for new
-members.
+Copy the form's share link and send it to the team by email. Keep `profileFormUrl` in
+`src/data/site.ts` empty so the link stays off the public website (if it is ever set, every
+profile page shows an "Update your profile" link to it).
 
 ## 2. Import the answers (whenever new responses arrive)
 
@@ -102,3 +107,105 @@ person answered several times the latest answer wins.
   never reaches the website. Fix it in Forms (or by hand) and run the import again.
 - New profiles get a web address like `/people/a-virtanen` (first initial and surname) and are
   placed last in their group; change `order:` in the file to move them.
+
+## 3. Automatic updates with Power Automate (once, about 15 minutes)
+
+A Power Automate flow sends every new response to GitHub, where the workflow
+`.github/workflows/profile-form.yml` runs the same importer as section 2 and publishes the
+result. It uses only standard connectors (Microsoft Forms, OneDrive for Business, GitHub), so no
+premium licence is needed.
+
+### What you need
+
+- The form from section 1, owned by your University of Oulu account.
+- A GitHub account with **write access** to `mourad-team/mourad-team.github.io`. The flow acts as
+  this account, so a maintainer's account is the right choice.
+
+### Build the flow
+
+In [make.powerautomate.com](https://make.powerautomate.com), choose **Create › Automated cloud
+flow**, name it "Team profile to website", pick the trigger **When a new response is submitted
+(Microsoft Forms)** and add these steps:
+
+1. **When a new response is submitted**: Form Id = *Team profile*.
+2. **Get response details** (Microsoft Forms): Form Id = *Team profile*, Response Id = *Response Id*
+   from step 1.
+3. **Initialize variable**: Name `photoUrl`, Type *String*, Value empty.
+4. **Condition**: *Photo* (from step 2) **is not equal to** an empty value.
+   In the **True** branch:
+   1. **Create share link** (OneDrive for Business). For *File*, switch to an expression and
+      enter `first(json(<Photo>))?['id']`, where `<Photo>` is the *Photo* answer picked from the
+      dynamic content list. Link type *View*, Link scope *Anyone*.
+   2. **Set variable**: `photoUrl` = *Web URL* from the share link step.
+
+   Leave the **False** branch empty.
+5. **Compose**: paste the template below, then replace each `<...>` placeholder (keep the quotes around it)
+   with the matching answer from the dynamic content list of
+   step 2. Use *Responders' Email* and *Submission time* for the last two fields and the
+   `photoUrl` variable for the photo link.
+
+   ```json
+   {
+     "answers": {
+       "fullName": "<Full name>",
+       "kind": "<Is this a new profile or an update?>",
+       "group": "<Group>",
+       "role": "<Role / job title>",
+       "focus": "<Research focus (one line)>",
+       "bio": "<Short bio>",
+       "interests": "<Research interests>",
+       "aliases": "<Other names you publish under>",
+       "university": "<University of Oulu profile page>",
+       "orcid": "<ORCID iD>",
+       "scholar": "<Google Scholar profile>",
+       "linkedin": "<LinkedIn profile>",
+       "website": "<Personal website>",
+       "twitter": "<X / Twitter profile>",
+       "showEmail": "<Show my university email on the website?>",
+       "photo": "<Photo>"
+     },
+     "email": "<Responders' Email>",
+     "submitted": "<Submission time>",
+     "photoUrl": "<photoUrl variable>"
+   }
+   ```
+
+6. **Create a repository dispatch event** (GitHub). Sign in with the GitHub account above when
+   asked. Repository owner `mourad-team`, Repository name `mourad-team.github.io`, Event type
+   `profile-form-response`, Client payload = *Outputs* of the Compose step.
+
+Save the flow, then submit a test response to the form as yourself (for example, an unchanged
+update of your own profile) and check both sides:
+
+- Power Automate: **My flows › Team profile to website › Run history** shows *Succeeded*.
+- GitHub: the **Actions** tab shows a "Profile form response" run. An unchanged profile ends
+  green with "No changes to the site".
+
+### Things that can go wrong
+
+- **The GitHub step fails with 404 or "Resource not accessible".** The GitHub account has no
+  write access to the repository, or the `mourad-team` organization restricts third-party apps.
+  An organization owner can allow the app under **GitHub › mourad-team › Settings › Third-party
+  access › OAuth app policy**.
+- **The photo step fails, or the run says "the photo was not"**. The university may not allow
+  *Anyone* links. The profile text is still published; download the photo from
+  **OneDrive › Apps › Microsoft Forms › Team profile** and import it by hand (section 2,
+  `--photos`), or ask IT to allow anonymous view links for this folder.
+- **Compose shows the payload as one long string with backslashes.** The template was pasted
+  with a typo, so it was not read as JSON. Paste it again and only replace the placeholders.
+
+### What the workflow does with a response
+
+- It runs `import-profiles.mjs` with `--require-identity`: a response is applied only when the
+  respondent's university email matches the profile (every part of the email's name before
+  the @ appears in the profile's name or its aliases, or it is the email stored on the profile).
+  So people can create and update only their own profile. Anything else is refused, and a
+  maintainer can import it by hand.
+- It builds the site, commits the change to `main` as `github-actions[bot]` with the message
+  "Update profile from the team form: <slug>", and starts the deployment.
+- If part of a response was refused (wrong person, invalid link, unreachable photo), everything
+  valid is still published and the run is marked as failed. GitHub emails a failed run to the
+  account that set up the flow, and the **Apply the response** step of that run explains why.
+- The Actions log is public. It lists the changes made to the profile (which go on the website
+  anyway) but never the respondent's email address, and that email only appears on the website
+  if they chose "Show my university email".

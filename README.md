@@ -54,8 +54,9 @@ The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://t
 All content is plain Markdown, so most updates mean adding or editing a single file:
 
 **Team members:** you can add or update your own profile through the group's Microsoft Form
-(linked from every profile page once it is set up). A maintainer imports the answers with
-`npm run import:profiles`; see [docs/profile-form.md](docs/profile-form.md).
+(the link is sent to the team by email). Each response updates the website automatically
+through a Power Automate flow and the "Profile form response" GitHub Action; see
+[docs/profile-form.md](docs/profile-form.md).
 
 
 | What to change | Where |

@@ -1,0 +1,90 @@
+name: Profile form response
+
+# Runs when the Power Automate flow sends a Microsoft Forms "Team profile" response
+# (a repository_dispatch event of type "profile-form-response"; see docs/profile-form.md).
+# It applies the response with the same importer maintainers run by hand, checks that the
+# site still builds, commits the change to main and starts a deployment.
+on:
+  repository_dispatch:
+    types: [profile-form-response]
+
+permissions:
+  contents: write # commit the updated profile
+  actions: write # start the deploy workflow
+
+# Handle one response at a time so two submissions never race on main.
+concurrency:
+  group: profile-form
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The payload is read from the event file, never pasted into a shell command,
+      # and is not printed (it can contain an email address).
+      - name: Save the form response
+        run: jq '.client_payload' "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/response.json"
+
+      # Exit code 2 means part of the response was refused (wrong person, bad link,
+      # photo not reachable). Whatever was valid is still published; the run is
+      # marked as failed at the end so the problem gets noticed.
+      - name: Apply the response
+        id: apply
+        run: |
+          set +e
+          node scripts/import-profiles.mjs "$RUNNER_TEMP/response.json" --require-identity --strict --write
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+
+      - name: Check the site still builds
+        run: npm run build
+
+      - name: Commit and push
+        id: commit
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard src public)" ]; then
+            echo "No changes to the site."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/people src/assets/people public/illustrations/people
+          slugs=$(git diff --cached --name-only -- src/content/people | xargs -r -n1 basename | sed 's/\.md$//' | paste -sd, - | sed 's/,/, /g')
+          git commit -m "Update profile from the team form: ${slugs:-photo}"
+          pushed=false
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then pushed=true; break; fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != true ]; then echo "::error::Could not push the profile update to main"; exit 1; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with the workflow token do not trigger other workflows,
+      # so start the deployment explicitly.
+      - name: Deploy the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+
+      - name: Report refused answers
+        if: steps.apply.outputs.code == '2'
+        run: |
+          echo "::error::Part of the form response was not applied. See the 'Apply the response' step for the reason."
+          exit 1
