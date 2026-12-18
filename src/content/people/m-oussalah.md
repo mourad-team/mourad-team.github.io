@@ -4,6 +4,7 @@ status: current
 group: Faculty
 role: "Principal Investigator"
 title: "Professor"
+headshot: ../../assets/people/m-oussalah.jpg
 links:
   orcid: https://orcid.org/0000-0002-4422-8723
 order: 1
