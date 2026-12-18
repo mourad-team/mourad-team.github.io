@@ -1,9 +1,9 @@
 ---
 name: "Fahim Istiak"
 status: current
-group: Researchers
+group: "Project Researchers"
 role: "Project Researcher"
-order: 2
+order: 1
 featured: false
 ---
 

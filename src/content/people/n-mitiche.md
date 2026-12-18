@@ -1,9 +1,9 @@
 ---
 name: "Nour Mitiche"
 status: current
-group: Researchers
+group: "Project Researchers"
 role: "Project Researcher"
-order: 3
+order: 2
 featured: false
 ---
 

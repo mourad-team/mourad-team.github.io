@@ -12,10 +12,6 @@ University of Oulu, Finland. The group is led by **Prof. Mourad Oussalah**.
 | :--- | :--- |
 | **Mourad Oussalah** | Professor, Principal Investigator |
 | Mehrdad Rostami | Postdoctoral Researcher |
-| Fahim Istiak | Project Researcher |
-| Nour Mitiche | Project Researcher |
-| Amir Mollazadeh Sardroudi | Research Assistant |
-| Syed Mahim | Research Assistant |
 | Aleka Ayalew | Doctoral Researcher |
 | Rabiul Hasan | Doctoral Researcher |
 | Moinul Islam | Doctoral Researcher |
@@ -23,6 +19,10 @@ University of Oulu, Finland. The group is led by **Prof. Mourad Oussalah**.
 | Vishal Kumar | Doctoral Researcher |
 | Maryam Munawar | Doctoral Researcher |
 | Fuzel Shaik | Doctoral Researcher |
+| Fahim Istiak | Project Researcher |
+| Nour Mitiche | Project Researcher |
+| Amir Mollazadeh Sardroudi | Research Assistant |
+| Syed Mahim | Research Assistant |
 
 Each member has a profile page at `https://mourad-team.github.io/people/<slug>`, where the slug is
 the file name in `src/content/people/` (for example `m-oussalah`).

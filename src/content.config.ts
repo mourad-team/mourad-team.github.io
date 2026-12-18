@@ -20,9 +20,11 @@ const people = defineCollection({
       status: z.enum(["current", "alumni"]),
       group: z.enum([
         "Faculty",
-        "Researchers",
-        "Staff",
+        "Postdoctoral Researchers",
         "Doctoral Researchers",
+        "Project Researchers",
+        "Research Assistants",
+        "Staff",
         "Affiliates",
         "Alumni",
       ]),

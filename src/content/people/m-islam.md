@@ -3,6 +3,8 @@ name: "Moinul Islam"
 status: current
 group: "Doctoral Researchers"
 role: "Doctoral Researcher"
+links:
+  orcid: https://orcid.org/0000-0003-4185-382X
 order: 3
 featured: false
 ---

@@ -80,9 +80,11 @@ export async function getAreaCounts() {
 // Display order of groups within the People page.
 export const GROUP_ORDER = [
   "Faculty",
-  "Researchers",
-  "Staff",
+  "Postdoctoral Researchers",
   "Doctoral Researchers",
+  "Project Researchers",
+  "Research Assistants",
+  "Staff",
   "Affiliates",
   "Alumni",
 ] as const;

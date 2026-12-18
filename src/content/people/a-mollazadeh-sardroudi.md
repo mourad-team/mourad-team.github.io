@@ -1,9 +1,9 @@
 ---
 name: "Amir Mollazadeh Sardroudi"
 status: current
-group: Researchers
+group: "Research Assistants"
 role: "Research Assistant"
-order: 4
+order: 1
 featured: false
 ---
 

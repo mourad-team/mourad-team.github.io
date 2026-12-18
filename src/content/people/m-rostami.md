@@ -1,7 +1,7 @@
 ---
 name: "Mehrdad Rostami"
 status: current
-group: Researchers
+group: "Postdoctoral Researchers"
 role: "Postdoctoral Researcher"
 order: 1
 featured: false

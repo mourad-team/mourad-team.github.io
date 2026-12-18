@@ -39,7 +39,8 @@ Decide 3–6 topics and a couple of method/approach tags for your field.
 ## Step 3 — People
 
 > **Prompt:** “Create `src/content/people/` entries for my lab from this roster: [paste names,
-> roles, groups (Faculty/Researchers/Staff/Doctoral Researchers/Affiliates/Alumni), and a sentence of bio
+> roles, groups (Faculty/Postdoctoral Researchers/Doctoral Researchers/Project Researchers/Research
+> Assistants/Staff/Affiliates/Alumni), and a sentence of bio
 > each]. Use the schema in content.config.ts. I’ll drop headshots into `src/assets/people/` named
 > to match the `headshot:` paths.” Then set the PI in `NON_MENTEE_SLUGS` in `src/lib/content.ts`.
 

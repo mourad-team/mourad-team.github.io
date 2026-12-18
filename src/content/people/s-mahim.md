@@ -1,9 +1,9 @@
 ---
 name: "Syed Mahim"
 status: current
-group: Researchers
+group: "Research Assistants"
 role: "Research Assistant"
-order: 5
+order: 2
 featured: false
 ---
 
