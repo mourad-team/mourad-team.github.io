@@ -32,27 +32,27 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: "Example Laboratory",
-  shortName: "Example Lab",
-  pi: "Jane Doe, PhD",
-  institution: "Your Institution",
-  university: "Your University",
+  name: "Oussalah Research Group", // TODO: confirm the group's official name
+  shortName: "Oussalah Group",
+  pi: "Prof. Mourad Oussalah",
+  institution: "Center for Machine Vision and Signal Analysis (CMVS)",
+  university: "University of Oulu",
   // Your production URL (used for canonical links + sitemap). Set your domain.
-  url: "https://example.com",
+  url: "https://mourad-team.github.io",
   description:
     "One or two sentences describing what your lab studies and why it matters. " +
     "This shows as the homepage lead and the default meta description.",
   email: "lab@example.edu",
   phone: "000-000-0000",
   address: [
-    "Example Laboratory",
-    "Your Department",
-    "123 University Way",
-    "City, ST 00000",
+    "Center for Machine Vision and Signal Analysis (CMVS)",
+    "University of Oulu",
+    "Pentti Kaiteran katu 1",
+    "90570 Oulu, Finland",
   ],
-  mapQuery: "123 University Way, City, ST 00000",
+  mapQuery: "University of Oulu, Pentti Kaiteran katu 1, 90570 Oulu, Finland",
   social: {
-    scholar: "https://scholar.google.com/citations?user=XXXXXXXX&hl=en",
+    // scholar: "https://scholar.google.com/citations?user=XXXXXXXX&hl=en",
     // twitter: "https://twitter.com/yourhandle",
     // github: "https://github.com/yourorg",
   },
