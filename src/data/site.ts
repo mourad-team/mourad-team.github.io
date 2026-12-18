@@ -25,6 +25,9 @@ export interface SiteConfig {
   phone: string;
   address: string[];
   mapQuery: string;
+  // Share link of the Microsoft Forms "Team profile" form (docs/profile-form.md).
+  // When set, profile pages show an "Update your profile" link.
+  profileFormUrl?: string;
   social: {
     scholar?: string;
     twitter?: string;
@@ -54,6 +57,8 @@ export const site: SiteConfig = {
     "90570 Oulu, Finland",
   ],
   mapQuery: "University of Oulu, Pentti Kaiteran katu 1, 90570 Oulu, Finland",
+  // Paste the form's share link here once it exists (see docs/profile-form.md).
+  profileFormUrl: "",
   social: {
     scholar: "https://scholar.google.com/citations?user=X3E7Aj0AAAAJ&hl=en",
     // twitter: "https://twitter.com/yourhandle",

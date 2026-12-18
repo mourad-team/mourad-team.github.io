@@ -59,6 +59,14 @@ publication/figure slug, rename those to match.
 surname instead (handy for a long Alumni list, so you never renumber when someone joins), ask Claude
 to adjust `getGroupedPeople()` in `src/lib/content.ts` — it can derive the surname from the slug.
 
+## Step 3b — Team members update their own profiles (Microsoft Forms)
+
+Members fill in the "Team profile" Microsoft Form; a maintainer downloads the responses and runs
+`npm run import:profiles -- responses.xlsx --photos <downloaded photo folder>` (dry run), then
+again with `--write`. The form's questions, its settings and the full routine are in
+[docs/profile-form.md](./docs/profile-form.md). Set `profileFormUrl` in `src/data/site.ts` to show
+"Update your profile" links on the site.
+
 ## Step 4 — Publications
 
 Two options:

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "./BaseLayout.astro";
+import { site } from "../data/site";
 import type { Person } from "../lib/content";
 
 interface Props {
@@ -128,6 +129,12 @@ const ICONS: Record<LinkType, { d: string; color?: string }> = {
   <div class="container-page py-12">
     <div class="max-w-3xl">
       <slot />
+      {site.profileFormUrl && (
+        <p class="mt-12 border-t border-slate-200 pt-4 text-sm text-slate-500">
+          Is this your profile?
+          <a href={site.profileFormUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-primary-700 hover:underline">Update it with the team form &rarr;</a>
+        </p>
+      )}
     </div>
   </div>
 </BaseLayout>

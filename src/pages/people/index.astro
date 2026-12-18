@@ -4,6 +4,7 @@ import PageHeader from "../../components/PageHeader.astro";
 import PersonGroup from "../../components/PersonGroup.astro";
 import { getGroupedPeople } from "../../lib/content";
 import { existsSync } from "node:fs";
+import { site } from "../../data/site";
 
 const groups = await getGroupedPeople();
 
@@ -31,5 +32,11 @@ const team = pic("team");
       </div>
     )}
     {groups.map((g) => <PersonGroup title={g.group} people={g.people} illustration={pic(slug(g.group))} />)}
+    {site.profileFormUrl && (
+      <p class="mt-4 text-sm text-slate-500">
+        New to the group, or something out of date?
+        <a href={site.profileFormUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-primary-700 hover:underline">Add or update your profile with the team form &rarr;</a>
+      </p>
+    )}
   </div>
 </BaseLayout>

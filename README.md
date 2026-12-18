@@ -53,6 +53,11 @@ Pentti Kaiteran katu 1
 The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 All content is plain Markdown, so most updates mean adding or editing a single file:
 
+**Team members:** you can add or update your own profile through the group's Microsoft Form
+(linked from every profile page once it is set up). A maintainer imports the answers with
+`npm run import:profiles`; see [docs/profile-form.md](docs/profile-form.md).
+
+
 | What to change | Where |
 | :--- | :--- |
 | Group name, PI, contact details, navigation | `src/data/site.ts` |
