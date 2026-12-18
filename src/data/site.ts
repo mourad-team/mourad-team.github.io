@@ -14,10 +14,14 @@ export interface NavItem {
 export interface SiteConfig {
   name: string;
   shortName: string;
+  // One line under the name in the logo lockup on the homepage.
+  tagline: string;
   pi: string;
   institution: string;
   // Web page of the institution (linked in the footer).
   institutionUrl?: string;
+  // Short form used in the logo lockup ("CMVS · University of Oulu").
+  institutionShort: string;
   university: string;
   url: string;
   description: string;
@@ -39,9 +43,11 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   name: "Mourad Oussalah Research Group",
   shortName: "Oussalah Group",
+  tagline: "Trustworthy AI for language, images and sensor data",
   pi: "Prof. Mourad Oussalah",
   institution: "Centre for Machine Vision and Signal Analysis (CMVS)",
   institutionUrl: "https://www.oulu.fi/en/research-groups/centre-for-machine-vision-and-signal-analysis",
+  institutionShort: "CMVS",
   university: "University of Oulu",
   // Your production URL (used for canonical links + sitemap). Set your domain.
   url: "https://mourad-team.github.io",

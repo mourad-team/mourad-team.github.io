@@ -12,12 +12,14 @@
     "astro": "astro",
     "enrich:orcid": "node scripts/enrich-orcid.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "import:profiles": "node scripts/import-profiles.mjs"
+    "import:profiles": "node scripts/import-profiles.mjs",
+    "brand:icons": "node scripts/brand/make-icons.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/newsreader": "^5.2.10",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^6.4.3",
     "tailwindcss": "^4.3.0",

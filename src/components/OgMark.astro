@@ -1,0 +1,37 @@
+---
+// The group's "OG" mark: two overlapping rings (an O and a G) whose shared lens
+// stands for fusing language, images and sensor data. Geometry is fixed; only
+// the colours change per variant. Brand files: public/brand/ (see CLAUDE.md).
+interface Props {
+  class?: string;
+  /** colour (default), reversed (on navy), mono (single ink) */
+  variant?: "color" | "reversed" | "mono";
+  /** Accessible name; leave empty when the mark sits next to the group name. */
+  label?: string;
+}
+const { class: cls = "", variant = "color", label = "" } = Astro.props;
+const palette = {
+  color: { o: "#0b2a4a", g: "#155e9c", lens: "#2fb3c2" },
+  reversed: { o: "#ffffff", g: "#8fc3ee", lens: "#2fb3c2" },
+  mono: { o: "#141414", g: "#141414", lens: "#9aa6b2" },
+}[variant];
+---
+
+<svg
+  viewBox="8 4 104 72"
+  class={cls}
+  role={label ? "img" : undefined}
+  aria-label={label || undefined}
+  aria-hidden={label ? undefined : "true"}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path d="M60 17A28 28 0 0 1 60 63A28 28 0 0 1 60 17Z" fill={palette.lens} />
+  <circle cx="44" cy="40" r="28" fill="none" stroke={palette.o} stroke-width="9" />
+  <path
+    d="M95.8 20.2A28 28 0 1 0 104 40H81"
+    fill="none"
+    stroke={palette.g}
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+</svg>

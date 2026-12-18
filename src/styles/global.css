@@ -19,6 +19,9 @@
   --color-primary-800: #103f68;
   --color-primary-900: #0d3252;
   --color-primary-950: #08213a;
+  /* Logo colours (OG mark): navy O and wordmark, teal lens. */
+  --color-brand-navy: #0b2a4a;
+  --color-brand-lens: #2fb3c2;
 
   /* ---- Brain-motif pink / magenta accent ---- */
   --color-accent-50: #fdeff8;
@@ -37,6 +40,8 @@
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-serif: "Newsreader Variable", ui-serif, Georgia, Cambria,
     "Times New Roman", serif;
+  /* Logo wordmark only ("Oussalah Group"); body text keeps Inter + Newsreader. */
+  --font-brand: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {

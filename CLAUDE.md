@@ -156,8 +156,16 @@ their Current research card. See `diwa.md` (Digital Waters Flagship) for a full 
 
 ## Step 7 — Logo & hero (make it yours)
 
-The favicon in `public/` is a neutral placeholder, and `src/components/PipelineHero.astro` is an
-**example** custom hero (the original lab’s) that the homepage does *not* use by default.
+**The group's logo is the "OG" mark**: two overlapping rings (an O and a G) whose teal lens stands
+for fusing language, images and sensor data. It is `src/components/OgMark.astro` (variants:
+`color`, `reversed`, `mono`), shown in the header next to "Oussalah Group" and as the large lockup
+at the top of the homepage (name, `tagline` and `institutionShort` from `src/data/site.ts`). The
+wordmark uses Space Grotesk (`font-brand`); the rest of the site keeps Inter and Newsreader.
+`npm run brand:icons` (`scripts/brand/make-icons.mjs`) regenerates the favicons, home-screen icons,
+the 1200 × 630 link-preview image `public/og-image.png` and the brand files in `public/brand/`
+from the same geometry; after changing the icons, bump the `?v=` on the icon links in
+`src/components/SEO.astro`. `src/components/PipelineHero.astro` is an **example** custom hero (the
+original lab’s) that the homepage does *not* use.
 
 > **Prompt:** “Design a simple SVG logo for my lab themed around ___, on a [color] tile; output
 > `public/favicon.svg` and regenerate `favicon.ico` + the PNG icon set.” and/or
