@@ -34,8 +34,8 @@ const chip =
 
 const filters = [
   { key: "all", label: "All" },
-  { key: "mentee", label: "Led by a member" },
-  { key: "pi", label: "Oussalah first or last author" },
+  { key: "mentee", label: "Mentee-led" },
+  { key: "pi", label: "PI first/senior" },
   { key: "collaboration", label: "Collaboration" },
   { key: "openaccess", label: "Open access" },
 ];
@@ -43,11 +43,12 @@ const filters = [
 
 <BaseLayout
   title="Publications"
-  description="Publications of the Mourad Oussalah Research Group. Filter by person, topic or type, and sort by date or citations."
+  description="Peer-reviewed publications from the lab. Filter by role or research area, sort by date or citations."
 >
   <PageHeader
+    eyebrow="Research output"
     title="Publications"
-    lead="Every paper in Prof. Mourad Oussalah's Google Scholar record. Filter by person, topic or type, and sort by date or citations."
+    lead="The full publication record of Prof. Mourad Oussalah and the group. Filter by team member, role or research area, and sort by date or citation count; citation counts are from Google Scholar."
   />
   <div class="container-page py-12">
     <div class="mb-8 space-y-3">
@@ -76,7 +77,7 @@ const filters = [
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <span class="mr-1 text-sm font-semibold text-slate-700">Area</span>
+          <span class="mr-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">Area</span>
         <button class={chip} data-area="all" data-active>All areas</button>
         {
           areaChips.map((slug) => (
@@ -89,7 +90,7 @@ const filters = [
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <span class="mr-1 text-sm font-semibold text-slate-700">People</span>
+          <span class="mr-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">People</span>
           <button class={chip} data-person="all" data-active>Everyone</button>
           {
             members.map((m) => (

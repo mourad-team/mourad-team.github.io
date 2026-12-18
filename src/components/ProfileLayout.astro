@@ -61,11 +61,11 @@ const ICONS: Record<LinkType, { d: string; color?: string }> = {
 ---
 
 <BaseLayout title={name} description={`${role} — ${name}`}>
-  <header class="border-b border-slate-200 bg-white">
+  <header class="bg-gradient-to-b from-primary-50 to-white">
     <div class="container-page py-10">
       <a
         href="/people"
-        class="group inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-primary-900 hover:underline"
+        class="group inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
       >
         <span class="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">&larr;</span>
         All people
@@ -90,7 +90,7 @@ const ICONS: Record<LinkType, { d: string; color?: string }> = {
         </div>
 
         <div>
-          <h1 class="text-3xl text-slate-900 sm:text-4xl">{name}</h1>
+          <h1 class="font-serif text-3xl text-slate-900 sm:text-4xl">{name}</h1>
           <p class="mt-1 text-lg text-primary-700">{role}</p>
           {title && <p class="mt-1 max-w-2xl text-slate-600">{title}</p>}
           {

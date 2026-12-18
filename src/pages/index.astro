@@ -6,685 +6,262 @@ import { getCollection } from "astro:content";
 import {
   getConfirmedFigures,
   getPublications,
-  menteeMatcher,
-  personKeys,
-  authorIsAnyKey,
-  publicationsForPerson,
-  GROUP_ORDER,
-  PI_SLUG,
-  type AreaSlug,
+  featuredMatcher,
+  featuredSorter,
 } from "../lib/content";
+import PubList from "../components/PubList.astro";
 import teamPhoto from "../assets/gallery/team-dinner.jpg";
 
-// ---------------------------------------------------------------------------
-// Data. Everything on this page is computed from the content collections at
-// build time, so it stays in step when people or papers are added.
-// ---------------------------------------------------------------------------
-const people = await getCollection("people");
-const pubs = await getPublications(); // newest first
 const figures = await getConfirmedFigures();
 
-const isMember = menteeMatcher(people); // current non-PI members
-const memberKeys = people
-  .filter((p) => p.data.status === "current")
-  .map((p) => ({ person: p, keys: personKeys(p) }));
-const memberFor = (author: string) =>
-  memberKeys.find((m) => authorIsAnyKey(author, m.keys))?.person;
-
-// 1. Opening: the three newest papers with a current group member on them.
-const latest = pubs.filter((p) => p.data.authors.some(isMember)).slice(0, 3);
-
-// 2. Record: papers per year.
-const years = pubs.map((p) => p.data.year);
-const firstYear = Math.min(...years);
-// Papers dated after the build year are forthcoming issues: they are counted
-// in the totals but left off the chart, with a note, so the last bar is not
-// misread as a drop.
-const thisYear = new Date().getFullYear();
-const lastYear = Math.min(Math.max(...years), thisYear);
-const forthcoming = years.filter((y) => y > thisYear).length;
-const perYear = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => {
-  const year = firstYear + i;
-  return { year, count: years.filter((y) => y === year).length };
-});
-const RECENT_FROM = 2020;
-const recentCount = years.filter((y) => y >= RECENT_FROM).length;
-const peakCount = Math.max(...perYear.map((d) => d.count));
-const yMax = Math.ceil(peakCount / 10) * 10;
-
-// Chart geometry (SVG user units; the SVG scales to its container).
-const CW = 720, CH = 260, PAD = { l: 36, r: 8, t: 12, b: 28 };
-const plotW = CW - PAD.l - PAD.r;
-const plotH = CH - PAD.t - PAD.b;
-const step = plotW / perYear.length;
-const barW = Math.max(2, step * 0.72);
-const yAt = (v: number) => PAD.t + plotH - (v / yMax) * plotH;
-const yTicks = Array.from({ length: yMax / 10 + 1 }, (_, i) => i * 10);
-const xTicks = perYear.filter((d) => d.year % 5 === 0);
-
-// 3 + 4. Topics: short names, totals, and the share of papers per period.
-const SHORT: Partial<Record<AreaSlug, string>> = {
-  nlp: "Language and LLMs",
-  health: "Health and wellbeing",
-  vision: "Vision and remote sensing",
-  fusion: "Data fusion and uncertainty",
-  environment: "Environment and crisis",
-  social: "Social media and online harms",
-  recsys: "Recommender systems",
-  learning: "Machine learning",
-};
-const TOPICS = Object.keys(SHORT) as AreaSlug[];
-const EARLY = { from: firstYear, to: 2009 };
-const early = pubs.filter((p) => p.data.year <= EARLY.to);
-const recent = pubs.filter((p) => p.data.year >= RECENT_FROM);
-const share = (set: typeof pubs, slug: AreaSlug) =>
-  set.length ? Math.round((100 * set.filter((p) => p.data.areas.includes(slug)).length) / set.length) : 0;
-const topics = TOPICS.map((slug) => ({
-  slug,
-  label: SHORT[slug]!,
-  total: pubs.filter((p) => p.data.areas.includes(slug)).length,
-  recentTotal: recent.filter((p) => p.data.areas.includes(slug)).length,
-  then: share(early, slug),
-  now: share(recent, slug),
-}))
-  // Order by recent activity: what the group works on most now comes first.
-  .sort((a, b) => b.recentTotal - a.recentTotal);
-const fusion = topics.find((t) => t.slug === "fusion")!;
-const health = topics.find((t) => t.slug === "health")!;
-
-// 5. Current research: one line per current member with a focus.
-const byGroup = (a: (typeof people)[number], b: (typeof people)[number]) =>
-  GROUP_ORDER.indexOf(a.data.group) - GROUP_ORDER.indexOf(b.data.group) ||
-  a.data.order - b.data.order;
-const current = people
-  .filter((p) => p.id !== PI_SLUG && p.data.status === "current" && p.data.focus)
-  .sort(byGroup);
-
-// 6. People: the PI, then everyone else who is current.
-const pi = people.find((p) => p.id === PI_SLUG);
-const team = people.filter((p) => p.id !== PI_SLUG && p.data.status === "current").sort(byGroup);
-const initials = (name: string) =>
-  name.split(/\s+/).map((t) => t[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
-const piPaperCount = pi ? publicationsForPerson(pi, pubs).length : pubs.length;
-
-// 7. Most cited papers (Google Scholar counts stored on each paper).
-const cited = [...pubs]
-  .filter((p) => (p.data.citations ?? 0) > 0)
-  .sort((a, b) => (b.data.citations ?? 0) - (a.data.citations ?? 0))
+const people = await getCollection("people");
+const pubs = await getPublications();
+// Featured = mentee-led or PI first/senior (>=2019), prioritized mentee-led
+// first then most recent.
+const recent = pubs
+  .filter(featuredMatcher(people))
+  .sort(featuredSorter(people))
   .slice(0, 5);
-const [topPaper, ...nextCited] = cited;
 
-const pubHref = (p: (typeof pubs)[number]) => p.data.url ?? p.data.scholarUrl;
-const fmt = (n: number) => n.toLocaleString("en-GB");
+// "From our work" strip: the most-prominent (lowest-order) figure from each of
+// the top three papers, so the strip showcases range rather than repeating one
+// article. Each figure carries its paper's title + journal as the caption.
+const pubById = new Map(pubs.map((p) => [p.id, p]));
+type StripItem = {
+  figure: (typeof figures)[number];
+  paper: (typeof pubs)[number] | undefined;
+};
+const strip: StripItem[] = [];
+const seenPapers = new Set<string>();
+for (const f of figures) {
+  const pid = f.data.paper.id;
+  if (seenPapers.has(pid)) continue;
+  seenPapers.add(pid);
+  strip.push({ figure: f, paper: pubById.get(pid) });
+  if (strip.length === 3) break;
+}
+
+// Homepage "Research areas" cards, one per research topic (deep-link into /research).
+const themes = [
+  {
+    title: "Natural language processing & LLMs",
+    href: "/research#nlp",
+    body: "Summarization, semantic similarity and large language models, with a focus on factual consistency and explainability.",
+  },
+  {
+    title: "Social media & online harms",
+    href: "/research#social",
+    body: "Detecting hate speech, abusive language and misinformation, and tracking public response to crises.",
+  },
+  {
+    title: "AI for health & wellbeing",
+    href: "/research#health",
+    body: "Trustworthy AI for clinical text, medical imaging, mental health and wearable digital phenotyping.",
+  },
+  {
+    title: "Computer vision & remote sensing",
+    href: "/research#vision",
+    body: "Tracking, segmentation and image forensics, and satellite and SAR imagery for environmental monitoring.",
+  },
+  {
+    title: "Environment, water & crisis informatics",
+    href: "/research#environment",
+    body: "Snow and hydrology monitoring, water quality, crisis communication and resilient smart cities.",
+  },
+  {
+    title: "Recommender systems & personalization",
+    href: "/research#recsys",
+    body: "Explainable, health- and sustainability-aware recommendation and conversational AI for behaviour change.",
+  },
+  {
+    title: "Data fusion & uncertainty reasoning",
+    href: "/research#fusion",
+    body: "Possibility theory, fuzzy sets, evidence theory and multi-sensor fusion for tracking and robotics.",
+  },
+  {
+    title: "Machine learning & data mining",
+    href: "/research#learning",
+    body: "Classical and deep learning, graph methods and ensembles that run through the group's work.",
+  },
+];
 ---
 
-<BaseLayout navVariant="dispatch">
-  <!-- 1. Opening: lead photo, the group's name, latest papers down the side -->
-  <section class="dispatch" aria-labelledby="home-title">
-    <figure class="work">
-      <a href="/lab-life" class="block overflow-hidden rounded-lg">
-        <Image
-          src={teamPhoto}
-          alt="Members of the Mourad Oussalah Research Group at a team dinner"
-          widths={[480, 800]}
-          sizes="(min-width: 761px) 55vw, 92vw"
-          loading="eager"
-          class="lead-img"
-        />
-      </a>
-    </figure>
-
-    <h1 id="home-title" class="title">{site.name}</h1>
-
-    <div class="context">
-      <p>
-        We build AI that reads text, images and sensor data, and we apply it to
-        health, crisis response and the environment. The group is part of
-        <a href="https://www.oulu.fi/en/university/faculties-and-units/faculty-information-technology-and-electrical-engineering/center-machine-vision-and-signal-analysis" class="underline underline-offset-2 hover:text-white">CMVS</a>
-        at the University of Oulu, Finland.
-      </p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a class="ts-button is-light" href="/publications">Browse publications</a>
-        <a class="ts-button is-quiet" href="/people">Meet the people</a>
+<BaseLayout>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-primary-50 to-white">
+    <div class="container-page py-16 sm:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-sm font-semibold tracking-wide text-accent-600 uppercase">
+          {site.institution} · {site.university}
+        </p>
+        <h1
+          class="mt-4 text-4xl leading-tight font-semibold text-slate-900 sm:text-5xl"
+        >
+          {site.name}
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600">{site.description}</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href="/research"
+            class="rounded-md bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-800"
+            >Explore our research</a
+          >
+          <a
+            href="/people"
+            class="rounded-md border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+            >Meet the team</a
+          >
+        </div>
       </div>
+      {/* Want a custom illustrated hero? src/components/PipelineHero.astro is a
+          worked example (the Cohen Lab's bedside-to-bedside pipeline). Drop it in
+          here, or ask Claude to generate an SVG hero motif for your own field. */}
     </div>
-
-    <aside class="other" aria-labelledby="latest-title">
-      <h2 id="latest-title" class="text-lg font-semibold text-white">Latest papers</h2>
-      <ol class="mt-4 space-y-6">
-        {latest.map((p) => {
-          const href = pubHref(p);
-          const names = p.data.authors
-            .map((a) => memberFor(a))
-            .filter((m, i, arr) => m && arr.indexOf(m) === i)
-            .map((m) => m!.data.name);
-          return (
-            <li class="border-t border-white/15 pt-4">
-              <h3 class="text-base leading-snug font-semibold text-white">
-                {href ? <a href={href} class="hover:underline">{p.data.title}</a> : p.data.title}
-              </h3>
-              <p class="mt-1.5 text-sm text-[#eef1f8]/75">
-                {names.length > 0 && `${names.join(", ")}. `}{p.data.journal ? `${p.data.journal}, ` : ""}{p.data.year}
-              </p>
-            </li>
-          );
-        })}
-      </ol>
-    </aside>
   </section>
 
-  <div class="flow">
-    <!-- 2. The record: papers per year -->
-    <section class="piece record" aria-labelledby="record-title">
-      <div class="context">
-        <h2 id="record-title" class="heading">{fmt(pubs.length)} papers since {firstYear}</h2>
-        <p class="mt-5 text-lg text-slate-600">
-          Almost half of them, {recentCount}, have come out since {RECENT_FROM}, as the group
-          has grown. The busiest year so far had {peakCount} papers.
-        </p>
-        <p class="mt-4 text-sm text-slate-500">
-          Papers per year from Prof. Oussalah's Google Scholar record.
-          {forthcoming > 0 && ` ${forthcoming} ${forthcoming === 1 ? "paper is" : "papers are"} already dated ${thisYear + 1} and not shown in the chart.`}
-        </p>
-      </div>
-      <figure class="work">
-        <svg viewBox={`0 0 ${CW} ${CH}`} class="h-auto w-full" role="img" aria-labelledby="chart-year-title">
-          <title id="chart-year-title">Bar chart of papers per year, {firstYear} to {lastYear}. {recentCount} of {pubs.length} papers are from {RECENT_FROM} or later.</title>
-          {yTicks.map((t) => (
-            <g>
-              <line x1={PAD.l} x2={CW - PAD.r} y1={yAt(t)} y2={yAt(t)} stroke="#e2e8f0" stroke-width="1" />
-              <text x={PAD.l - 8} y={yAt(t) + 4} text-anchor="end" font-size="11" fill="#64748b">{t}</text>
-            </g>
-          ))}
-          {perYear.map((d, i) => (
-            <rect
-              x={PAD.l + i * step + (step - barW) / 2}
-              y={yAt(d.count)}
-              width={barW}
-              height={Math.max(0, PAD.t + plotH - yAt(d.count))}
-              rx="1.5"
-              fill={d.year >= RECENT_FROM ? "#24408f" : "#9cacd6"}
+  <!-- Featured figures strip -->
+  {
+    strip.length > 0 && (
+      <section class="border-y border-slate-200 bg-slate-50">
+        <div class="container-page py-14">
+          <div class="mb-7 flex items-end justify-between gap-4">
+            <div>
+              <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500" />
+              <h2 class="font-serif text-2xl text-slate-900">From our work</h2>
+            </div>
+            <a
+              href="/figures"
+              class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
             >
-              <title>{d.year}: {d.count} {d.count === 1 ? "paper" : "papers"}</title>
-            </rect>
-          ))}
-          {xTicks.map((d) => {
-            const i = d.year - firstYear;
-            return (
-              <text x={PAD.l + i * step + step / 2} y={CH - 8} text-anchor="middle" font-size="11" fill="#64748b">{d.year}</text>
-            );
-          })}
-        </svg>
-        <figcaption class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">
-          <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm bg-primary-300" aria-hidden="true"></span>Before {RECENT_FROM}</span>
-          <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm bg-primary-700" aria-hidden="true"></span>{RECENT_FROM} onwards</span>
-        </figcaption>
-      </figure>
-    </section>
-
-    <!-- 3. What we work on: topic names at large size -->
-    <section class="piece topics" aria-labelledby="topics-title">
-      <h2 id="topics-title" class="heading">What we work on</h2>
-      <ul class="records">
-        {topics.map((t) => (
-          <li>
-            <a href={`/research#${t.slug}`} class="topic-link">
-              <span class="topic-name">{t.label}</span>
-              <span class="topic-count">{t.total} papers</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="context text-sm text-slate-500">
-        Ordered by the number of papers since {RECENT_FROM}. A paper can belong to more than one topic.
-      </p>
-    </section>
-
-    <!-- 4. How the work has shifted: two periods on one axis -->
-    <section class="piece shift" aria-labelledby="shift-title">
-      <div class="context">
-        <h2 id="shift-title" class="heading">How the work has shifted</h2>
-        <p class="mt-5 text-lg text-slate-600">
-          Data fusion and uncertainty were in {fusion.then}% of papers up to {EARLY.to}
-          and {fusion.now}% since {RECENT_FROM}. Health went from {health.then}% to {health.now}%.
-        </p>
-        <p class="mt-4 text-sm text-slate-500">
-          Share of papers in each topic: {early.length} papers from {EARLY.from} to {EARLY.to}
-          and {recent.length} from {RECENT_FROM} on. Topics are assigned from words in
-          each paper's title, so the figures are approximate.
-        </p>
-      </div>
-      <figure class="work">
-        <div class="mb-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600" aria-hidden="true">
-          <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm bg-primary-300"></span>{EARLY.from} to {EARLY.to}</span>
-          <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-sm bg-primary-700"></span>{RECENT_FROM} onwards</span>
-        </div>
-        <table class="w-full text-sm">
-          <caption class="sr-only">Share of papers per topic, {EARLY.from} to {EARLY.to} compared with {RECENT_FROM} onwards</caption>
-          <thead class="sr-only">
-            <tr><th scope="col">Topic</th><th scope="col">{EARLY.from} to {EARLY.to}</th><th scope="col">{RECENT_FROM} onwards</th></tr>
-          </thead>
-          <tbody>
-            {topics.map((t) => (
-              <tr class="shift-row">
-                <th scope="row" class="text-left font-medium text-slate-800">{t.label}</th>
-                <td class="bar-line">
-                  <span class="bar bg-primary-300" style={`width:${t.then}%`}></span>
-                  <span class="bar-val">{t.then}%</span>
-                </td>
-                <td class="bar-line">
-                  <span class="bar bg-primary-700" style={`width:${t.now}%`}></span>
-                  <span class="bar-val font-semibold text-slate-900">{t.now}%</span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </figure>
-    </section>
-
-    <!-- 5. Current research: one line per researcher -->
-    <section class="piece current" aria-labelledby="current-title">
-      <h2 id="current-title" class="heading">What each of us is working on</h2>
-      <ul class="records divide-y divide-slate-200 border-y border-slate-200">
-        {current.map((p) => (
-          <li class="current-row">
-            <a href={`/people/${p.id}`} class="font-semibold text-slate-900 hover:text-primary-700 hover:underline">{p.data.name}</a>
-            <span class="text-sm text-slate-500">{p.data.role}</span>
-            <span class="text-slate-700">{p.data.focus}</span>
-          </li>
-        ))}
-      </ul>
-      <div class="action">
-        <a href="/research#current" class="font-medium text-primary-700 underline underline-offset-4 hover:text-primary-900">See their latest papers on the Research page</a>
-      </div>
-    </section>
-
-    <!-- 6. People: the PI large, everyone else small -->
-    {pi && (
-      <section class="piece people" aria-labelledby="people-title">
-        <figure class="work">
-          {pi.data.headshot && (
-            <Image src={pi.data.headshot} alt={pi.data.name} widths={[360, 600]} sizes="(min-width: 761px) 30vw, 70vw" class="w-full rounded-lg object-cover" />
-          )}
-          <figcaption class="mt-3 text-slate-700">
-            <a href={`/people/${pi.id}`} class="font-semibold text-slate-900 hover:underline">{pi.data.name}</a>
-            leads the group as a professor at CMVS, and is an author on {piPaperCount === pubs.length ? "all " : ""}{piPaperCount} of the papers listed here.
-          </figcaption>
-        </figure>
-        <div class="context">
-          <h2 id="people-title" class="heading">The people</h2>
-          <p class="mt-5 text-lg text-slate-600">
-            {team.length} researchers work with Prof. Oussalah: postdoctoral and doctoral
-            researchers, project researchers and research assistants.
-          </p>
-        </div>
-        <ul class="other">
-          {team.map((p) => (
-            <li>
-              <a href={`/people/${p.id}`} class="group flex items-center gap-3">
-                <span class="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-primary-100 ring-1 ring-slate-200">
-                  {p.data.headshot ? (
-                    <Image src={p.data.headshot} alt="" width={96} height={96} class="h-full w-full object-cover" />
-                  ) : (
-                    <span class="flex h-full w-full items-center justify-center text-sm font-semibold text-primary-800">{initials(p.data.name)}</span>
-                  )}
-                </span>
-                <span class="min-w-0">
-                  <span class="block font-medium text-slate-900 group-hover:text-primary-700 group-hover:underline">{p.data.name}</span>
-                  <span class="block text-sm text-slate-500">{p.data.role}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div class="action">
-          <a class="ts-button" href="/people">Meet the people</a>
-        </div>
-      </section>
-    )}
-
-    <!-- 7. Most cited: one paper in full, the next four as a list -->
-    {topPaper && (
-      <section class="piece cited" aria-labelledby="cited-title">
-        <h2 id="cited-title" class="heading">Most cited</h2>
-        <article class="work rounded-lg border border-slate-300 p-6 sm:p-9">
-          <h3 class="text-2xl leading-tight font-[620] text-slate-950 sm:text-3xl">
-            {pubHref(topPaper) ? <a href={pubHref(topPaper)} class="hover:underline">{topPaper.data.title}</a> : topPaper.data.title}
-          </h3>
-          <p class="mt-3 text-sm text-slate-500">
-            {topPaper.data.journal ? `${topPaper.data.journal}, ` : ""}{topPaper.data.year}
-          </p>
-          <p class="mt-4 text-slate-600">
-            {topPaper.data.authors.map((a, i) => (
-              <>
-                <span class:list={[memberFor(a) && "font-semibold text-slate-900"]}>{a}</span>{i < topPaper.data.authors.length - 1 ? ", " : ""}
-              </>
-            ))}
-          </p>
-          <p class="mt-5 text-lg font-semibold text-primary-700">
-            Cited {fmt(topPaper.data.citations ?? 0)} times on Google Scholar
-          </p>
-        </article>
-        <ol class="records divide-y divide-slate-200 border-y border-slate-200">
-          {nextCited.map((p) => (
-            <li class="flex items-baseline justify-between gap-6 py-4">
-              <span>
-                {pubHref(p) ? <a href={pubHref(p)} class="font-medium text-slate-900 hover:text-primary-700 hover:underline">{p.data.title}</a> : <span class="font-medium text-slate-900">{p.data.title}</span>}
-                <span class="mt-1 block text-sm text-slate-500">{p.data.journal ? `${p.data.journal}, ` : ""}{p.data.year}</span>
+              All figures
+              <span
+                class="transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                &rarr;
               </span>
-              <span class="shrink-0 text-right font-semibold text-slate-900 tabular-nums">{fmt(p.data.citations ?? 0)}<span class="sr-only"> citations</span></span>
-            </li>
-          ))}
-        </ol>
-        <p class="context text-sm text-slate-500">
-          Citation counts from Google Scholar, December 2026. Group members are in bold.
-        </p>
-      </section>
-    )}
-
-    <!-- Optional: figures from the group's papers (shown once rights are confirmed) -->
-    {figures.length > 0 && (
-      <section class="piece figures" aria-labelledby="figures-title">
-        <h2 id="figures-title" class="heading">Figures from our papers</h2>
-        <div class="records grid gap-6 sm:grid-cols-3">
-          {figures.slice(0, 3).map((f) => (
-            <a href="/figures" class="group block">
-              <Image src={f.data.image} alt={f.data.caption} widths={[400, 800]} sizes="(min-width: 640px) 30vw, 90vw" class="aspect-[4/3] w-full rounded-lg border border-slate-200 object-contain p-3" />
-              <p class="mt-2 text-sm text-slate-700 group-hover:underline">{f.data.caption}</p>
             </a>
-          ))}
+          </div>
+          <div class="grid gap-5 sm:grid-cols-3">
+            {strip.map(({ figure, paper }) => (
+              <a
+                href="/figures"
+                class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md"
+              >
+                <div class="overflow-hidden bg-slate-50">
+                  <Image
+                    src={figure.data.image}
+                    alt={figure.data.caption}
+                    widths={[400, 800]}
+                    sizes="(min-width: 640px) 30vw, 90vw"
+                    class="aspect-[4/3] w-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div class="flex flex-1 flex-col border-t border-slate-100 p-4">
+                  {paper && (
+                    <p class="text-xs font-medium text-slate-600">
+                      {paper.data.journal && <span>{paper.data.journal}</span>}
+                      {paper.data.journal && " · "}
+                      {paper.data.year}
+                    </p>
+                  )}
+                  <h3 class="mt-1 line-clamp-3 font-serif text-base leading-snug text-slate-900 group-hover:text-primary-700">
+                    {paper ? paper.data.title : figure.data.caption}
+                  </h3>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
-    )}
+    )
+  }
 
-    <!-- 8. Find us -->
-    <section class="piece find" aria-labelledby="find-title">
-      <h2 id="find-title" class="heading">Find us</h2>
-      <address class="records text-lg leading-relaxed text-slate-700 not-italic">
-        {site.address.map((line) => <span class="block">{line}</span>)}
-      </address>
-      <div class="action flex flex-wrap gap-3">
-        <a class="ts-button" href="/contact">Open the map</a>
-        {site.social.scholar && (
-          <a class="ts-button is-quiet text-slate-900" href={site.social.scholar} target="_blank" rel="noopener noreferrer">Google Scholar profile</a>
-        )}
+  <!-- Research themes -->
+  <section class="container-page py-16">
+    <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500"></div>
+    <h2 class="mb-8 font-serif text-2xl text-slate-900">Research areas</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        themes.map((t) => (
+          <a
+            href={t.href}
+            class="group rounded-xl border border-slate-200 p-6 transition-colors hover:border-primary-300 hover:bg-primary-50/40"
+          >
+            <h3 class="font-serif text-xl text-slate-900 group-hover:text-primary-700">
+              {t.title}
+            </h3>
+            <p class="mt-2 text-sm text-slate-600">{t.body}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Recent featured publications -->
+  {
+    recent.length > 0 && (
+      <section class="border-t border-slate-200 bg-slate-50">
+        <div class="container-page py-16">
+          <div class="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500" />
+              <h2 class="font-serif text-2xl text-slate-900">Recent work</h2>
+            </div>
+            <a
+              href="/publications"
+              class="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+            >
+              All publications
+              <span
+                class="transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                &rarr;
+              </span>
+            </a>
+          </div>
+          <PubList pubs={recent} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Life in the group -->
+  <section class="border-t border-slate-200 bg-white">
+    <div class="container-page py-16">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <div class="mb-3 h-0.5 w-10 rounded-full bg-accent-500"></div>
+          <h2 class="font-serif text-2xl text-slate-900">Life in the group</h2>
+          <p class="mt-4 max-w-prose text-slate-600">
+            Research is a team effort. Beyond papers and deadlines, we share
+            meals, celebrate milestones and travel to conferences together.
+          </p>
+          <a
+            href="/lab-life"
+            class="group mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary-700 transition-colors hover:text-accent-600"
+          >
+            Explore lab life
+            <span
+              class="transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true">&rarr;</span
+            >
+          </a>
+        </div>
+        <a
+          href="/lab-life"
+          class="group block overflow-hidden rounded-2xl border border-slate-200 shadow-sm"
+        >
+          <Image
+            src={teamPhoto}
+            alt="Members of the Mourad Oussalah Research Group at a team dinner"
+            widths={[600, 800]}
+            sizes="(min-width: 1024px) 45vw, 90vw"
+            class="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        </a>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </BaseLayout>
-
-<style>
-  /* ---------------- Opening (taste-skill "dispatch" direction) ---------------- */
-  .dispatch {
-    --space: clamp(1.25rem, 3.8vw, 6rem);
-    --paper: #101c3f;
-    --ink: #eef1f8;
-    display: grid;
-    grid-template-columns: 8fr 4fr;
-    grid-template-areas:
-      "work other"
-      "title other"
-      "context other";
-    grid-template-rows: auto auto 1fr;
-    column-gap: var(--space);
-    row-gap: clamp(0.85rem, 1.65vw, 2rem);
-    align-items: start;
-    padding: clamp(0.5rem, 1.5vw, 1.5rem) var(--space) var(--space);
-    color: var(--ink);
-    background: var(--paper);
-  }
-  .dispatch > * {
-    margin: 0;
-    min-inline-size: 0;
-  }
-  .dispatch > .work {
-    grid-area: work;
-  }
-  .dispatch .lead-img {
-    display: block;
-    inline-size: 100%;
-    max-block-size: 46svh;
-    object-fit: cover;
-  }
-  .dispatch > .title {
-    grid-area: title;
-    color: #fff;
-    font-size: clamp(2.2rem, 5.4vw, 6.25rem);
-    font-weight: 560;
-    letter-spacing: -0.022em;
-    line-height: 0.99;
-    text-wrap: balance;
-  }
-  .dispatch > .context {
-    grid-area: context;
-    max-inline-size: 44ch;
-    font-size: clamp(1.125rem, 1.4vw, 1.5rem);
-    line-height: 1.45;
-  }
-  .dispatch > .other {
-    grid-area: other;
-  }
-  .dispatch .ts-button.is-quiet {
-    color: var(--ink);
-  }
-  @media (max-width: 760px) {
-    .dispatch {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "work" "title" "context" "other";
-      grid-template-rows: auto;
-    }
-    .dispatch > .title {
-      font-size: clamp(2rem, 10.5vw, 3.5rem);
-    }
-    .dispatch > .other {
-      margin-block-start: 1.5rem;
-    }
-  }
-
-  /* ---------------- Flow below the opening (light page) ---------------- */
-  .flow {
-    --side: clamp(1.25rem, 4vw, 6rem);
-    --gap: clamp(1rem, 1.8vw, 2.25rem);
-    max-inline-size: 90rem;
-    margin-inline: auto;
-  }
-  .piece {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--gap);
-    padding-inline: var(--side);
-    margin-block-start: clamp(4.5rem, 9vw, 10rem);
-    align-items: start;
-    overflow-wrap: anywhere;
-  }
-  .piece > * {
-    min-inline-size: 0;
-    margin: 0;
-  }
-  .piece .heading {
-    font-size: clamp(1.75rem, 3.4vw, 3.5rem);
-    font-weight: 620;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    color: #0b1220;
-    text-wrap: balance;
-  }
-  .piece > .heading { grid-area: heading; }
-  .piece > .context { grid-area: context; }
-  .piece > .work { grid-area: work; }
-  .piece > .other { grid-area: other; }
-  .piece > .records { grid-area: records; }
-  .piece > .action { grid-area: action; }
-
-  /* 2. Fact beside the chart */
-  .record {
-    grid-template-areas: "context context work work work work";
-    align-items: center;
-  }
-
-  /* 3. Topic names large: the change of scale midway down the page */
-  .topics {
-    grid-template-areas:
-      "heading heading heading heading . ."
-      "records records records records records records"
-      "context context context . . .";
-  }
-  .topic-link {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 1.5rem;
-    padding-block: clamp(0.6rem, 1.2vw, 1.1rem);
-    border-block-end: 1px solid #e2e8f0;
-    color: #0b1220;
-    text-decoration: none;
-  }
-  .topics li:first-child .topic-link {
-    border-block-start: 1px solid #e2e8f0;
-  }
-  .topic-name {
-    overflow-wrap: anywhere;
-    hyphens: auto;
-    font-size: clamp(1.6rem, 4.6vw, 4.75rem);
-    font-weight: 560;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-  }
-  .topic-count {
-    font-size: 1rem;
-    color: #64748b;
-    font-variant-numeric: tabular-nums;
-  }
-  .topic-link:hover .topic-name,
-  .topic-link:focus-visible .topic-name {
-    color: #24408f;
-  }
-
-  /* 4. Two periods on one axis */
-  .shift {
-    grid-template-areas: "context context work work work work";
-  }
-  .shift table,
-  .shift tbody {
-    display: block;
-  }
-  .shift-row {
-    display: block;
-    padding-block: 0.8rem;
-    border-block-end: 1px solid #f1f5f9;
-  }
-  .shift-row > th {
-    display: block;
-    margin-block-end: 0.25rem;
-  }
-  .bar-line {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-block-start: 0.3rem;
-  }
-  .bar {
-    display: block;
-    block-size: 0.7rem;
-    min-inline-size: 2px;
-    max-inline-size: calc(100% - 3.5rem);
-    border-radius: 2px;
-  }
-  .bar-val {
-    font-variant-numeric: tabular-nums;
-    color: #475569;
-  }
-
-  /* 5. Records under the heading */
-  .current {
-    grid-template-areas:
-      "heading heading heading heading . ."
-      "records records records records records records"
-      "action action action . . .";
-  }
-  .current-row {
-    display: grid;
-    grid-template-columns: minmax(12rem, 1.1fr) minmax(10rem, 0.9fr) 2.4fr;
-    gap: 0.25rem 1.5rem;
-    padding-block: 1rem;
-    align-items: baseline;
-  }
-
-  /* 6. Staggered: large portrait with caption, the team beside */
-  .people {
-    grid-template-areas:
-      "work work context context context context"
-      "work work other other other other"
-      "work work action action action action";
-  }
-  .people > .other {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
-    gap: 1.1rem 1.5rem;
-  }
-
-  /* 7. One complete example, then the list */
-  .cited {
-    grid-template-areas:
-      "heading heading heading . . ."
-      "work work work records records records"
-      "context context context . . .";
-  }
-
-  .figures {
-    grid-template-areas: "heading heading heading . . ." "records records records records records records";
-  }
-
-  /* 8. Review and action in one column */
-  .find {
-    grid-template-areas:
-      "heading heading heading records records records"
-      ". . . action action action";
-  }
-
-  @media (max-width: 900px) {
-    .record,
-    .shift {
-      grid-template-areas: "context context context context context context" "work work work work work work";
-    }
-    .people {
-      grid-template-areas:
-        "context context context context context context"
-        "work work work . . ."
-        "other other other other other other"
-        "action action action action action action";
-    }
-    .cited {
-      grid-template-areas:
-        "heading heading heading heading heading heading"
-        "work work work work work work"
-        "records records records records records records"
-        "context context context context context context";
-    }
-    .find {
-      grid-template-areas: "heading heading heading heading heading heading" "records records records records records records" "action action action action action action";
-    }
-    .topics,
-    .current {
-      grid-template-areas:
-        "heading heading heading heading heading heading"
-        "records records records records records records"
-        "context context context context context context"
-        "action action action action action action";
-    }
-  }
-  @media (max-width: 640px) {
-    .people {
-      grid-template-areas:
-        "context context context context context context"
-        "work work work work . ."
-        "other other other other other other"
-        "action action action action action action";
-    }
-    .current-row {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>

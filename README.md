@@ -100,8 +100,3 @@ author-reuse rights.
 Built on the open-source
 [lab-website-template](https://github.com/bchcohenlab/lab-website-template) by the Cohen
 Laboratory of Translational Neuroimaging, released under the MIT License. See [LICENSE](./LICENSE).
-
-The design follows the [taste-skill](https://github.com/getnetdemil/taste-skill) rules. Type is
-[Figtree](https://github.com/erikdkennedy/figtree) (SIL Open Font License). The University of
-Oulu logo is used under the university's
-[brand guidelines](https://www.oulu.fi/en/brand-guidelines/design-elements/logo).
