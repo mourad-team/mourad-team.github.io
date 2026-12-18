@@ -11,8 +11,6 @@ import {
 } from "../lib/content";
 import PubList from "../components/PubList.astro";
 import FusionHero from "../components/FusionHero.astro";
-import Icon from "../components/Icon.astro";
-import { AREA_ICONS } from "../lib/icons";
 import teamPhoto from "../assets/gallery/team-dinner.jpg";
 
 const figures = await getConfirmedFigures();
@@ -191,9 +189,17 @@ const themes = [
             href={t.href}
             class="group rounded-xl border border-slate-200 p-6 transition-colors hover:border-primary-300 hover:bg-primary-50/40"
           >
-            <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-50 text-primary-700 ring-1 ring-primary-100 transition-colors group-hover:bg-white">
-              <Icon name={AREA_ICONS[t.href.split("#")[1]] ?? "merge"} class="h-6 w-6" />
-            </span>
+            <div class="-mx-2 -mt-2 mb-5 overflow-hidden rounded-lg ring-1 ring-primary-100">
+              <img
+                src={`/illustrations/areas/${t.href.split("#")[1]}.svg`}
+                alt=""
+                width="480"
+                height="260"
+                loading="lazy"
+                decoding="async"
+                class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+              />
+            </div>
             <h3 class="font-serif text-xl leading-snug text-slate-900 group-hover:text-primary-700">
               {t.title}
             </h3>
