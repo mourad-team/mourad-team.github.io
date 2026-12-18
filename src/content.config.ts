@@ -39,6 +39,8 @@ const people = defineCollection({
           orcid: z.url().optional(),
           linkedin: z.url().optional(),
           website: z.url().optional(),
+          // University of Oulu researcher profile page.
+          university: z.url().optional(),
         })
         .default({}),
       order: z.number().default(0),

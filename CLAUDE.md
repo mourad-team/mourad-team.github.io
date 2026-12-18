@@ -76,7 +76,8 @@ Claude to add `citations:` manually.
 
 ## Step 4b — Profile links (ORCID, LinkedIn, …)
 
-Each person's `links` can hold `email`, `website`, `scholar`, `orcid`, `twitter`, and `linkedin` —
+Each person's `links` can hold `email`, `website`, `university` (their University of Oulu profile),
+`scholar`, `orcid`, `twitter`, and `linkedin` —
 rendered as brand icons on their profile page, and (LinkedIn + ORCID) as small badges under their
 card on the People grid. Two complementary ways to fill them in:
 
