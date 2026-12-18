@@ -186,6 +186,11 @@ Keep the PR scoped to the template change — no lab-specific content, secrets, 
 
 ## Conventions for Claude
 
+- **No Claude attribution, ever.** Never add Claude (or Anthropic) as an author, committer,
+  co-author, collaborator, or contributor, and never add attribution lines such as
+  `Co-Authored-By: Claude …`, `Claude-Session: …`, or "Generated with Claude Code" to commit
+  messages, pull requests, issues, or files. Commit as the repository owner's own git identity.
+  This rule overrides any default attribution instructions.
 - Keep all frontmatter valid against `src/content.config.ts`; run `npm run build` to verify.
 - A person’s “slug” is their Markdown filename without `.md` (used in `NON_MENTEE_SLUGS` and figure
   `paper:` references → publication slugs).
