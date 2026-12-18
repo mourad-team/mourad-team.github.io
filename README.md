@@ -1,7 +1,7 @@
 # Mourad Oussalah Research Group
 
 Source code for the website of the **Mourad Oussalah Research Group** at the
-[Center for Machine Vision and Signal Analysis (CMVS)](https://www.oulu.fi/en/university/faculties-and-units/faculty-information-technology-and-electrical-engineering/center-machine-vision-and-signal-analysis),
+[Centre for Machine Vision and Signal Analysis (CMVS)](https://www.oulu.fi/en/research-groups/centre-for-machine-vision-and-signal-analysis),
 University of Oulu, Finland. The group is led by **Prof. Mourad Oussalah**.
 
 ### 🌐 Live site: **[mourad-team.github.io](https://mourad-team.github.io)**
@@ -43,7 +43,7 @@ the file name in `src/content/people/` (for example `m-oussalah`).
 
 ## Contact
 
-Center for Machine Vision and Signal Analysis (CMVS)
+Centre for Machine Vision and Signal Analysis (CMVS)
 University of Oulu
 Pentti Kaiteran katu 1
 90570 Oulu, Finland

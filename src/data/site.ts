@@ -16,6 +16,8 @@ export interface SiteConfig {
   shortName: string;
   pi: string;
   institution: string;
+  // Web page of the institution (linked in the footer).
+  institutionUrl?: string;
   university: string;
   url: string;
   description: string;
@@ -35,7 +37,8 @@ export const site: SiteConfig = {
   name: "Mourad Oussalah Research Group",
   shortName: "Oussalah Group",
   pi: "Prof. Mourad Oussalah",
-  institution: "Center for Machine Vision and Signal Analysis (CMVS)",
+  institution: "Centre for Machine Vision and Signal Analysis (CMVS)",
+  institutionUrl: "https://www.oulu.fi/en/research-groups/centre-for-machine-vision-and-signal-analysis",
   university: "University of Oulu",
   // Your production URL (used for canonical links + sitemap). Set your domain.
   url: "https://mourad-team.github.io",
@@ -45,7 +48,7 @@ export const site: SiteConfig = {
   email: "",
   phone: "",
   address: [
-    "Center for Machine Vision and Signal Analysis (CMVS)",
+    "Centre for Machine Vision and Signal Analysis (CMVS)",
     "University of Oulu",
     "Pentti Kaiteran katu 1",
     "90570 Oulu, Finland",

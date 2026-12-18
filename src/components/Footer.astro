@@ -20,7 +20,9 @@ const linkClass =
     <div>
       <p class="font-serif text-lg text-slate-900">{site.name}</p>
       <p class="mt-2 text-sm text-slate-600">
-        {site.institution} · {site.university}
+        {site.institutionUrl ? (
+          <a href={site.institutionUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 transition-colors hover:text-primary-700 hover:decoration-primary-300">{site.institution}</a>
+        ) : site.institution} · {site.university}
       </p>
       <p class="mt-1 text-sm text-slate-600">
         Principal Investigator: {site.pi}
@@ -92,7 +94,11 @@ const linkClass =
       class="container-page flex flex-col gap-1 py-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between"
     >
       <p>© {year} {site.name}.</p>
-      <p>Built with Astro &amp; Tailwind CSS.</p>
+      {site.institutionUrl && (
+        <p>
+          Part of the <a href={site.institutionUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-primary-700 hover:decoration-primary-300">{site.institution.replace(/\s*\(.*\)$/, "")}</a>, {site.university}
+        </p>
+      )}
     </div>
   </div>
 </footer>

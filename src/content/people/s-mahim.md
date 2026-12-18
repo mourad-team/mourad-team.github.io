@@ -10,4 +10,4 @@ order: 2
 featured: false
 ---
 
-Syed Mahim is a Research Assistant in Prof. Mourad Oussalah's group at the Center for Machine Vision and Signal Analysis (CMVS), University of Oulu.
+Syed Mahim is a Research Assistant in Prof. Mourad Oussalah's group at the Centre for Machine Vision and Signal Analysis (CMVS), University of Oulu.
