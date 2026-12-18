@@ -9,6 +9,7 @@ host:
   name: "IEEE International Conference on Image Processing (ICIP 2026)"
   url: "https://2026.ieeeicip.org/"
 url: "https://hydroimaging.github.io/"
+illustration: "/illustrations/workshops/hydroimaging-2026.svg"
 summary: "A full-day ICIP 2026 workshop bridging Earth observation, computer vision and environmental modelling, with a keynote and two paper sessions. Accepted papers are published in IEEE Xplore as part of the ICIP 2026 proceedings."
 organizers:
   - name: "Mourad Oussalah"

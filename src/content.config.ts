@@ -168,6 +168,9 @@ const events = defineCollection({
     // The group's own papers presented at the event (publication slugs).
     papers: z.array(reference("publications")).default([]),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    // Banner image under public/, e.g. "/illustrations/workshops/<slug>.svg"
+    // (made by scripts/illustrations/workshops.py).
+    illustration: z.string().startsWith("/").optional(),
     featured: z.boolean().default(false),
   }),
 });
