@@ -1,0 +1,240 @@
+---
+import { getCollection, getEntries, render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../components/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PubList from "../components/PubList.astro";
+
+// Open datasets built and released by members of the group. Each entry lives in
+// src/content/datasets/<slug>.md: facts in the frontmatter, "What's inside" notes in the body.
+const all = (await getCollection("datasets")).sort(
+  (a, b) => a.data.order - b.data.order || b.data.released.getTime() - a.data.released.getTime(),
+);
+
+// "Md Moinul Islam" -> { last: "Islam", first: "Md Moinul", initials: "M. M." }
+const splitName = (name: string) => {
+  const parts = name.trim().split(/\s+/);
+  const last = parts.pop() ?? name;
+  return { last, first: parts.join(" "), initials: parts.map((p) => `${p[0]}.`).join(" ") };
+};
+
+const view = await Promise.all(
+  all.map(async (ds) => {
+    const d = ds.data;
+    const { Content } = await render(ds);
+    const people = await Promise.all(
+      d.creators.map(async (c) => ({
+        name: c.name,
+        person: c.person ? (await getEntries([c.person]))[0] : undefined,
+      })),
+    );
+    const papers = d.papers.length ? await getEntries(d.papers) : [];
+    const year = d.released.getUTCFullYear();
+    const doiUrl = d.doi ? `https://doi.org/${d.doi}` : d.repository.url;
+    const names = d.creators.map((c) => splitName(c.name));
+    const apaAuthors = names.map((n) => `${n.last}, ${n.initials}`);
+    const apa =
+      `${apaAuthors.length > 1 ? `${apaAuthors.slice(0, -1).join(", ")}, & ${apaAuthors.at(-1)}` : apaAuthors[0]} ` +
+      `(${year}). ${d.title}${d.version ? ` (Version ${d.version})` : ""} [Data set]. ${d.repository.name.replace(/\s*\(.*\)$/, "")}. ${doiUrl}`;
+    const key = `${names[0].last}${year}${(d.shortName ?? d.title).replace(/[^A-Za-z0-9]/g, "").toLowerCase()}`;
+    const bibtex = [
+      `@misc{${key},`,
+      `  author    = {${names.map((n) => `${n.last}, ${n.first}`).join(" and ")}},`,
+      `  title     = {{${d.title}}},`,
+      `  year      = {${year}},`,
+      `  publisher = {${d.repository.name.replace(/\s*\(.*\)$/, "")}},`,
+      ...(d.version ? [`  version   = {${d.version}},`] : []),
+      ...(d.doi ? [`  doi       = {${d.doi}},`] : []),
+      `  url       = {${doiUrl}},`,
+      `  note      = {Dataset}`,
+      `}`,
+    ].join("\n");
+    return { ds, d, Content, people, papers, year, doiUrl, apa, bibtex };
+  }),
+);
+
+const fmtMonth = (d: Date) => d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<BaseLayout
+  title="Datasets"
+  description="Open datasets released by the Mourad Oussalah Research Group, University of Oulu."
+>
+  <PageHeader
+    eyebrow="What we share"
+    title="Datasets"
+    lead="Open, machine-learning-ready datasets built by members of the group, with the papers that describe them. Free to reuse under their licences; please cite them if you do."
+  />
+
+  <div class="container-page space-y-10 py-12">
+    {view.length === 0 && <p class="text-slate-600">No datasets yet.</p>}
+
+    {
+      view.length > 1 && (
+        <nav aria-label="Datasets on this page" class="flex flex-wrap gap-2">
+          {view.map(({ ds, d }) => (
+            <a href={`#${ds.id}`} class="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-primary-300 hover:text-primary-700">
+              {d.shortName ?? d.title}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+
+    {
+      view.map(({ ds, d, Content, people, papers, year, doiUrl, apa, bibtex }) => (
+        <article id={ds.id} class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          {d.illustration && (
+            <a href={d.repository.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" class="group -mx-2 -mt-2 mb-6 block overflow-hidden rounded-xl ring-1 ring-primary-100 sm:-mx-4 sm:-mt-4 sm:mb-8">
+              <img
+                src={d.illustration}
+                alt=""
+                width="960"
+                height="280"
+                loading="lazy"
+                decoding="async"
+                class="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none"
+              />
+            </a>
+          )}
+
+          <!-- Title block -->
+          <p class="text-xs font-semibold tracking-[0.1em] text-accent-600 uppercase">
+            Dataset · {d.repository.name} · {fmtMonth(d.released)}{d.version ? ` · v${d.version}` : ""}
+          </p>
+          <h2 class="mt-2 font-serif text-3xl leading-tight text-slate-900 sm:text-4xl">
+            <a href={d.repository.url} target="_blank" rel="noopener noreferrer" class="hover:text-primary-700">{d.shortName ?? d.title}</a>
+          </h2>
+          {d.shortName && <p class="mt-1 max-w-3xl font-serif text-lg leading-snug text-slate-700">{d.title}</p>}
+          <p class="mt-4 max-w-3xl leading-relaxed text-slate-700">{d.summary}</p>
+
+          <!-- Headline numbers -->
+          {d.stats.length > 0 && (
+            <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {d.stats.map((s) => (
+                <div class="rounded-xl bg-primary-50 px-4 py-3 ring-1 ring-primary-100">
+                  <dt class="sr-only">{s.label}</dt>
+                  <dd>
+                    <span class="block font-serif text-3xl leading-none font-medium text-primary-700 num">{s.value}</span>
+                    <span class="mt-1 block text-sm text-slate-600">{s.label}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+            <!-- What's inside -->
+            <div>
+              <h3 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">What's inside</h3>
+              <div class="prose-content mt-3 space-y-3 text-[0.95rem] leading-relaxed text-slate-700 [&_li]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
+                <Content />
+              </div>
+              {d.modalities.length > 0 && (
+                <ul class="mt-5 flex flex-wrap gap-2" aria-label="Data modalities">
+                  {d.modalities.map((m) => (
+                    <li class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{m}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <!-- Facts -->
+            <aside class="h-fit rounded-xl border border-slate-200 bg-slate-50/60 p-5 text-sm">
+              <dl class="space-y-3">
+                {d.coverage.region && (
+                  <div><dt class="text-xs font-semibold tracking-wide text-slate-500 uppercase">Region</dt><dd class="mt-0.5 text-slate-800">{d.coverage.region}</dd></div>
+                )}
+                {d.coverage.period && (
+                  <div><dt class="text-xs font-semibold tracking-wide text-slate-500 uppercase">Period</dt><dd class="mt-0.5 text-slate-800">{d.coverage.period}</dd></div>
+                )}
+                {d.formats.length > 0 && (
+                  <div><dt class="text-xs font-semibold tracking-wide text-slate-500 uppercase">Formats</dt><dd class="mt-0.5 text-slate-800">{d.formats.join(", ")}</dd></div>
+                )}
+                {d.size && (
+                  <div><dt class="text-xs font-semibold tracking-wide text-slate-500 uppercase">Size</dt><dd class="mt-0.5 text-slate-800">{d.size}</dd></div>
+                )}
+                <div>
+                  <dt class="text-xs font-semibold tracking-wide text-slate-500 uppercase">Licence</dt>
+                  <dd class="mt-0.5 text-slate-800">
+                    {d.license.url ? <a href={d.license.url} target="_blank" rel="noopener noreferrer" class="text-primary-700 hover:underline">{d.license.name}</a> : d.license.name}
+                    <span class="text-slate-500"> · {d.access} access</span>
+                  </dd>
+                </div>
+                {d.doi && (
+                  <div><dt class="text-xs font-semibold tracking-wide text-slate-500 uppercase">DOI</dt><dd class="mt-0.5 break-all"><a href={doiUrl} target="_blank" rel="noopener noreferrer" class="text-primary-700 hover:underline">{d.doi}</a></dd></div>
+                )}
+              </dl>
+              <div class="mt-5 flex flex-col gap-2">
+                <a href={d.repository.url} target="_blank" rel="noopener noreferrer" class="rounded-md bg-primary-700 px-4 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-800">
+                  Get the data on {d.repository.name.replace(/\s*\(.*\)$/, "")}
+                </a>
+                {d.links.map((l) => (
+                  <a href={l.url} target="_blank" rel="noopener noreferrer" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-center text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50">{l.label}</a>
+                ))}
+              </div>
+            </aside>
+          </div>
+
+          <!-- Creators -->
+          <div class="mt-8">
+            <h3 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">Created by</h3>
+            <ul class="mt-3 flex flex-wrap gap-x-8 gap-y-3">
+              {people.map(({ name, person }) => (
+                <li class="flex items-center gap-3 text-sm">
+                  {person ? (
+                    <a href={`/people/${person.id}`} class="flex items-center gap-3 font-medium text-slate-900 hover:text-primary-700">
+                      <span class="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-primary-50 ring-1 ring-slate-200">
+                        {person.data.headshot && <Image src={person.data.headshot} alt="" width={80} height={80} class="h-full w-full object-cover" />}
+                      </span>
+                      <span class="hover:underline">{person.data.name}</span>
+                    </a>
+                  ) : (
+                    <span class="font-medium text-slate-900">{name}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {papers.length > 0 && (
+            <div class="mt-8">
+              <h3 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">Described in</h3>
+              <PubList pubs={papers} />
+            </div>
+          )}
+
+          <!-- How to cite -->
+          <div class="mt-8 rounded-xl border border-primary-100 bg-primary-50/50 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">How to cite</h3>
+              <div class="flex gap-2">
+                <button type="button" data-copy={apa} class="copy-cite rounded-md border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50">Copy citation</button>
+                <button type="button" data-copy={bibtex} class="copy-cite rounded-md border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50">Copy BibTeX</button>
+              </div>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-700">{apa}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  // Copy a citation (or BibTeX) to the clipboard and confirm on the button.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>(".copy-cite")) {
+    const label = btn.textContent ?? "Copy";
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        btn.textContent = "Copied";
+      } catch (e) {
+        // Debugging block: clipboard access can be refused (http, iframe, permissions).
+        console.error("[datasets] copy failed:", e);
+        btn.textContent = "Copy failed";
+      }
+      setTimeout(() => (btn.textContent = label), 1800);
+    });
+  }
+</script>

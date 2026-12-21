@@ -74,6 +74,7 @@ export const site: SiteConfig = {
     { label: "People", href: "/people" },
     { label: "Research", href: "/research" },
     { label: "Publications", href: "/publications" },
+    { label: "Datasets", href: "/datasets" },
     { label: "Workshops", href: "/workshops" },
     { label: "Lab Life", href: "/lab-life" },
     // Add back when there is content: { label: "Figures", href: "/figures" },

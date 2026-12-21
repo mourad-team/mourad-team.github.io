@@ -209,4 +209,49 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { people, publications, figures, gallery, events, projects };
+// Datasets the group's members have built and released (e.g. on Zenodo or Fairdata).
+// Shown on the Datasets page and on each creator's profile. The markdown body holds
+// "What's inside" notes.
+const datasets = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/datasets" }),
+  schema: z.object({
+    title: z.string(),
+    // Short name shown in headings and lists, e.g. "AquaNord-SE".
+    shortName: z.string().optional(),
+    summary: z.string(),
+    creators: z
+      .array(
+        z.object({
+          name: z.string(),
+          // Slug of a group member, to link their profile and list the dataset there.
+          person: reference("people").optional(),
+        }),
+      )
+      .min(1),
+    released: z.coerce.date(),
+    version: z.string().optional(),
+    // Where the files live, e.g. { name: "Zenodo", url: "https://zenodo.org/records/..." }.
+    repository: z.object({ name: z.string(), url: z.url() }),
+    doi: z.string().optional(),
+    license: z.object({ name: z.string(), url: z.url().optional() }),
+    access: z.enum(["Open", "Restricted", "On request"]).default("Open"),
+    size: z.string().optional(),
+    coverage: z.object({ region: z.string().optional(), period: z.string().optional() }).default({}),
+    // Headline numbers, e.g. { value: "582", label: "stations" }.
+    stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    modalities: z.array(z.string()).default([]),
+    formats: z.array(z.string()).default([]),
+    keywords: z.array(z.string()).default([]),
+    // Papers that describe or use the dataset (publication slugs).
+    papers: z.array(reference("publications")).default([]),
+    // Projects the dataset was made in (project slugs).
+    projects: z.array(reference("projects")).default([]),
+    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    // Banner image under public/, e.g. "/illustrations/datasets/<slug>.svg"
+    // (made by scripts/illustrations/datasets.py).
+    illustration: z.string().startsWith("/").optional(),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { people, publications, figures, gallery, events, projects, datasets };

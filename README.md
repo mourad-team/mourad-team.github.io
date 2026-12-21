@@ -73,6 +73,7 @@ the top of `scripts/sync-openalex.mjs`; try it locally with `npm run sync:public
 | Team members (one file per person) | `src/content/people/` |
 | Headshots (square, about 600 px) | `src/assets/people/` |
 | Publications (one file per paper) | `src/content/publications/` |
+| Datasets (one file per dataset; banner from `scripts/illustrations/datasets.py`) | `src/content/datasets/` |
 | Research topics used to group papers | `src/content.config.ts` and `src/lib/content.ts` (keep both in sync) |
 | Figures from papers (shown only when `rightsConfirmed: true`) | `src/content/figures/` |
 | Group photos for the Lab Life page | `src/content/gallery/` and `src/assets/gallery/` |

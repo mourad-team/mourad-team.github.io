@@ -30,6 +30,11 @@ const projects = (await getCollection("projects"))
   .map((pr) => ({ pr, me: pr.data.members.find((m) => m.person.id === person.id) }))
   .filter((x) => x.me)
   .sort((a, b) => a.pr.data.order - b.pr.data.order);
+
+// Datasets this person created (from the datasets collection).
+const datasets = (await getCollection("datasets"))
+  .filter((ds) => ds.data.creators.some((c) => c.person?.id === person.id))
+  .sort((a, b) => b.data.released.getTime() - a.data.released.getTime());
 ---
 
 <ProfileLayout person={person}>
@@ -65,8 +70,28 @@ const projects = (await getCollection("projects"))
   }
 
   {
-    organized.length > 0 && (
+    datasets.length > 0 && (
       <section class:list={[(hasBio || projects.length > 0) && "mt-10"]}>
+        <h2 class="mb-3 font-serif text-xl text-slate-900">Datasets</h2>
+        <ul class="space-y-2 text-sm">
+          {datasets.map((ds) => (
+            <li>
+              <a href={`/datasets#${ds.id}`} class="font-medium text-slate-900 hover:text-primary-700 hover:underline">
+                {ds.data.shortName ?? ds.data.title}
+              </a>
+              <span class="text-slate-600">
+                {" "}· {ds.data.repository.name}, {ds.data.released.getUTCFullYear()}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    organized.length > 0 && (
+      <section class:list={[(hasBio || projects.length > 0 || datasets.length > 0) && "mt-10"]}>
         <h2 class="mb-3 font-serif text-xl text-slate-900">Workshops organized</h2>
         <ul class="space-y-2 text-sm">
           {organized.map((e) => (
@@ -86,7 +111,7 @@ const projects = (await getCollection("projects"))
 
   {
     mine.length > 0 && (
-      <section class:list={[(hasBio || projects.length > 0 || organized.length > 0) && "mt-10"]}>
+      <section class:list={[(hasBio || projects.length > 0 || datasets.length > 0 || organized.length > 0) && "mt-10"]}>
         <h2 class="mb-1 font-serif text-xl text-slate-900">
           {isPI ? "Recent publications" : `Publications (${all.length})`}
         </h2>
