@@ -58,6 +58,14 @@ All content is plain Markdown, so most updates mean adding or editing a single f
 through a Power Automate flow and the "Profile form response" GitHub Action; see
 [docs/profile-form.md](docs/profile-form.md).
 
+**New publications** are added automatically every Monday by the "Sync publications from
+OpenAlex" GitHub Action: it adds Prof. Oussalah's new papers listed on
+[OpenAlex](https://openalex.org) under his ORCID iD, with suggested research areas to check
+(each new file says it was added automatically). It needs the repository secret
+`OPENALEX_API_KEY`, a free key from openalex.org/settings/api. To block a paper, delete its file
+or put its OpenAlex id in the `ignore` list of `scripts/data/openalex-sync.json`. Details are at
+the top of `scripts/sync-openalex.mjs`; try it locally with `npm run sync:publications`.
+
 
 | What to change | Where |
 | :--- | :--- |

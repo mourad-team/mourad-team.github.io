@@ -1,0 +1,71 @@
+name: Sync publications from OpenAlex
+
+# Every Monday, add Prof. Oussalah's new papers (listed on OpenAlex under his
+# ORCID iD) to the Publications page, then rebuild and deploy. Run it by hand
+# from the Actions tab with "Run workflow". See scripts/sync-openalex.mjs.
+on:
+  schedule:
+    - cron: "37 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-publications
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The summary of what was added appears on the run's page.
+      - name: Add new publications
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: node scripts/sync-openalex.mjs --write
+
+      - name: Check the site still builds
+        run: npm run build
+
+      - name: Commit and push
+        id: commit
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard src scripts/data)" ]; then
+            echo "Nothing new."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/publications scripts/data/openalex-sync.json
+          n=$(git diff --cached --name-only --diff-filter=A -- src/content/publications | wc -l)
+          git commit -m "Publications: add ${n} new from OpenAlex"
+          pushed=false
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then pushed=true; break; fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != true ]; then echo "::error::Could not push the new publications to main"; exit 1; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with the workflow token do not trigger other workflows,
+      # so start the deployment explicitly.
+      - name: Deploy the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

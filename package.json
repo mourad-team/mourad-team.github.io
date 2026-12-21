@@ -13,7 +13,8 @@
     "enrich:orcid": "node scripts/enrich-orcid.mjs",
     "check:links": "node scripts/check-links.mjs",
     "import:profiles": "node scripts/import-profiles.mjs",
-    "brand:icons": "node scripts/brand/make-icons.mjs"
+    "brand:icons": "node scripts/brand/make-icons.mjs",
+    "sync:publications": "node scripts/sync-openalex.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
