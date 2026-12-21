@@ -227,8 +227,14 @@ function toPublication(work, people, slugs) {
   const memberAt = authorships.map((a, i) => {
     const p = people.find((x) => x.keys.some((k) => authorIsPerson(authors[i] ?? "", k)));
     if (!p) return null;
-    const orcid = String(a.author?.orcid ?? "").replace(/^https?:\/\/orcid\.org\//, "");
-    return p.orcid && orcid && p.orcid !== orcid ? { namesake: authors[i] } : p;
+    const bare = (o) => String(o ?? "").replace(/^https?:\/\/orcid\.org\//, "");
+    const orcid = bare(a.author?.orcid);
+    // OpenAlex sometimes merges several people with the same name into one author
+    // record; it then lists many observed ORCIDs and the main one is unreliable.
+    const observed = (a.author?.observed_orcids ?? []).map(bare);
+    const merged = observed.length > 1;
+    const namesake = p.orcid && orcid && p.orcid !== orcid && !observed.includes(p.orcid) && !merged;
+    return namesake ? { namesake: authors[i] } : p;
   });
   const otherAuthors = memberAt.filter((m) => m?.namesake).map((m) => m.namesake);
   const members = memberAt.filter((m) => m && !m.namesake);
@@ -357,7 +363,7 @@ async function main() {
   }
 }
 
-export { sameTitle, citeName, suggestAreas, venueOf };
+export { sameTitle, citeName, suggestAreas, venueOf, toPublication, loadSite, loadState };
 
 // Run only when called as a script (the helpers above can be imported for tests).
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch((e) => {
