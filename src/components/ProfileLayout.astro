@@ -8,7 +8,34 @@ interface Props {
   person: Person;
 }
 const { person } = Astro.props;
-const { name, role, title, headshot, links } = person.data;
+const { name, role, title, headshot, links, aliases, publishesAs } = person.data;
+const orcidId = links.orcid?.replace(/^https?:\/\/orcid\.org\//, "").replace(/\/$/, "");
+
+// schema.org Person data for search engines: every name the person goes by
+// (alternateName) and the profiles that identify them (sameAs), so the names on
+// papers, at the university and on this site resolve to one researcher.
+const base = Astro.site ?? new URL(site.url);
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": new URL(`/people/${person.id}/#person`, base).href,
+  name,
+  ...(() => {
+    const alt = [...new Set([publishesAs, ...aliases].filter((a): a is string => Boolean(a) && a !== name))];
+    return alt.length ? { alternateName: alt } : {};
+  })(),
+  jobTitle: role,
+  url: new URL(`/people/${person.id}/`, base).href,
+  ...(orcidId ? { identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: orcidId } } : {}),
+  affiliation: {
+    "@type": "Organization",
+    name: site.institution,
+    ...(site.institutionUrl ? { url: site.institutionUrl } : {}),
+    parentOrganization: { "@type": "CollegeOrUniversity", name: site.university },
+  },
+  memberOf: { "@type": "Organization", name: site.name, url: base.href },
+  sameAs: [links.orcid, links.university, links.scholar, links.linkedin, links.website, links.twitter].filter(Boolean),
+};
 
 const initials = name
   .split(",")[0]
@@ -61,7 +88,8 @@ const ICONS: Record<LinkType, { d: string; color?: string }> = {
 };
 ---
 
-<BaseLayout title={name} description={`${role} — ${name}`}>
+<BaseLayout title={name} description={`${role}, ${name}${publishesAs ? ` (publishes as ${publishesAs})` : ""}`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(personLd)} />
   <header class="bg-gradient-to-b from-primary-50 to-white">
     <div class="container-page py-10">
       <a
@@ -93,6 +121,20 @@ const ICONS: Record<LinkType, { d: string; color?: string }> = {
         <div>
           <h1 class="font-serif text-3xl text-slate-900 sm:text-4xl">{name}</h1>
           <p class="mt-1 text-lg text-primary-700">{role}</p>
+          {publishesAs && (
+            <p class="mt-1 text-sm text-slate-600">
+              Publishes as <span class="font-medium text-slate-800">{publishesAs}</span>
+              {orcidId && (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  <a href={links.orcid} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-primary-700 hover:underline">
+                    <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill={ICONS.orcid.color} aria-hidden="true"><path d={ICONS.orcid.d} /></svg>
+                    <span class="num">{orcidId}</span>
+                  </a>
+                </>
+              )}
+            </p>
+          )}
           {title && <p class="mt-1 max-w-2xl text-slate-600">{title}</p>}
           {
             linkItems.length > 0 && (

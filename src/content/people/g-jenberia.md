@@ -1,9 +1,11 @@
 ---
-name: "Getnet Jenberia"
+name: "Getnet Demil Jenberia"
 status: current
 group: "Doctoral Researchers"
 aliases:
   - "Getnet Demil"
+  - "Getnet Jenberia"
+publishesAs: "Getnet Demil"
 role: "Doctoral Researcher"
 focus: "Geospatial AI: fusing multi-sensor Earth observation data (SAR, optical, multispectral) for snow, hydrology and environmental monitoring."
 headshot: ../../assets/people/g-jenberia.jpg
@@ -16,6 +18,6 @@ order: 4
 featured: false
 ---
 
-Getnet Jenberia is a Doctoral Researcher at the University of Oulu working at the intersection of geospatial AI, remote sensing and computer vision. The research develops deep learning and multimodal fusion frameworks that extract environmental intelligence from multi-sensor Earth observation data, combining Sentinel-1 SAR, Sentinel-2 optical and multispectral imagery, DEMs and reanalysis data, and adapts geospatial foundation models to downstream environmental tasks. Applications span hydrology, land cover mapping, environmental change detection and climate impact assessment.
+Getnet Demil Jenberia is a Doctoral Researcher at the University of Oulu working at the intersection of geospatial AI, remote sensing and computer vision. The research develops deep learning and multimodal fusion frameworks that extract environmental intelligence from multi-sensor Earth observation data, combining Sentinel-1 SAR, Sentinel-2 optical and multispectral imagery, DEMs and reanalysis data, and adapts geospatial foundation models to downstream environmental tasks. Applications span hydrology, land cover mapping, environmental change detection and climate impact assessment.
 
 **Research interests:** Computer vision · Artificial intelligence · Remote sensing · Hydrology modeling · Image processing

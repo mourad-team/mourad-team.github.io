@@ -31,6 +31,9 @@ const people = defineCollection({
       role: z.string(),
       // Other spellings of the name used on papers (e.g. "Getnet Demil").
       aliases: z.array(z.string()).default([]),
+      // The name used on papers, when it differs from `name` (e.g. "Getnet Demil").
+      // Shown as "Publishes as …" with the ORCID iD on the profile page.
+      publishesAs: z.string().optional(),
       title: z.string().optional(),
       // One-line summary of current research, shown on the Research page.
       focus: z.string().optional(),

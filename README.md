@@ -29,7 +29,7 @@ and each member's profile page lists their own papers from that record.
 | Aleka Ayalew | Doctoral Researcher |
 | Rabiul Hasan | Doctoral Researcher |
 | Moinul Islam | Doctoral Researcher |
-| Getnet Jenberia | Doctoral Researcher |
+| Getnet Demil Jenberia | Doctoral Researcher |
 | Vishal Kumar | Doctoral Researcher |
 | Maryam Munawar | Doctoral Researcher |
 | Fuzel Shaik | Doctoral Researcher |
