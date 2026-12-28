@@ -237,6 +237,8 @@ const datasets = defineCollection({
     // Where the files live, e.g. { name: "Zenodo", url: "https://zenodo.org/records/..." }.
     repository: z.object({ name: z.string(), url: z.url() }),
     doi: z.string().optional(),
+    // Zenodo-style concept DOI that always resolves to the latest version.
+    conceptDoi: z.string().optional(),
     license: z.object({ name: z.string(), url: z.url().optional() }),
     access: z.enum(["Open", "Restricted", "On request"]).default("Open"),
     size: z.string().optional(),

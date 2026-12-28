@@ -10,8 +10,11 @@ import authorOverrides from "../../scripts/data/author-overrides.json";
 
 interface Props {
   pubs: Publication[];
+  // Show a "Dataset" link on papers that have a dataset on the Datasets page
+  // (off on the Datasets page itself).
+  datasetLinks?: boolean;
 }
-const { pubs } = Astro.props;
+const { pubs, datasetLinks = true } = Astro.props;
 
 const norm = (s: string) =>
   s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
@@ -37,6 +40,19 @@ const starsFor = (p: Publication): Set<string> =>
   (p.data.doi && starByDoi.get(p.data.doi.toLowerCase())) ||
   starByTitle.get(norm(p.data.title)) ||
   new Set<string>();
+
+// Datasets on the Datasets page: a paper that describes one, and the dataset's own
+// entry (same DOI), get a "Dataset" link to it.
+const datasetFor = new Map<string, string>();
+for (const ds of await getCollection("datasets")) {
+  for (const ref of ds.data.papers) datasetFor.set(ref.id, ds.id);
+}
+const datasetDois = new Map<string, string>();
+for (const ds of await getCollection("datasets")) {
+  for (const doi of [ds.data.doi, ds.data.conceptDoi]) if (doi) datasetDois.set(doi.toLowerCase(), ds.id);
+}
+const datasetLink = (p: Publication) =>
+  datasetFor.get(p.id) ?? (p.data.doi ? datasetDois.get(p.data.doi.toLowerCase()) : undefined);
 
 // Directory of lab people, for linking author names + mentee headshots.
 const people = await getCollection("people");
@@ -211,6 +227,11 @@ const anyMarks = pubs.some((p) => starsFor(p).size > 0);
                 class="text-primary-700 hover:underline"
               >
                 DOI
+              </a>
+            )}
+            {datasetLinks && datasetLink(p) && (
+              <a href={`/datasets#${datasetLink(p)}`} class="text-primary-700 hover:underline">
+                Dataset
               </a>
             )}
             {d.scholarUrl && (

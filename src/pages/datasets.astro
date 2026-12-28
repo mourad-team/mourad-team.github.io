@@ -161,8 +161,11 @@ const fmtMonth = (d: Date) => d.toLocaleDateString("en-GB", { month: "long", yea
                     <span class="text-slate-500"> · {d.access} access</span>
                   </dd>
                 </div>
+                {d.conceptDoi && (
+                  <div><dt class="text-xs font-semibold tracking-wide text-slate-500 uppercase">DOI, all versions</dt><dd class="mt-0.5 break-all"><a href={`https://doi.org/${d.conceptDoi}`} target="_blank" rel="noopener noreferrer" class="text-primary-700 hover:underline">{d.conceptDoi}</a></dd></div>
+                )}
                 {d.doi && (
-                  <div><dt class="text-xs font-semibold tracking-wide text-slate-500 uppercase">DOI</dt><dd class="mt-0.5 break-all"><a href={doiUrl} target="_blank" rel="noopener noreferrer" class="text-primary-700 hover:underline">{d.doi}</a></dd></div>
+                  <div><dt class="text-xs font-semibold tracking-wide text-slate-500 uppercase">{d.conceptDoi && d.version ? `DOI, version ${d.version}` : "DOI"}</dt><dd class="mt-0.5 break-all"><a href={doiUrl} target="_blank" rel="noopener noreferrer" class="text-primary-700 hover:underline">{d.doi}</a></dd></div>
                 )}
               </dl>
               <div class="mt-5 flex flex-col gap-2">
@@ -200,7 +203,7 @@ const fmtMonth = (d: Date) => d.toLocaleDateString("en-GB", { month: "long", yea
           {papers.length > 0 && (
             <div class="mt-8">
               <h3 class="font-sans text-xs font-semibold tracking-[0.1em] text-slate-600 uppercase">Described in</h3>
-              <PubList pubs={papers} />
+              <PubList pubs={papers} datasetLinks={false} />
             </div>
           )}
 

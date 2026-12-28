@@ -15,6 +15,7 @@ repository:
   name: "Zenodo"
   url: "https://zenodo.org/records/20287300"
 doi: "10.5281/zenodo.20287300"
+conceptDoi: "10.5281/zenodo.20287299"
 license:
   name: "CC BY 4.0"
   url: "https://creativecommons.org/licenses/by/4.0/"
