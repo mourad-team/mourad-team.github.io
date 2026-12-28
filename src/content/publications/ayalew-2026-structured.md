@@ -6,6 +6,7 @@ authors:
   - "Seppänen T"
   - "Oussalah M"
 year: 2026
+date: 2026-06-17
 journal: "Communications in computer and information science"
 doi: "10.1007/978-3-032-28819-6_38"
 url: "https://doi.org/10.1007/978-3-032-28819-6_38"

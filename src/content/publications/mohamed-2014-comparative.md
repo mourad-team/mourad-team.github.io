@@ -4,6 +4,7 @@ authors:
   - "Mohamed M"
   - "Oussalah M"
 year: 2014
+date: 2014-01-01
 journal: "Proceedings of the First AHA!-Workshop on Information Discovery in Text, 37-42"
 doi: "10.3115/v1/w14-4507"
 url: "https://doi.org/10.3115/v1/w14-4507"

@@ -7,6 +7,7 @@ authors:
   - "Aboeleinen M"
   - "Oussalah M"
 year: 2018
+date: 2018-08-01
 journal: "IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining (ASONAM)"
 doi: "10.1109/asonam.2018.8508276"
 url: "https://doi.org/10.1109/asonam.2018.8508276"

@@ -4,6 +4,7 @@ authors:
   - "Voitenko A"
   - "Oussalah M"
 year: 2025
+date: 2025-12-08
 journal: "IEEE International Conference on Big Data (BigData)"
 doi: "10.1109/bigdata66926.2025.11400917"
 url: "https://doi.org/10.1109/bigdata66926.2025.11400917"

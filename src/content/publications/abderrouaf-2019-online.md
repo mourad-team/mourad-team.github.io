@@ -4,6 +4,7 @@ authors:
   - "Abderrouaf C"
   - "Oussalah M"
 year: 2019
+date: 2019-12-01
 journal: "IEEE International Conference on Big Data (BigData)"
 doi: "10.1109/bigdata47090.2019.9006336"
 url: "https://doi.org/10.1109/bigdata47090.2019.9006336"

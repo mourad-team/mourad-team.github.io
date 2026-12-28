@@ -4,6 +4,7 @@ authors:
   - "Demil G"
   - "Oussalah M"
 year: 2026
+date: 2026-05-23
 journal: "ISPRS Journal of Photogrammetry and Remote Sensing"
 doi: "10.1016/j.isprsjprs.2026.05.028"
 url: "https://doi.org/10.1016/j.isprsjprs.2026.05.028"

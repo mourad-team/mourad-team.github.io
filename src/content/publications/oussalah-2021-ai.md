@@ -3,6 +3,7 @@ title: "AI Explainability. A Bridge Between Machine Vision and Natural Language 
 authors:
   - "Oussalah M"
 year: 2021
+date: 2021-02-21
 journal: "Lecture notes in computer science"
 doi: "10.1007/978-3-030-68796-0_19"
 url: "https://doi.org/10.1007/978-3-030-68796-0_19"

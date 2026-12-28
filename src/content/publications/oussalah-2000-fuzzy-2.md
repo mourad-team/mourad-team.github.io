@@ -3,6 +3,7 @@ title: "Fuzzy linear regression for contact identification"
 authors:
   - "Oussalah M"
 year: 2000
+date: 2000-01-01
 journal: "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
 doi: "10.1109/robot.2000.845295"
 url: "https://doi.org/10.1109/robot.2000.845295"

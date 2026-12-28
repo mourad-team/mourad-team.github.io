@@ -5,6 +5,7 @@ authors:
   - "Ferguene F"
   - "Oussalah M"
 year: 2025
+date: 2025-12-09
 journal: "arXiv"
 doi: "10.48550/arxiv.2512.08436"
 url: "https://doi.org/10.48550/arxiv.2512.08436"

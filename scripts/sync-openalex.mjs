@@ -15,6 +15,11 @@
  * PI first/last flag and suggested research areas (from its title, venue and
  * OpenAlex topics; check them).
  *
+ * It also keeps the site current: a preprint on the site whose published
+ * version has appeared is moved to that version (venue, DOI, year, date), and
+ * any paper without a `date` gets its publication date, which orders papers
+ * within a year on the Publications page.
+ *
  * scripts/data/openalex-sync.json remembers what was added, so a paper deleted
  * by hand is never added again, and holds an `ignore` list of OpenAlex ids
  * (e.g. "W4400000000") that must never be added.
@@ -194,7 +199,14 @@ function loadSite() {
   for (const f of fs.readdirSync(PUBS).filter((f) => f.endsWith(".md"))) {
     const text = fs.readFileSync(path.join(PUBS, f), "utf8");
     const fm = parseYaml(text.split(/^---$/m)[1] ?? "") ?? {};
-    pubs.push({ slug: f.slice(0, -3), title: fm.title ?? "", doi: bareDoi(fm.doi), type: /arxiv|preprint/i.test(fm.journal ?? "") ? "preprint" : "" });
+    pubs.push({
+      slug: f.slice(0, -3),
+      title: fm.title ?? "",
+      year: fm.year,
+      doi: bareDoi(fm.doi),
+      hasDate: fm.date != null,
+      type: /arxiv|preprint|ssrn|research square|techrxiv/i.test(fm.journal ?? "") ? "preprint" : "",
+    });
   }
   const people = fs.readdirSync(PEOPLE).filter((f) => f.endsWith(".md")).map((f) => {
     const fm = parseYaml(fs.readFileSync(path.join(PEOPLE, f), "utf8").split(/^---$/m)[1] ?? "") ?? {};
@@ -262,6 +274,7 @@ function toPublication(work, people, slugs) {
     ...authors.map((a) => `  - ${q(a)}`),
     ...(otherAuthors.length ? ["otherAuthors:", ...otherAuthors.map((a) => `  - ${q(a)}`)] : []),
     `year: ${year}`,
+    ...(work.publication_date ? [`date: ${work.publication_date}`] : []),
     ...(venue ? [`journal: ${q(venue)}`] : []),
     ...(doi ? [`doi: ${q(doi)}`] : []),
     `url: ${q(url)}`,
@@ -278,6 +291,17 @@ function toPublication(work, people, slugs) {
   return { slug, text: lines.join("\n"), title: cleanTitle(work.title), venue, year, areas, url };
 }
 
+// Set a frontmatter key, or add it on the line after `after` (only the first
+// frontmatter block is touched).
+function setAfter(text, key, value, after) {
+  const [head, ...rest] = text.split(/^---$/m).slice(1);
+  const re = new RegExp(`^${key}:.*$`, "m");
+  const fm = re.test(head)
+    ? head.replace(re, `${key}: ${value}`)
+    : head.replace(new RegExp(`^${after}:.*$`, "m"), (t) => `${t}\n${key}: ${value}`);
+  return ["", fm, ...rest].join("---");
+}
+
 // --------------------------------------------------------------- main
 async function main() {
   const write = process.argv.includes("--write");
@@ -290,18 +314,33 @@ async function main() {
   const siteDois = new Set(pubs.map((p) => p.doi).filter(Boolean));
   const id = (w) => w.id.replace("https://openalex.org/", "");
 
-  // A preprint this script added earlier may since have been published: move its
-  // file to the published version (venue, DOI, link, year) instead of adding a twin.
-  const autoAdded = new Set(Object.values(state.added));
+  // A preprint on the site (added by this script or imported from Google Scholar)
+  // may since have been published: move its file to the published version (venue,
+  // DOI, link, year, date) instead of adding a twin. Skipped when the published
+  // version is already on the site as its own entry.
   const upgrades = [];
   for (const w of works) {
     if (w.type === "preprint" || !PAPER_TYPES.has(w.type) || !w.title) continue;
     if (state.ignore.includes(id(w)) || state.added[id(w)]) continue;
     if (bareDoi(w.doi) && siteDois.has(bareDoi(w.doi))) continue;
-    const pre = pubs.find((p) => p.type === "preprint" && autoAdded.has(p.slug) && sameTitle(w.title, p.title, true));
+    if (pubs.some((p) => p.type !== "preprint" && sameTitle(w.title, p.title))) continue;
+    const pre = pubs.find((p) => p.type === "preprint" && sameTitle(w.title, p.title, true));
     if (pre && !upgrades.some((u) => u.slug === pre.slug)) upgrades.push({ slug: pre.slug, work: w });
   }
   const upgradedIds = new Set(upgrades.map((u) => id(u.work)));
+  const upgradedSlugs = new Set(upgrades.map((u) => u.slug));
+
+  // Publication dates order papers within a year (newest first). Fill in the date
+  // of any site paper that lacks one, from its OpenAlex record: same DOI, or the
+  // same title and year.
+  const dates = [];
+  for (const p of pubs) {
+    if (p.hasDate || upgradedSlugs.has(p.slug)) continue;
+    const w =
+      (p.doi && works.find((x) => bareDoi(x.doi) === p.doi)) ||
+      works.find((x) => x.publication_year === p.year && sameTitle(x.title, p.title));
+    if (w?.publication_date && w.publication_year === p.year) dates.push({ slug: p.slug, date: w.publication_date });
+  }
 
   const candidates = works
     .filter((w) => PAPER_TYPES.has(w.type) && w.title && w.publication_year >= thisYear - 1)
@@ -328,11 +367,12 @@ async function main() {
     lines.push("", "### Preprints now published", "",
       ...upgrades.map((u) => `- \`${u.slug}\`: now in ${venueOf(u.work) || "a journal"} (${u.work.publication_year})`));
   }
+  if (dates.length) lines.push("", `Publication dates filled in for ${dates.length} paper(s).`);
   console.log(lines.join("\n"));
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
 
   if (!write) {
-    if (added.length || upgrades.length) console.log("\nDry run: nothing was written. Re-run with --write to apply.");
+    if (added.length || upgrades.length || dates.length) console.log("\nDry run: nothing was written. Re-run with --write to apply.");
     return;
   }
   for (const u of upgrades) {
@@ -344,6 +384,7 @@ async function main() {
         : text.replace(/^title:.*$/m, (t) => `${t}\n${key}: ${value}`);
     let text = fs.readFileSync(file, "utf8");
     text = set(text, "year", u.work.publication_year);
+    if (u.work.publication_date) text = setAfter(text, "date", u.work.publication_date, "year");
     if (venueOf(u.work)) text = set(text, "journal", JSON.stringify(venueOf(u.work)));
     if (doi) {
       text = set(text, "doi", JSON.stringify(doi));
@@ -353,10 +394,15 @@ async function main() {
     fs.writeFileSync(file, text);
     state.added[id(u.work)] = u.slug;
   }
+  for (const d of dates) {
+    const file = path.join(PUBS, `${d.slug}.md`);
+    fs.writeFileSync(file, setAfter(fs.readFileSync(file, "utf8"), "date", d.date, "year"));
+  }
   for (const a of added) {
     fs.writeFileSync(path.join(PUBS, `${a.slug}.md`), a.text);
     state.added[id(a.work)] = a.slug;
   }
+  if (dates.length) console.log(`Filled in ${dates.length} publication date(s).`);
   if (added.length || upgrades.length) {
     fs.writeFileSync(STATE, JSON.stringify({ orcid: PI_ORCID, ...state }, null, 2) + "\n");
     console.log(`\nWrote ${added.length} new and ${upgrades.length} updated file(s) in src/content/publications/.`);

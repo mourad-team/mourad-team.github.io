@@ -4,6 +4,7 @@ authors:
   - "Xiao J"
   - "Oussalah M"
 year: 2016
+date: 2016-11-01
 journal: "Journal of Intelligent & Fuzzy Systems"
 doi: "10.3233/jifs-169087"
 url: "https://doi.org/10.3233/jifs-169087"

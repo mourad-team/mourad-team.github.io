@@ -5,6 +5,7 @@ authors:
   - "Fergani L"
   - "Oussalah M"
 year: 2025
+date: 2025-09-01
 journal: "Wireless Personal Communications"
 doi: "10.1007/s11277-025-11838-9"
 url: "https://doi.org/10.1007/s11277-025-11838-9"

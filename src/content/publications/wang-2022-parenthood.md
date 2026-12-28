@@ -6,6 +6,7 @@ authors:
   - "Niemelä M"
   - "Ristikari T"
 year: 2022
+date: 2022-12-01
 journal: "International Conference on Computational Science and Computational Intelligence (CSCI)"
 doi: "10.1109/csci58124.2022.00142"
 url: "https://doi.org/10.1109/csci58124.2022.00142"

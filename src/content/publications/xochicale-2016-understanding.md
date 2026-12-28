@@ -5,6 +5,7 @@ authors:
   - "Baber C"
   - "Oussalah M"
 year: 2016
+date: 2016-06-20
 journal: "ACM International Symposium on Pervasive Displays (PerDis)"
 doi: "10.1145/2914920.2940337"
 url: "https://doi.org/10.1145/2914920.2940337"

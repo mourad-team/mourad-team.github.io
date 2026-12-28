@@ -6,6 +6,7 @@ authors:
   - "Kløve B"
   - "Haghighi AT"
 year: 2020
+date: 2020-11-21
 journal: "Environmental Monitoring and Assessment"
 doi: "10.1007/s10661-020-08712-5"
 pmid: "33219863"

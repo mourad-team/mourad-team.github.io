@@ -9,6 +9,7 @@ authors:
   - "Peyrodie L"
   - "Verclytte S"
 year: 2015
+date: 2015-06-24
 journal: "International Journal for Numerical Methods in Biomedical Engineering"
 doi: "10.1002/cnm.2726"
 pmid: "26009857"

@@ -192,7 +192,7 @@ const filters = [
       const arr = [...items].sort((a, b) =>
         sort === "citations"
           ? num(b, "citations") - num(a, "citations") || num(b, "year") - num(a, "year")
-          : num(b, "year") - num(a, "year"),
+          : num(b, "year") - num(a, "year") || num(b, "date") - num(a, "date"),
       );
       for (const li of arr) list.appendChild(li);
     }

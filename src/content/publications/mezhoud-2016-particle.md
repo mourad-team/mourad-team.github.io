@@ -7,6 +7,7 @@ authors:
   - "Zaatri A"
   - "Hammoudi Z"
 year: 2016
+date: 2016-10-01
 journal: "International Conference for Students on Applied Engineering (ICSAE)"
 doi: "10.1109/icsae.2016.7810221"
 url: "https://doi.org/10.1109/icsae.2016.7810221"

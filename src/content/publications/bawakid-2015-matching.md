@@ -6,6 +6,7 @@ authors:
   - "AFZAL N"
   - "Shim S"
 year: 2015
+date: 2015-01-01
 journal: "TURKISH JOURNAL OF ELECTRICAL ENGINEERING & COMPUTER SCIENCES"
 doi: "10.3906/elk-1304-237"
 url: "https://doi.org/10.3906/elk-1304-237"

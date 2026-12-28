@@ -5,6 +5,7 @@ authors:
   - "Demil G"
   - "Oussalah M"
 year: 2025
+date: 2025-06-20
 journal: "arXiv"
 doi: "10.48550/arxiv.2506.18926"
 url: "https://doi.org/10.48550/arxiv.2506.18926"

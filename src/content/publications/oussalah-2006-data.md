@@ -3,6 +3,7 @@ title: "Data fusion: a study of adaptative combinations with incomplete certaint
 authors:
   - "Oussalah M"
 year: 2006
+date: 2006-10-01
 journal: "Kybernetes 35 (9), 1452-1491"
 doi: "10.1108/03684920610688496"
 url: "https://doi.org/10.1108/03684920610688496"

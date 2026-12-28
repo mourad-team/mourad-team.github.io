@@ -7,6 +7,7 @@ authors:
   - "Fergani L"
   - "Oussalah M"
 year: 2024
+date: 2024-11-05
 journal: "International Conference on Advanced Electrical Engineering (ICAEE)"
 doi: "10.1109/icaee61760.2024.10783291"
 url: "https://doi.org/10.1109/icaee61760.2024.10783291"

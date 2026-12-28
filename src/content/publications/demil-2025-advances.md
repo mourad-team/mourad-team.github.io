@@ -6,6 +6,7 @@ authors:
   - "Kløve B"
   - "Oussalah M"
 year: 2025
+date: 2025-02-22
 journal: "Journal of Hydrology"
 doi: "10.1016/j.jhydrol.2025.132855"
 url: "https://doi.org/10.1016/j.jhydrol.2025.132855"

@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Ouldali A"
 year: 2010
+date: 2010-01-01
 journal: "Communications in computer and information science"
 doi: "10.1007/978-3-642-14055-6_22"
 url: "https://doi.org/10.1007/978-3-642-14055-6_22"

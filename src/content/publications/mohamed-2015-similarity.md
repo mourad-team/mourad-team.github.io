@@ -4,6 +4,7 @@ authors:
   - "Mohamed M"
   - "Oussalah M"
 year: 2015
+date: 2015-08-01
 journal: "IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)"
 doi: "10.1109/trustcom.2015.565"
 url: "https://doi.org/10.1109/trustcom.2015.565"

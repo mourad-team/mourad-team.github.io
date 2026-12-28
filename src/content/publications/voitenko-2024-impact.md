@@ -4,6 +4,7 @@ authors:
   - "Voitenko A"
   - "Oussalah M"
 year: 2024
+date: 2024-09-02
 journal: "IEEE International Conference on Cyber Security and Resilience (CSR)"
 doi: "10.1109/csr61664.2024.10679416"
 url: "https://doi.org/10.1109/csr61664.2024.10679416"

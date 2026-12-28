@@ -7,6 +7,7 @@ authors:
   - "Samai D"
   - "Oussalah M"
 year: 2017
+date: 2017-07-21
 journal: "Journal of Electronic Imaging"
 doi: "10.1117/1.jei.26.4.043007"
 url: "https://doi.org/10.1117/1.jei.26.4.043007"

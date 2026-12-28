@@ -5,6 +5,7 @@ authors:
   - "Zaatri A"
   - "Brussel HV"
 year: 2002
+date: 2002-06-01
 journal: "Journal of Intelligent & Robotic Systems"
 doi: "10.1023/a:1015694125384"
 url: "https://doi.org/10.1023/a:1015694125384"

@@ -3,6 +3,7 @@ title: "Suboptimal Multiple Model Filter for Mobile Robot Localization"
 authors:
   - "Oussalah M"
 year: 2001
+date: 2001-12-01
 journal: "The International Journal of Robotics Research"
 doi: "10.1177/02783640122068236"
 url: "https://doi.org/10.1177/02783640122068236"

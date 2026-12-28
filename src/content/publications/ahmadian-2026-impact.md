@@ -6,6 +6,7 @@ authors:
   - "Ahmadian M"
   - "Oussalah M"
 year: 2026
+date: 2026-05-07
 journal: "Multimedia Tools and Applications"
 doi: "10.1007/s11042-026-21677-w"
 url: "https://doi.org/10.1007/s11042-026-21677-w"

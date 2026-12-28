@@ -5,6 +5,7 @@ authors:
   - "Escallier B"
   - "Daher DB"
 year: 2016
+date: 2016-03-12
 journal: "Knowledge-Based Systems"
 doi: "10.1016/j.knosys.2016.02.015"
 url: "https://doi.org/10.1016/j.knosys.2016.02.015"

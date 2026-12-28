@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Arhab N"
 year: 2022
+date: 2022-06-01
 journal: "Language Resources and Evaluation Conference (LREC)"
 doi: "10.63317/2vo658547an5"
 url: "https://doi.org/10.63317/2vo658547an5"

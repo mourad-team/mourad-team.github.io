@@ -3,6 +3,7 @@ title: "Content Based Image Retrieval: Review of State of Art and Future Directi
 authors:
   - "Oussalah M"
 year: 2008
+date: 2008-11-01
 journal: "International Conference on Image Processing Theory, Tools and Applications (IPTA)"
 doi: "10.1109/ipta.2008.4743799"
 url: "https://doi.org/10.1109/ipta.2008.4743799"

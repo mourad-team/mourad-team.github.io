@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Schutter JD"
 year: 2000
+date: 2000-08-01
 journal: "International FLINS Conference on Fuzzy Logic and Intelligent Technologies in Nuclear Science (FLINS)"
 doi: "10.1142/9789812792631_0027"
 url: "https://doi.org/10.1142/9789812792631_0027"

@@ -5,6 +5,7 @@ authors:
   - "Jahan S"
   - "Oussalah M"
 year: 2021
+date: 2021-06-23
 journal: "Online Social Networks and Media"
 doi: "10.1016/j.osnem.2021.100153"
 url: "https://doi.org/10.1016/j.osnem.2021.100153"

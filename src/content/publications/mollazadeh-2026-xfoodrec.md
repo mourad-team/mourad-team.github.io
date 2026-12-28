@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Rostami M"
 year: 2026
+date: 2026-07-19
 journal: "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)"
 doi: "10.1145/3805712.3808380"
 url: "https://doi.org/10.1145/3805712.3808380"

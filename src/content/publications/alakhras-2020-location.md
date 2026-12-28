@@ -5,6 +5,7 @@ authors:
   - "Hussein MI"
   - "Oussalah M"
 year: 2020
+date: 2020-01-17
 journal: "Journal of Sensors"
 doi: "10.1155/2020/7801752"
 url: "https://doi.org/10.1155/2020/7801752"

@@ -7,6 +7,7 @@ authors:
   - "Heikkonen J"
   - "Oussalah M"
 year: 2026
+date: 2026-08-01
 journal: "IEEE International Geoscience and Remote Sensing Symposium (IGARSS)"
 doi: "10.1109/igarss60577.2026.11730186"
 url: "https://doi.org/10.1109/igarss60577.2026.11730186"

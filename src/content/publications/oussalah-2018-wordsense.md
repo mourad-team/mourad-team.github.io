@@ -5,6 +5,7 @@ authors:
   - "Vaisanen M"
   - "Gilman E"
 year: 2018
+date: 2018-07-01
 journal: "IEEE International Conference on Information Reuse and Integration (IRI)"
 doi: "10.1109/iri.2018.00024"
 url: "https://doi.org/10.1109/iri.2018.00024"

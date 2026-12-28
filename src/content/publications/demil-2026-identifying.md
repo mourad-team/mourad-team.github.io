@@ -7,6 +7,7 @@ authors:
   - "Heikkonen J"
   - "Oussalah M"
 year: 2026
+date: 2026-03-14
 journal: "EGU General Assembly Conference Abstracts"
 doi: "10.5194/egusphere-egu26-21040"
 url: "https://doi.org/10.5194/egusphere-egu26-21040"

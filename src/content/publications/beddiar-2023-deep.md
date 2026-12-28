@@ -6,6 +6,7 @@ authors:
   - "Muhammad U"
   - "Seppänen T"
 year: 2023
+date: 2023-09-22
 journal: "Knowledge-Based Systems"
 doi: "10.1016/j.knosys.2023.110985"
 url: "https://doi.org/10.1016/j.knosys.2023.110985"

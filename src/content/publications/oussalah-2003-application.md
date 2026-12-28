@@ -5,6 +5,7 @@ authors:
   - "Maaref H"
   - "Barret C"
 year: 2003
+date: 2003-10-01
 journal: "Journal of Intelligent & Robotic Systems"
 doi: "10.1023/a:1027310130169"
 url: "https://doi.org/10.1023/a:1027310130169"

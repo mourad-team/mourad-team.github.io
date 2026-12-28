@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Seppänen T"
 year: 2023
+date: 2023-09-20
 journal: "International Workshop on Content-Based Multimedia Indexing (CBMI)"
 doi: "10.1145/3617233.3617246"
 url: "https://doi.org/10.1145/3617233.3617246"

@@ -4,6 +4,7 @@ authors:
   - "Xiao J"
   - "Oussalah M"
 year: 2015
+date: 2015-02-24
 journal: "IEEE Transactions on Circuits and Systems for Video Technology"
 doi: "10.1109/tcsvt.2015.2406193"
 url: "https://doi.org/10.1109/tcsvt.2015.2406193"

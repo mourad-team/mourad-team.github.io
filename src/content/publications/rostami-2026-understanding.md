@@ -4,6 +4,7 @@ authors:
   - "Rostami M"
   - "Oussalah M"
 year: 2026
+date: 2026-11-09
 journal: "International Workshop on Human-centric Multimedia Analysis (HCMA)"
 doi: "10.1145/3841192.3841749"
 url: "https://doi.org/10.1145/3841192.3841749"

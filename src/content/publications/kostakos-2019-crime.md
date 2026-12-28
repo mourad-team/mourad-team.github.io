@@ -6,6 +6,7 @@ authors:
   - "Lin B"
   - "Oussalah M"
 year: 2019
+date: 2019-11-01
 journal: "European Intelligence and Security Informatics Conference"
 doi: "10.1109/eisic49498.2019.9108861"
 url: "https://doi.org/10.1109/eisic49498.2019.9108861"

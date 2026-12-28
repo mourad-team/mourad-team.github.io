@@ -3,6 +3,7 @@ title: "From Measurements to Validation — Soft Computing Contributions"
 authors:
   - "Oussalah M"
 year: 2004
+date: 2004-01-01
 journal: "Springer eBooks"
 doi: "10.1007/978-3-662-07950-8_6"
 url: "https://doi.org/10.1007/978-3-662-07950-8_6"

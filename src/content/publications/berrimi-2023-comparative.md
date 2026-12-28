@@ -6,6 +6,7 @@ authors:
   - "Moussaouı A"
   - "Saidi M"
 year: 2023
+date: 2023-01-01
 journal: "SSRN Electronic Journal"
 doi: "10.2139/ssrn.4361591"
 url: "https://doi.org/10.2139/ssrn.4361591"

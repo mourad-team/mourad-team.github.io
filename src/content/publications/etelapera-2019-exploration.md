@@ -4,6 +4,7 @@ authors:
   - "Eteläperä M"
   - "Oussalah M"
 year: 2019
+date: 2019-12-01
 journal: "IEEE International Symposium on Parallel and Distributed Processing with Applications (ISPA)"
 doi: "10.1109/ispa-bdcloud-sustaincom-socialcom48970.2019.00241"
 url: "https://doi.org/10.1109/ispa-bdcloud-sustaincom-socialcom48970.2019.00241"

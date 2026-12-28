@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Schutter JD"
 year: 2000
+date: 2000-12-01
 journal: "Information Sciences"
 doi: "10.1016/s0020-0255(00)00076-1"
 url: "https://doi.org/10.1016/s0020-0255(00)00076-1"

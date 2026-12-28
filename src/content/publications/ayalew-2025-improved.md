@@ -9,6 +9,7 @@ authors:
   - "Abuhayi BM"
   - "Oussalah M"
 year: 2025
+date: 2025-02-19
 journal: "Discover Applied Sciences"
 doi: "10.1007/s42452-025-06504-5"
 url: "https://doi.org/10.1007/s42452-025-06504-5"

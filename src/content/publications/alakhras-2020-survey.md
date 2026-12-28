@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Hussein MI"
 year: 2020
+date: 2020-05-07
 journal: "EURASIP Journal on Wireless Communications and Networking"
 doi: "10.1186/s13638-020-01703-7"
 url: "https://doi.org/10.1186/s13638-020-01703-7"

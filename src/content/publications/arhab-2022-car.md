@@ -6,6 +6,7 @@ authors:
   - "Jutila J"
   - "Outila T"
 year: 2022
+date: 2022-09-11
 journal: "ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp)"
 doi: "10.1145/3544793.3563400"
 url: "https://doi.org/10.1145/3544793.3563400"

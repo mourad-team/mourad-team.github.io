@@ -4,6 +4,7 @@ authors:
   - "Voitenko A"
   - "Oussalah M"
 year: 2024
+date: 2024-10-14
 journal: "International Conference on Image Processing Theory, Tools and Applications (IPTA)"
 doi: "10.1109/ipta62886.2024.10755525"
 url: "https://doi.org/10.1109/ipta62886.2024.10755525"

@@ -13,6 +13,7 @@ authors:
   - "Kløve B"
   - "Haghighi AT"
 year: 2022
+date: 2022-06-05
 journal: "Hydrological Processes"
 doi: "10.1002/hyp.14560"
 url: "https://doi.org/10.1002/hyp.14560"

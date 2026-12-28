@@ -6,6 +6,7 @@ authors:
   - "Hosseini E"
   - "Oussalah M"
 year: 2026
+date: 2026-03-01
 journal: "Biomedical Signal Processing and Control"
 doi: "10.1016/j.bspc.2025.109040"
 url: "https://doi.org/10.1016/j.bspc.2025.109040"

@@ -6,6 +6,7 @@ authors:
   - "Moussaouı A"
   - "Saidi M"
 year: 2023
+date: 2023-03-24
 journal: "ACM Transactions on Asian and Low-Resource Language Information Processing"
 doi: "10.1145/3578265"
 url: "https://doi.org/10.1145/3578265"

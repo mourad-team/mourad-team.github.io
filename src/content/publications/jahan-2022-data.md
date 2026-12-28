@@ -6,6 +6,7 @@ authors:
   - "Oussalah M"
   - "Mohamed M"
 year: 2022
+date: 2022-06-01
 journal: "Language Resources and Evaluation Conference (LREC)"
 doi: "10.63317/4qgkngfpb4vm"
 url: "https://doi.org/10.63317/4qgkngfpb4vm"

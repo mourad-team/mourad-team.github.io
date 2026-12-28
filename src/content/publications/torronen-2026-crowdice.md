@@ -6,6 +6,7 @@ authors:
   - "Oussalah M"
   - "Haghighi AT"
 year: 2026
+date: 2026-07-01
 journal: "Hydrology research"
 doi: "10.1016/j.hydrch.2026.100038"
 url: "https://doi.org/10.1016/j.hydrch.2026.100038"

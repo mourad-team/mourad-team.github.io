@@ -7,6 +7,7 @@ authors:
   - "Oussalah M"
   - "Saghari S"
 year: 2023
+date: 2023-01-10
 journal: "Information Sciences"
 doi: "10.1016/j.ins.2023.01.051"
 url: "https://doi.org/10.1016/j.ins.2023.01.051"

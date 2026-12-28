@@ -7,6 +7,7 @@ authors:
   - "Jalali SMJ"
   - "Oussalah M"
 year: 2023
+date: 2023-02-24
 journal: "Expert Systems with Applications"
 doi: "10.1016/j.eswa.2023.119719"
 url: "https://doi.org/10.1016/j.eswa.2023.119719"

@@ -6,6 +6,7 @@ authors:
   - "Khireddine A"
   - "Oussalah M"
 year: 2015
+date: 2015-10-01
 journal: "International Journal of Computer Theory and Engineering"
 doi: "10.7763/ijcte.2015.v7.985"
 url: "https://doi.org/10.7763/ijcte.2015.v7.985"

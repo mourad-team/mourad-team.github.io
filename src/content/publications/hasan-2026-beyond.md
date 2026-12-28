@@ -5,6 +5,7 @@ authors:
   - "Ayalew AM"
   - "Oussalah M"
 year: 2026
+date: 2026-01-01
 journal: "Social Media Mining for Health Research and Applications Workshop and Shared Tasks (SMM4H)"
 doi: "10.18653/v1/2026.smm4h-1.16"
 url: "https://doi.org/10.18653/v1/2026.smm4h-1.16"

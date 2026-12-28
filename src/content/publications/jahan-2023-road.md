@@ -10,6 +10,7 @@ authors:
 otherAuthors:
   - "Islam M" # Mominul Islam, not Moinul Islam (m-islam)
 year: 2023
+date: 2023-10-16
 journal: "International Conference on Image Processing Theory, Tools and Applications (IPTA)"
 doi: "10.1109/ipta59101.2023.10320029"
 url: "https://doi.org/10.1109/ipta59101.2023.10320029"

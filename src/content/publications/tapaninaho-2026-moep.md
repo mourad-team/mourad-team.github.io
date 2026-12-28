@@ -4,6 +4,7 @@ authors:
   - "Tapaninaho J"
   - "Oussalah M"
 year: 2026
+date: 2026-09-11
 journal: "Neural Networks"
 doi: "10.1016/j.neunet.2026.109617"
 pmid: "42748806"

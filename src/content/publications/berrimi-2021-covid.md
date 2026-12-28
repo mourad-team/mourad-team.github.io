@@ -8,6 +8,7 @@ authors:
   - "Oussalah M"
   - "Chabane M"
 year: 2021
+date: 2021-03-30
 journal: "International Conference of Women in Data Science at Taif University (WiDSTaif)"
 doi: "10.1109/widstaif52235.2021.9430229"
 url: "https://doi.org/10.1109/widstaif52235.2021.9430229"

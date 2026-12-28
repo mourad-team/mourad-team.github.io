@@ -62,6 +62,10 @@ const publications = defineCollection({
     // member's name (e.g. "Islam M" is Mominul Islam here, not Moinul Islam).
     otherAuthors: z.array(z.string()).default([]),
     year: z.number(),
+    // When the paper became available (online-first or posting date; filled in from
+    // OpenAlex by scripts/sync-openalex.mjs, editable by hand). It orders
+    // papers within a year, newest first. Papers without one come after the dated ones.
+    date: z.coerce.date().optional(),
     journal: z.string().optional(),
     doi: z.string().optional(),
     pmid: z.string().optional(),

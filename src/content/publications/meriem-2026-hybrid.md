@@ -6,6 +6,7 @@ authors:
   - "Fergani L"
   - "Oussalah M"
 year: 2026
+date: 2026-10-01
 journal: "International Conference on Electrical Sciences and Technologies in Maghreb"
 doi: "10.1109/cistem68888.2026.11807839"
 url: "https://doi.org/10.1109/cistem68888.2026.11807839"

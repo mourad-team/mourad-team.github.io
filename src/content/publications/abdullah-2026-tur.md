@@ -6,6 +6,7 @@ authors:
   - "Mirjalili S"
   - "Oussalah M"
 year: 2026
+date: 2026-04-30
 journal: "arXiv"
 doi: "10.48550/arxiv.2605.00224"
 url: "https://doi.org/10.48550/arxiv.2605.00224"

@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Schutter JD"
 year: 2001
+date: 2001-01-01
 journal: "Joint IFSA World Congress and NAFIPS International Conference"
 doi: "10.1109/nafips.2001.943831"
 url: "https://doi.org/10.1109/nafips.2001.943831"

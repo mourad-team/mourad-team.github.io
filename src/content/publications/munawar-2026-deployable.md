@@ -4,6 +4,7 @@ authors:
   - "Munawar M"
   - "Oussalah M"
 year: 2026
+date: 2026-01-28
 journal: "Expert Systems with Applications"
 doi: "10.1016/j.eswa.2026.131347"
 url: "https://doi.org/10.1016/j.eswa.2026.131347"

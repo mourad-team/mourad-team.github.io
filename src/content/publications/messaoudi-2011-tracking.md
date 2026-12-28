@@ -5,6 +5,7 @@ authors:
   - "Ouldali A"
   - "Oussalah M"
 year: 2011
+date: 2011-05-01
 journal: "International Workshop on Systems, Signal Processing and their Applications"
 doi: "10.1109/wosspa.2011.5931433"
 url: "https://doi.org/10.1109/wosspa.2011.5931433"

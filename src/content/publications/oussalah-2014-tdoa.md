@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Li H"
 year: 2014
+date: 2014-10-30
 journal: "Transactions on Networks and Communications"
 doi: "10.14738/tnc.25.515"
 url: "https://doi.org/10.14738/tnc.25.515"

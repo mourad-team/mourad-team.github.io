@@ -8,6 +8,7 @@ authors:
   - "Nini B"
   - "Bounab Y"
 year: 2020
+date: 2020-11-09
 journal: "International Conference on Image Processing Theory, Tools and Applications (IPTA)"
 doi: "10.1109/ipta50016.2020.9286456"
 url: "https://doi.org/10.1109/ipta50016.2020.9286456"

@@ -4,6 +4,7 @@ authors:
   - "Nefti‐Meziani S"
   - "Oussalah M"
 year: 2004
+date: 2004-01-01
 journal: "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics"
 doi: "10.1109/icsmc.2004.1401288"
 url: "https://doi.org/10.1109/icsmc.2004.1401288"

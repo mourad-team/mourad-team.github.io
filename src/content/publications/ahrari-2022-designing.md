@@ -6,6 +6,7 @@ authors:
   - "Rossi PM"
   - "Oussalah M"
 year: 2022
+date: 2022-03-27
 journal: "EGU General Assembly Conference Abstracts"
 doi: "10.5194/egusphere-egu22-2819"
 url: "https://doi.org/10.5194/egusphere-egu22-2819"

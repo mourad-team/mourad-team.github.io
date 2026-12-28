@@ -4,6 +4,7 @@ authors:
   - "Islam MM"
   - "Oussalah M"
 year: 2026
+date: 2026-06-06
 journal: "Neural Networks"
 doi: "10.1016/j.neunet.2026.109160"
 pmid: "42302471"

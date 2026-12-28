@@ -10,6 +10,7 @@ authors:
   - "Jämsä TJ"
   - "Oussalah M"
 year: 2022
+date: 2022-07-30
 journal: "Medicine & Science in Sports & Exercise"
 doi: "10.1249/mss.0000000000003008"
 pmid: "35881930"

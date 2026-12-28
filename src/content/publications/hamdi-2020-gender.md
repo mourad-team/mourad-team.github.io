@@ -6,6 +6,7 @@ authors:
   - "Oussalah M"
   - "Saidi M"
 year: 2020
+date: 2020-09-06
 journal: "Lecture notes in networks and systems"
 doi: "10.1007/978-3-030-58861-8_11"
 url: "https://doi.org/10.1007/978-3-030-58861-8_11"

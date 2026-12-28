@@ -6,6 +6,7 @@ authors:
   - "Seppänen T"
   - "Jennane R"
 year: 2022
+date: 2022-11-01
 journal: "Applied Sciences"
 doi: "10.3390/app122111092"
 url: "https://doi.org/10.3390/app122111092"

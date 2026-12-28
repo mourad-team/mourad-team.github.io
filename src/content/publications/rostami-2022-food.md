@@ -7,7 +7,8 @@ authors:
   - "Forouzandeh S"
   - "Ahmadian S"
   - "Oussalah M"
-year: 2026
+year: 2022
+date: 2022-01-01
 journal: "International Joint Conference on Knowledge Discovery, Knowledge Engineering and Knowledge Management"
 doi: "10.5220/0011561700003335"
 url: "https://doi.org/10.5220/0011561700003335"

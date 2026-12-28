@@ -4,6 +4,7 @@ authors:
   - "Rostami M"
   - "Oussalah M"
 year: 2022
+date: 2022-06-03
 journal: "Online Social Networks and Media"
 doi: "10.1016/j.osnem.2022.100219"
 url: "https://doi.org/10.1016/j.osnem.2022.100219"

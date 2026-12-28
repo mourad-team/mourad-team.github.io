@@ -6,6 +6,7 @@ authors:
   - "Outila T"
   - "Jutila J"
 year: 2022
+date: 2022-08-01
 journal: "IEEE International Conference on Information Reuse and Integration (IRI)"
 doi: "10.1109/iri54793.2022.00066"
 url: "https://doi.org/10.1109/iri54793.2022.00066"

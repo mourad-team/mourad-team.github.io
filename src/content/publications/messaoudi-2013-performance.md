@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Abdelaziz O"
 year: 2013
+date: 2013-05-01
 journal: "International Workshop on Systems, Signal Processing and their Applications"
 doi: "10.1109/wosspa.2013.6602338"
 url: "https://doi.org/10.1109/wosspa.2013.6602338"

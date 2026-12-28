@@ -7,6 +7,7 @@ authors:
   - "Ristikari T"
   - "Virtanen PJ"
 year: 2023
+date: 2023-10-21
 journal: "Journal of Open Innovation: Technology, Market, and Complexity"
 doi: "10.1016/j.joitmc.2023.100157"
 url: "https://doi.org/10.1016/j.joitmc.2023.100157"

@@ -5,6 +5,7 @@ authors:
   - "Baber C"
   - "Oussalah M"
 year: 2017
+date: 2017-03-06
 journal: "ACM/IEEE International Conference on Human-Robot Interaction (HRI)"
 doi: "10.1145/3029798.3038320"
 url: "https://doi.org/10.1145/3029798.3038320"

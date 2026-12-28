@@ -3,6 +3,7 @@ title: "Hybrid fuzzy probabilistic data association filter and joint probabilist
 authors:
   - "Oussalah M"
 year: 2002
+date: 2002-05-01
 journal: "Information Sciences"
 doi: "10.1016/s0020-0255(02)00166-4"
 url: "https://doi.org/10.1016/s0020-0255(02)00166-4"

@@ -6,6 +6,7 @@ authors:
   - "Fatima U"
   - "Oussalah M"
 year: 2018
+date: 2018-07-30
 journal: "Data Science and Knowledge Engineering for Sensing Decision Support"
 doi: "10.1142/9789813273238_0078"
 url: "https://doi.org/10.1142/9789813273238_0078"

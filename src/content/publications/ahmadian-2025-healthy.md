@@ -7,6 +7,7 @@ authors:
   - "Oussalah M"
   - "Farrahi V"
 year: 2025
+date: 2025-01-20
 journal: "Knowledge and Information Systems"
 doi: "10.1007/s10115-024-02331-z"
 url: "https://doi.org/10.1007/s10115-024-02331-z"

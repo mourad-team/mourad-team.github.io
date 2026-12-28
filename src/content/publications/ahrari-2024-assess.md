@@ -10,6 +10,7 @@ authors:
   - "Kløve B"
   - "Haghighi AT"
 year: 2024
+date: 2024-06-13
 journal: "Smart Agricultural Technology"
 doi: "10.1016/j.atech.2024.100485"
 url: "https://doi.org/10.1016/j.atech.2024.100485"

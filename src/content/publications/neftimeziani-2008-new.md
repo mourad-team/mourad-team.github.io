@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Kaymak U"
 year: 2008
+date: 2008-02-01
 journal: "IEEE Transactions on Fuzzy Systems"
 doi: "10.1109/tfuzz.2007.902011"
 url: "https://doi.org/10.1109/tfuzz.2007.902011"

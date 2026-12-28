@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Newby MJ"
 year: 2002
+date: 2002-07-01
 journal: "International FLINS Conference on Fuzzy Logic and Intelligent Technologies in Nuclear Science (FLINS)"
 doi: "10.1142/9789812777102_0028"
 url: "https://doi.org/10.1142/9789812777102_0028"

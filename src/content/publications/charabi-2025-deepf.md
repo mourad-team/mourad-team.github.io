@@ -6,6 +6,7 @@ authors:
   - "Fergani B"
   - "Oussalah M"
 year: 2025
+date: 2025-09-29
 journal: "Cluster Computing"
 doi: "10.1007/s10586-025-05636-y"
 url: "https://doi.org/10.1007/s10586-025-05636-y"

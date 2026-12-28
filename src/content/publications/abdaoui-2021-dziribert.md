@@ -6,6 +6,7 @@ authors:
   - "Oussalah M"
   - "Moussaouı A"
 year: 2021
+date: 2021-09-25
 journal: "arXiv"
 doi: "10.48550/arxiv.2109.12346"
 url: "https://doi.org/10.48550/arxiv.2109.12346"

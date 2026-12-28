@@ -6,6 +6,7 @@ authors:
   - "Mezhoud N"
   - "Khireddine A"
 year: 2017
+date: 2017-04-10
 journal: "Applied Soft Computing"
 doi: "10.1016/j.asoc.2017.04.007"
 url: "https://doi.org/10.1016/j.asoc.2017.04.007"

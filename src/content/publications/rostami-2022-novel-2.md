@@ -4,6 +4,7 @@ authors:
   - "Rostami M"
   - "Oussalah M"
 year: 2022
+date: 2022-01-01
 journal: "Informatics in Medicine Unlocked"
 doi: "10.1016/j.imu.2022.100941"
 pmid: "35399333"

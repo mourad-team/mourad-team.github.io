@@ -8,6 +8,7 @@ authors:
   - "Del Cioppo G"
   - "Himanen K"
 year: 2026
+date: 2026-12-15
 journal: "arXiv preprint"
 doi: "10.48550/arxiv.2612.24496"
 url: "https://doi.org/10.48550/arxiv.2612.24496"

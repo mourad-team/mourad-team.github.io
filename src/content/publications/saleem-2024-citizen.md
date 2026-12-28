@@ -6,6 +6,7 @@ authors:
   - "Kløve B"
   - "Oussalah M"
 year: 2024
+date: 2024-04-19
 journal: "EGUsphere 2024, 1-18"
 doi: "10.5194/egusphere-2024-1170"
 url: "https://doi.org/10.5194/egusphere-2024-1170"

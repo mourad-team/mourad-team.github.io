@@ -5,6 +5,7 @@ authors:
   - "Niemisto M"
   - "Oussalah M"
 year: 2024
+date: 2024-12-15
 journal: "IEEE International Conference on Big Data (BigData)"
 doi: "10.1109/bigdata62323.2024.10826111"
 url: "https://doi.org/10.1109/bigdata62323.2024.10826111"

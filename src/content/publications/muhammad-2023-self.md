@@ -4,6 +4,7 @@ authors:
   - "Muhammad U"
   - "Oussalah M"
 year: 2023
+date: 2023-01-05
 journal: "International Conference on Automatic Face and Gesture Recognition"
 doi: "10.1109/fg57933.2023.10042547"
 url: "https://doi.org/10.1109/fg57933.2023.10042547"

@@ -4,6 +4,7 @@ authors:
   - "Harris A"
   - "Oussalah M"
 year: 2008
+date: 2008-09-01
 journal: "IEEE International Conference on Cybernetic Intelligent Systems (CIS)"
 doi: "10.1109/ukricis.2008.4798921"
 url: "https://doi.org/10.1109/ukricis.2008.4798921"

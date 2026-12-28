@@ -6,6 +6,7 @@ authors:
   - "Oussalah M"
   - "Saidi M"
 year: 2022
+date: 2022-10-13
 journal: "Lecture notes in networks and systems"
 doi: "10.1007/978-3-031-18516-8_20"
 url: "https://doi.org/10.1007/978-3-031-18516-8_20"

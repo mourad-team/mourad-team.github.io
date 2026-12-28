@@ -3,6 +3,7 @@ title: "On the normalization of subnormal possibility distributions: New investi
 authors:
   - "Oussalah M"
 year: 2002
+date: 2002-05-01
 journal: "International Journal of General Systems"
 doi: "10.1080/03081070290005203"
 url: "https://doi.org/10.1080/03081070290005203"

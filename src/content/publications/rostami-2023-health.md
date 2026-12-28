@@ -5,6 +5,7 @@ authors:
   - "Aliannejadi M"
   - "Oussalah M"
 year: 2023
+date: 2023-09-14
 journal: "ACM Conference on Recommender Systems (RecSys)"
 doi: "10.1145/3604915.3610659"
 url: "https://doi.org/10.1145/3604915.3610659"

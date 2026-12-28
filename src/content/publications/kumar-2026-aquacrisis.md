@@ -4,6 +4,7 @@ authors:
   - "Kumar V"
   - "Oussalah M"
 year: 2026
+date: 2026-01-01
 journal: "Workshop on Natural Language Processing Meets Climate Change (ClimateNLP)"
 doi: "10.18653/2026.climatenlp-1.18"
 url: "https://doi.org/10.18653/2026.climatenlp-1.18"

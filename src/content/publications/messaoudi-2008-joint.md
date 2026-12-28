@@ -5,6 +5,7 @@ authors:
   - "Ouldali A"
   - "Oussalah M"
 year: 2008
+date: 2008-01-01
 journal: "Lecture notes in computer science"
 doi: "10.1007/978-3-540-69905-7_64"
 url: "https://doi.org/10.1007/978-3-540-69905-7_64"

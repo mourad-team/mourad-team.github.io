@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Nefti‐Meziani S"
 year: 2008
+date: 2008-04-16
 journal: "Fuzzy Optimization and Decision Making"
 doi: "10.1007/s10700-008-9028-z"
 url: "https://doi.org/10.1007/s10700-008-9028-z"

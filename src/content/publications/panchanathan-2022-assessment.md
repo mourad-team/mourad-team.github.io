@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Haghighi AT"
 year: 2022
+date: 2022-07-17
 journal: "IEEE International Geoscience and Remote Sensing Symposium (IGARSS)"
 doi: "10.1109/igarss46834.2022.9884211"
 url: "https://doi.org/10.1109/igarss46834.2022.9884211"

@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Strigini L"
 year: 2010
+date: 2010-01-01
 journal: "Institution of Engineering and Technology eBooks"
 doi: "10.1049/pbce071e_ch16"
 url: "https://doi.org/10.1049/pbce071e_ch16"

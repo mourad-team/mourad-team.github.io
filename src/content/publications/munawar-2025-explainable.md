@@ -4,6 +4,7 @@ authors:
   - "Munawar M"
   - "Oussalah M"
 year: 2025
+date: 2025-01-01
 journal: "IET Radar Sonar & Navigation"
 doi: "10.1049/rsn2.70064"
 url: "https://doi.org/10.1049/rsn2.70064"

@@ -9,6 +9,7 @@ authors:
   - "Korpelainen R"
   - "Farrahi V"
 year: 2026
+date: 2026-05-25
 journal: "Psychiatry Research"
 doi: "10.1016/j.psychres.2026.117242"
 pmid: "42247773"

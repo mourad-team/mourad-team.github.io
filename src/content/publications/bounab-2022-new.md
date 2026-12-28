@@ -4,6 +4,7 @@ authors:
   - "Bounab Y"
   - "Oussalah M"
 year: 2022
+date: 2022-05-30
 journal: "Journal of Intelligent Information Systems"
 doi: "10.1007/s10844-022-00701-z"
 url: "https://doi.org/10.1007/s10844-022-00701-z"

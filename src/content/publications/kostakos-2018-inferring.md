@@ -6,6 +6,7 @@ authors:
   - "Kyriakouli O"
   - "Oussalah M"
 year: 2018
+date: 2018-10-01
 journal: "European Intelligence and Security Informatics Conference"
 doi: "10.1109/eisic.2018.00022"
 url: "https://doi.org/10.1109/eisic.2018.00022"

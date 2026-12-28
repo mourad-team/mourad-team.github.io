@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Djemal K"
 year: 2012
+date: 2012-10-01
 journal: "International Conference on Image Processing Theory, Tools and Applications (IPTA)"
 doi: "10.1109/ipta.2012.6469494"
 url: "https://doi.org/10.1109/ipta.2012.6469494"

@@ -4,6 +4,7 @@ authors:
   - "Foong YJ"
   - "Oussalah M"
 year: 2017
+date: 2017-09-01
 journal: "European Intelligence and Security Informatics Conference"
 doi: "10.1109/eisic.2017.43"
 url: "https://doi.org/10.1109/eisic.2017.43"

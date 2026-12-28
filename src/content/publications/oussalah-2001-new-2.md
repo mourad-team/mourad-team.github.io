@@ -5,6 +5,7 @@ authors:
   - "Maaref H"
   - "Barret C"
 year: 2001
+date: 2001-03-01
 journal: "Information Fusion"
 doi: "10.1016/s1566-2535(01)00021-5"
 url: "https://doi.org/10.1016/s1566-2535(01)00021-5"

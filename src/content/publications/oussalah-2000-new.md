@@ -3,6 +3,7 @@ title: "NEW FORMULATIONS OF LAW OF LARGE NUMBERS AND ITS CONVERGENCE IN THE FRAM
 authors:
   - "Oussalah M"
 year: 2000
+date: 2000-08-01
 journal: "International FLINS Conference on Fuzzy Logic and Intelligent Technologies in Nuclear Science (FLINS)"
 doi: "10.1142/9789812792631_0009"
 url: "https://doi.org/10.1142/9789812792631_0009"

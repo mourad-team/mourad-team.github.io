@@ -5,6 +5,7 @@ authors:
   - "Maaref H"
   - "Barret C"
 year: 1997
+date: 1997-01-01
 journal: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
 doi: "10.1109/iros.1997.655111"
 url: "https://doi.org/10.1109/iros.1997.655111"

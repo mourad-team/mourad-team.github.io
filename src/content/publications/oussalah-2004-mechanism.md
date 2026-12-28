@@ -3,6 +3,7 @@ title: "Mechanism of Trust in Panel System"
 authors:
   - "Oussalah M"
 year: 2004
+date: 2004-01-01
 journal: "Springer eBooks"
 doi: "10.1007/978-3-662-07950-8_7"
 url: "https://doi.org/10.1007/978-3-662-07950-8_7"

@@ -7,6 +7,7 @@ authors:
   - "Oussalah M"
   - "Nini B"
 year: 2021
+date: 2021-01-10
 journal: "International Conference on Pattern Recognition (ICPR)"
 doi: "10.1109/icpr48806.2021.9412863"
 url: "https://doi.org/10.1109/icpr48806.2021.9412863"

@@ -3,6 +3,7 @@ title: "Bipolar logic and probabilistic interpretation"
 authors:
   - "Oussalah M"
 year: 2005
+date: 2005-10-01
 journal: "Kybernetes"
 doi: "10.1108/03684920510614713"
 url: "https://doi.org/10.1108/03684920510614713"

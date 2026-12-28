@@ -6,6 +6,7 @@ authors:
   - "Oussalah M"
   - "Ahmed AT"
 year: 2019
+date: 2019-06-01
 journal: "Journal of Medical Imaging and Health Informatics"
 doi: "10.1166/jmihi.2019.2690"
 url: "https://doi.org/10.1166/jmihi.2019.2690"

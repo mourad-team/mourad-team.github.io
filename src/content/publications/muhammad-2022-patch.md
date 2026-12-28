@@ -6,6 +6,7 @@ authors:
   - "Wang W"
   - "Oussalah M"
 year: 2022
+date: 2022-11-22
 journal: "Remote Sensing"
 doi: "10.3390/rs14235913"
 url: "https://doi.org/10.3390/rs14235913"

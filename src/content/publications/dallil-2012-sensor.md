@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Ouldali A"
 year: 2012
+date: 2012-08-17
 journal: "IEEE Sensors Journal"
 doi: "10.1109/jsen.2012.2213892"
 url: "https://doi.org/10.1109/jsen.2012.2213892"

@@ -6,6 +6,7 @@ authors:
   - "Oussalah M"
   - "Saidi M"
 year: 2020
+date: 2020-12-15
 journal: "International Symposium Informatics and its Applications"
 doi: "10.1109/isia51297.2020.9416539"
 url: "https://doi.org/10.1109/isia51297.2020.9416539"

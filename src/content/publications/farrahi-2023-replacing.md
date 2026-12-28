@@ -10,6 +10,7 @@ authors:
   - "Korpelainen R"
   - "Oussalah M"
 year: 2023
+date: 2023-02-08
 journal: "Scandinavian Journal of Medicine and Science in Sports"
 doi: "10.1111/sms.14323"
 pmid: "36703280"

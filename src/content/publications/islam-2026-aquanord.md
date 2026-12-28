@@ -5,6 +5,7 @@ authors:
   - "Demil G"
   - "Oussalah M"
 year: 2026
+date: 2026-08-17
 journal: "Ministry of Culture and Education"
 doi: "10.23729/fd-b932bcb9-1705-379e-9f47-0c0af9cbaba9"
 url: "https://doi.org/10.23729/fd-b932bcb9-1705-379e-9f47-0c0af9cbaba9"

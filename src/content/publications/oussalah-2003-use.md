@@ -3,6 +3,7 @@ title: "On the use of Hamacher's t-norms family for information aggregation"
 authors:
   - "Oussalah M"
 year: 2003
+date: 2003-05-19
 journal: "Information Sciences"
 doi: "10.1016/s0020-0255(03)00072-0"
 url: "https://doi.org/10.1016/s0020-0255(03)00072-0"

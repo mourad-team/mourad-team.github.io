@@ -4,6 +4,7 @@ authors:
   - "Xiao J"
   - "Oussalah M"
 year: 2013
+date: 2013-11-06
 journal: "Conference on Visual Media Production"
 doi: "10.1145/2534008.2534025"
 url: "https://doi.org/10.1145/2534008.2534025"

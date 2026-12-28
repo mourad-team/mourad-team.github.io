@@ -7,6 +7,7 @@ authors:
   - "Demil G"
   - "Oussalah M"
 year: 2026
+date: 2026-11-06
 journal: "Proceedings of the ACM International Conference on Information and Knowledge Management (CIKM)"
 doi: "10.1145/3799682.3840989"
 url: "https://doi.org/10.1145/3799682.3840989"

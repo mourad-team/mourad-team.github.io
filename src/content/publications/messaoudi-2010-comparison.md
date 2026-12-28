@@ -5,6 +5,7 @@ authors:
   - "Ouldali A"
   - "Oussalah M"
 year: 2010
+date: 2010-09-01
 journal: "IEEE International Conference on Cybernetic Intelligent Systems (CIS)"
 doi: "10.1109/ukricis.2010.5898109"
 url: "https://doi.org/10.1109/ukricis.2010.5898109"

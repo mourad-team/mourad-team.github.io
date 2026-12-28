@@ -7,6 +7,7 @@ authors:
   - "Xie Q"
   - "Vithanage S"
 year: 2025
+date: 2025-10-13
 journal: "International Conference on Image Processing Theory, Tools and Applications (IPTA)"
 doi: "10.1109/ipta66025.2025.11222034"
 url: "https://doi.org/10.1109/ipta66025.2025.11222034"

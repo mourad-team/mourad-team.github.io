@@ -8,6 +8,7 @@ authors:
   - "Virtanen II"
   - "Oussalah M"
 year: 2025
+date: 2025-11-12
 journal: "Social Network Analysis and Mining"
 doi: "10.1007/s13278-025-01534-8"
 url: "https://doi.org/10.1007/s13278-025-01534-8"

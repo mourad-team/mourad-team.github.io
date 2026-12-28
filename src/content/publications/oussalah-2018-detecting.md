@@ -5,6 +5,7 @@ authors:
   - "Faroughian F"
   - "Kostakos P"
 year: 2018
+date: 2018-11-09
 journal: "Lecture notes in computer science"
 doi: "10.1007/978-3-030-03496-2_4"
 url: "https://doi.org/10.1007/978-3-030-03496-2_4"

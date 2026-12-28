@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Messaoudi Z"
 year: 2010
+date: 2010-01-01
 journal: "JUCS - Journal of Universal Computer Science"
 doi: "10.3217/jucs-016-01-0037"
 url: "https://doi.org/10.3217/jucs-016-01-0037"

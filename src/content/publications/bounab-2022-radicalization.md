@@ -4,6 +4,7 @@ authors:
   - "Bounab Y"
   - "Oussalah M"
 year: 2022
+date: 2022-11-16
 journal: "TechRxiv"
 doi: "10.36227/techrxiv.21542646"
 url: "https://doi.org/10.36227/techrxiv.21542646"

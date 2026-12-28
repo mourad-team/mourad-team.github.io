@@ -5,6 +5,7 @@ authors:
   - "Collings PJ"
   - "Oussalah M"
 year: 2024
+date: 2024-03-13
 journal: "BMC Medical Informatics and Decision Making"
 doi: "10.1186/s12911-024-02474-7"
 pmid: "38481262"

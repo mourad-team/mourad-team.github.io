@@ -6,6 +6,7 @@ authors:
   - "Aliannejadi M"
   - "Oussalah M"
 year: 2024
+date: 2024-03-16
 journal: "Lecture notes in computer science"
 doi: "10.1007/978-3-031-56060-6_16"
 url: "https://doi.org/10.1007/978-3-031-56060-6_16"

@@ -7,6 +7,7 @@ authors:
   - "Aminzadeh A"
   - "Oussalah M"
 year: 2024
+date: 2024-06-12
 journal: "Engineering Applications of Artificial Intelligence"
 doi: "10.1016/j.engappai.2024.108766"
 url: "https://doi.org/10.1016/j.engappai.2024.108766"

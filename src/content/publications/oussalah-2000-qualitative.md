@@ -3,6 +3,7 @@ title: "On the qualitative/necessity possibility measure. (I). Investigation in 
 authors:
   - "Oussalah M"
 year: 2000
+date: 2000-07-01
 journal: "Information Sciences"
 doi: "10.1016/s0020-0255(00)00010-4"
 url: "https://doi.org/10.1016/s0020-0255(00)00010-4"

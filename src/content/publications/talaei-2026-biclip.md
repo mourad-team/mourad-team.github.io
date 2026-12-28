@@ -6,6 +6,7 @@ authors:
   - "Abdullah AA"
   - "Oussalah M"
 year: 2026
+date: 2026-02-25
 journal: "arXiv"
 doi: "10.48550/arxiv.2603.00156"
 url: "https://doi.org/10.48550/arxiv.2603.00156"

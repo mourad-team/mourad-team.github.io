@@ -6,6 +6,7 @@ authors:
   - "Oussalah M"
   - "Leonardis A"
 year: 2016
+date: 2016-01-05
 journal: "IEEE Sensors Journal"
 doi: "10.1109/jsen.2016.2514704"
 url: "https://doi.org/10.1109/jsen.2016.2514704"

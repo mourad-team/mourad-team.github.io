@@ -7,6 +7,7 @@ authors:
   - "Moradi P"
   - "Oussalah M"
 year: 2022
+date: 2022-06-27
 journal: "Computers in Biology and Medicine"
 doi: "10.1016/j.compbiomed.2022.105766"
 pmid: "35779479"

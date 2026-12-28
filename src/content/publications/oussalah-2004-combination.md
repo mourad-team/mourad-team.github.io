@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Newby MJ"
 year: 2004
+date: 2004-03-15
 journal: "International Journal of General Systems"
 doi: "10.1080/03081070310001633509"
 url: "https://doi.org/10.1080/03081070310001633509"

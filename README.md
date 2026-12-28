@@ -65,6 +65,9 @@ OpenAlex" GitHub Action: it adds Prof. Oussalah's new papers listed on
 `OPENALEX_API_KEY`, a free key from openalex.org/settings/api. To block a paper, delete its file
 or put its OpenAlex id in the `ignore` list of `scripts/data/openalex-sync.json`. Details are at
 the top of `scripts/sync-openalex.mjs`; try it locally with `npm run sync:publications`.
+The same run moves a preprint to its published version once that appears, and fills in each
+paper's `date` (when it became available online), which orders papers within a year. A date
+can be set by hand, e.g. to the IEEE Xplore date when the conference date is much earlier.
 
 
 | What to change | Where |

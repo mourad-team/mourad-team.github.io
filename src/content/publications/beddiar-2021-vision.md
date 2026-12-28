@@ -8,6 +8,7 @@ authors:
   - "Nini B"
   - "Bounab Y"
 year: 2021
+date: 2021-03-05
 journal: "Pattern Recognition. ICPR International Workshops and Challenges, LNCS 12662"
 doi: "10.1007/978-3-030-68799-1_13"
 url: "https://doi.org/10.1007/978-3-030-68799-1_13"

@@ -5,6 +5,7 @@ authors:
   - "Hussein MI"
   - "Oussalah M"
 year: 2019
+date: 2019-06-23
 journal: "Advances in intelligent systems and computing"
 doi: "10.1007/978-3-030-22871-2_12"
 url: "https://doi.org/10.1007/978-3-030-22871-2_12"

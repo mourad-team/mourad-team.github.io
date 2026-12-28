@@ -4,6 +4,7 @@ authors:
   - "Rostami M"
   - "Oussalah M"
 year: 2022
+date: 2022-04-14
 journal: "Finnish Journal of eHealth and eWelfare"
 doi: "10.23996/fjhw.111772"
 url: "https://doi.org/10.23996/fjhw.111772"

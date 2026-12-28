@@ -3,6 +3,7 @@ title: "ON THE PROBABILITY/POSSIBILITY TRANSFORMATIONS:A COMPARATIVE ANALYSIS"
 authors:
   - "Oussalah M"
 year: 2000
+date: 2000-01-01
 journal: "International Journal of General Systems"
 doi: "10.1080/03081070008960969"
 url: "https://doi.org/10.1080/03081070008960969"

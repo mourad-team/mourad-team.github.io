@@ -5,6 +5,7 @@ authors:
   - "Nguyen HT"
   - "Крейнович В"
 year: 2001
+date: 2001-01-01
 journal: "IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)"
 doi: "10.1109/fuzz.2001.1009097"
 url: "https://doi.org/10.1109/fuzz.2001.1009097"

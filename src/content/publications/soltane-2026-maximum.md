@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Belmeguenaï A"
 year: 2026
+date: 2026-07-01
 journal: "Algerian Journal of Signals and Systems"
 doi: "10.51485/ajss.v11i2.319"
 url: "https://doi.org/10.51485/ajss.v11i2.319"

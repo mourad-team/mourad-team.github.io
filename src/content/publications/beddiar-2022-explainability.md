@@ -7,6 +7,7 @@ authors:
   - "Oussalah M"
   - "Seppänen T"
 year: 2022
+date: 2022-04-19
 journal: "International Conference on Image Processing Theory, Tools and Applications (IPTA)"
 doi: "10.1109/ipta54936.2022.9784146"
 url: "https://doi.org/10.1109/ipta54936.2022.9784146"

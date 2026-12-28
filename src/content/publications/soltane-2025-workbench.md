@@ -4,7 +4,8 @@ authors:
   - "Soltane M"
   - "Oussalah M"
   - "Belmeguenaï A"
-year: 2026
+year: 2025
+date: 2025-12-01
 journal: "BRAIN BROAD RESEARCH IN ARTIFICIAL INTELLIGENCE AND NEUROSCIENCE"
 doi: "10.70594/brain/16.4/11"
 url: "https://doi.org/10.70594/brain/16.4/11"

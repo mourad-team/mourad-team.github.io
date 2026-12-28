@@ -4,6 +4,7 @@ authors:
   - "Nefti‐Meziani S"
   - "Oussalah M"
 year: 2007
+date: 2007-04-20
 journal: "Wiley eBooks"
 doi: "10.1002/9780470061190.ch9"
 url: "https://doi.org/10.1002/9780470061190.ch9"

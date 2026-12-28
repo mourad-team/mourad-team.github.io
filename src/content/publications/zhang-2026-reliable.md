@@ -7,6 +7,7 @@ authors:
   - "Khalid F"
   - "Oussalah M"
 year: 2026
+date: 2026-04-05
 journal: "Reliability Engineering & System Safety"
 doi: "10.1016/j.ress.2026.112674"
 url: "https://doi.org/10.1016/j.ress.2026.112674"

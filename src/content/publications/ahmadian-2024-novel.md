@@ -6,6 +6,7 @@ authors:
   - "Farrahi V"
   - "Oussalah M"
 year: 2024
+date: 2024-02-03
 journal: "Neural Networks"
 doi: "10.1016/j.neunet.2024.106159"
 pmid: "38342080"

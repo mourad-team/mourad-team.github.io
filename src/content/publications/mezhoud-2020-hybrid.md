@@ -6,6 +6,7 @@ authors:
   - "Zaatri A"
   - "Hammoudi Z"
 year: 2020
+date: 2020-08-11
 journal: "International Journal of Parallel Emergent and Distributed Systems"
 doi: "10.1080/17445760.2020.1805609"
 url: "https://doi.org/10.1080/17445760.2020.1805609"

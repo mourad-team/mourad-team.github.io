@@ -4,6 +4,7 @@ authors:
   - "Shaik FA"
   - "Oussalah M"
 year: 2024
+date: 2024-05-20
 journal: "International Journal of Disaster Risk Reduction"
 doi: "10.1016/j.ijdrr.2024.104566"
 url: "https://doi.org/10.1016/j.ijdrr.2024.104566"

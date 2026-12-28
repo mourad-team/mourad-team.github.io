@@ -94,6 +94,7 @@ const anyMarks = pubs.some((p) => starsFor(p).size > 0);
           class="py-5"
           data-pub
           data-year={d.year}
+          data-date={d.date?.getTime() ?? 0}
           data-citations={typeof d.citations === "number" ? d.citations : -1}
           data-featured={featured}
           data-mentee={menteeLed}

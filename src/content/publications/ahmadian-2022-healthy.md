@@ -7,6 +7,7 @@ authors:
   - "Oussalah M"
   - "Farrahi V"
 year: 2022
+date: 2022-12-05
 journal: "International Journal of Computational Intelligence Systems"
 doi: "10.1007/s44196-022-00168-4"
 url: "https://doi.org/10.1007/s44196-022-00168-4"

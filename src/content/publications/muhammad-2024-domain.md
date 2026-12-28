@@ -6,6 +6,7 @@ authors:
   - "Beddiar DR"
   - "Oussalah M"
 year: 2024
+date: 2024-06-25
 journal: "International Journal of Computer Vision"
 doi: "10.1007/s11263-024-02152-1"
 url: "https://doi.org/10.1007/s11263-024-02152-1"

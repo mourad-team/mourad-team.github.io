@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Farrahi V"
 year: 2022
+date: 2022-01-01
 journal: "IEEE Access"
 doi: "10.1109/access.2022.3175317"
 url: "https://doi.org/10.1109/access.2022.3175317"

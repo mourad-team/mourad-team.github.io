@@ -4,6 +4,7 @@ authors:
   - "Mohamed M"
   - "Oussalah M"
 year: 2019
+date: 2019-04-15
 journal: "Information Processing & Management"
 doi: "10.1016/j.ipm.2019.04.003"
 url: "https://doi.org/10.1016/j.ipm.2019.04.003"

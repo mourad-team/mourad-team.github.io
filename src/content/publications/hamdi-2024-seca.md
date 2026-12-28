@@ -8,6 +8,7 @@ authors:
   - "Berrimi M"
   - "Oussalah M"
 year: 2024
+date: 2024-11-19
 journal: "International Conference on Information and Communication Technologies for Disaster Management (ICT-DM)"
 doi: "10.1109/ict-dm62768.2024.10798955"
 url: "https://doi.org/10.1109/ict-dm62768.2024.10798955"

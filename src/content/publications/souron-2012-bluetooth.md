@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Alakhras M"
 year: 2012
+date: 2012-08-01
 journal: "IEEE International Conference on Cybernetic Intelligent Systems (CIS)"
 doi: "10.1109/cis.2013.6782153"
 url: "https://doi.org/10.1109/cis.2013.6782153"

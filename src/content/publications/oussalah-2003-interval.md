@@ -3,6 +3,7 @@ title: "Interval possibility measures: basic concepts and conditioning"
 authors:
   - "Oussalah M"
 year: 2003
+date: 2003-04-01
 journal: "Kybernetes"
 doi: "10.1108/03684920310458566"
 url: "https://doi.org/10.1108/03684920310458566"

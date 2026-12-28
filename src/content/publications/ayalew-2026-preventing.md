@@ -5,6 +5,7 @@ authors:
   - "Seppänen T"
   - "Oussalah M"
 year: 2026
+date: 2026-07-24
 journal: "ACM SIGIR International Conference on Theory of Information Retrieval (ICTIR)"
 doi: "10.1145/3805713.3820416"
 url: "https://doi.org/10.1145/3805713.3820416"

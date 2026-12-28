@@ -6,6 +6,7 @@ authors:
   - "Ahmed AT"
   - "Oussalah M"
 year: 2016
+date: 2016-01-01
 journal: "Communications in computer and information science"
 doi: "10.1007/978-981-10-3611-8_45"
 url: "https://doi.org/10.1007/978-981-10-3611-8_45"

@@ -6,6 +6,7 @@ authors:
   - "Djouani K"
   - "Pontnau J"
 year: 2001
+date: 2001-04-01
 journal: "Journal of Intelligent & Robotic Systems"
 doi: "10.1023/a:1011190306492"
 url: "https://doi.org/10.1023/a:1011190306492"

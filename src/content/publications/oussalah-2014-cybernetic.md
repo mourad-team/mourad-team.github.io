@@ -3,6 +3,7 @@ title: "Cybernetic Intelligent Systems 2012"
 authors:
   - "Oussalah M"
 year: 2014
+date: 2014-08-26
 journal: "Kybernetes"
 doi: "10.1108/k-07-2014-0140"
 url: "https://doi.org/10.1108/k-07-2014-0140"

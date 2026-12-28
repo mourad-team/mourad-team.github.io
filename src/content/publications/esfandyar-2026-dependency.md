@@ -7,6 +7,7 @@ authors:
   - "Daneshfar F"
   - "Oussalah M"
 year: 2026
+date: 2026-10-10
 journal: "arXiv"
 doi: "10.48550/arxiv.2610.14873"
 url: "https://doi.org/10.48550/arxiv.2610.14873"

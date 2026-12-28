@@ -6,6 +6,7 @@ authors:
   - "Rossi PM"
   - "Oussalah M"
 year: 2025
+date: 2025-11-21
 journal: "Progress in Disaster Science"
 doi: "10.1016/j.pdisas.2025.100487"
 url: "https://doi.org/10.1016/j.pdisas.2025.100487"

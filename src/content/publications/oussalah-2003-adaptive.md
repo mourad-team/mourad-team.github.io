@@ -5,6 +5,7 @@ authors:
   - "Maaref H"
   - "Barret C"
 year: 2003
+date: 2003-05-12
 journal: "Fuzzy Sets and Systems"
 doi: "10.1016/s0165-0114(02)00513-4"
 url: "https://doi.org/10.1016/s0165-0114(02)00513-4"

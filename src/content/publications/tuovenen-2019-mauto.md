@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Kostakos P"
 year: 2019
+date: 2019-10-19
 journal: "The Computer Games Journal"
 doi: "10.1007/s40869-019-00087-z"
 url: "https://doi.org/10.1007/s40869-019-00087-z"

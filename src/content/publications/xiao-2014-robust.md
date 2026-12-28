@@ -4,6 +4,7 @@ authors:
   - "Xiao J"
   - "Oussalah M"
 year: 2014
+date: 2014-10-01
 journal: "International Conference on Image Processing Theory, Tools and Applications (IPTA)"
 doi: "10.1109/ipta.2014.7001956"
 url: "https://doi.org/10.1109/ipta.2014.7001956"

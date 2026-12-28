@@ -106,11 +106,15 @@ export async function getGroupedPeople() {
   })).filter((g) => g.people.length > 0);
 }
 
-/** Publications newest-first. */
+/** Sort key within a year: the publication date, or 0 when it is not known. */
+export const pubTime = (p: { data: { date?: Date } }) => p.data.date?.getTime() ?? 0;
+
+/** Publications newest-first: by year, then by publication date within the year. */
 export async function getPublications() {
   const pubs = await getCollection("publications");
   return pubs.sort(
-    (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
+    (a, b) =>
+      b.data.year - a.data.year || pubTime(b) - pubTime(a) || a.data.title.localeCompare(b.data.title),
   );
 }
 

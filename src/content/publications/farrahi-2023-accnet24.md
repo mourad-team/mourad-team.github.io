@@ -6,6 +6,7 @@ authors:
   - "Rostami M"
   - "Oussalah M"
 year: 2023
+date: 2023-01-25
 journal: "International Journal of Medical Informatics"
 doi: "10.1016/j.ijmedinf.2023.105004"
 pmid: "36724729"

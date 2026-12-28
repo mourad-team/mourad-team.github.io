@@ -7,6 +7,7 @@ authors:
   - "Mimi M"
   - "Ahmed AT"
 year: 2016
+date: 2016-10-01
 journal: "Annual Conference of the IEEE Industrial Electronics Society (IECON)"
 doi: "10.1109/iecon.2016.7793619"
 url: "https://doi.org/10.1109/iecon.2016.7793619"

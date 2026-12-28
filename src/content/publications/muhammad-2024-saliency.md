@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Laaksonen JT"
 year: 2024
+date: 2024-08-22
 journal: "Pattern Recognition Letters"
 doi: "10.1016/j.patrec.2024.08.008"
 url: "https://doi.org/10.1016/j.patrec.2024.08.008"

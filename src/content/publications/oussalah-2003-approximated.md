@@ -3,6 +3,7 @@ title: "Approximated fuzzy LR computation"
 authors:
   - "Oussalah M"
 year: 2003
+date: 2003-05-19
 journal: "Information Sciences"
 doi: "10.1016/s0020-0255(03)00071-9"
 url: "https://doi.org/10.1016/s0020-0255(03)00071-9"

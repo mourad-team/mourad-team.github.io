@@ -5,6 +5,7 @@ authors:
   - "Jahan MS"
   - "Oussalah M"
 year: 2021
+date: 2021-01-01
 journal: "Transportation research procedia"
 doi: "10.1016/j.trpro.2021.07.087"
 url: "https://doi.org/10.1016/j.trpro.2021.07.087"

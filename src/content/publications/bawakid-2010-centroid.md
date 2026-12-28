@@ -4,6 +4,7 @@ authors:
   - "Bawakid A"
   - "Oussalah M"
 year: 2010
+date: 2010-12-01
 journal: "International Conference on Machine Learning and Applications"
 doi: "10.1109/icmla.2010.17"
 url: "https://doi.org/10.1109/icmla.2010.17"

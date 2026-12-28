@@ -8,6 +8,7 @@ authors:
   - "Farrahi V"
   - "Oussalah M"
 year: 2024
+date: 2024-01-25
 journal: "Neurocomputing"
 doi: "10.1016/j.neucom.2024.127326"
 url: "https://doi.org/10.1016/j.neucom.2024.127326"

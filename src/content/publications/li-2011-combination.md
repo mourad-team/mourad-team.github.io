@@ -4,6 +4,7 @@ authors:
   - "Li H"
   - "Oussalah M"
 year: 2011
+date: 2011-09-01
 journal: "IEEE International Conference on Cybernetic Intelligent Systems (CIS)"
 doi: "10.1109/cis.2011.6169143"
 url: "https://doi.org/10.1109/cis.2011.6169143"

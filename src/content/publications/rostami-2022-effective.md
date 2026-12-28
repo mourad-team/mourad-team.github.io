@@ -8,6 +8,7 @@ authors:
   - "Farrahi V"
   - "Oussalah M"
 year: 2022
+date: 2022-11-01
 journal: "Intelligent Systems with Applications"
 doi: "10.1016/j.iswa.2022.200157"
 url: "https://doi.org/10.1016/j.iswa.2022.200157"

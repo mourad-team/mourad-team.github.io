@@ -4,6 +4,7 @@ authors:
   - "Oussalah M"
   - "Newby MJ"
 year: 2003
+date: 2003-02-05
 journal: "Reliability Engineering & System Safety"
 doi: "10.1016/s0951-8320(02)00244-2"
 url: "https://doi.org/10.1016/s0951-8320(02)00244-2"

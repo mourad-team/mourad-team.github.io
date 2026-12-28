@@ -3,6 +3,7 @@ title: "Keynote Speech 5: Social Network Analysis. Why is it needed? How to do i
 authors:
   - "Oussalah M"
 year: 2019
+date: 2019-10-01
 journal: "International Conference on Social Networks Analysis, Management and Security (SNAMS)"
 doi: "10.1109/snams.2019.8931884"
 url: "https://doi.org/10.1109/snams.2019.8931884"

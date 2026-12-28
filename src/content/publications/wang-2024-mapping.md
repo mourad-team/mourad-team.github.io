@@ -6,6 +6,7 @@ authors:
   - "Niemelä M"
   - "Ristikari T"
 year: 2024
+date: 2024-01-09
 journal: "SN Computer Science"
 doi: "10.1007/s42979-023-02492-8"
 url: "https://doi.org/10.1007/s42979-023-02492-8"

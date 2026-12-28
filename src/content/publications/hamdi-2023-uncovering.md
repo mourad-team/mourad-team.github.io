@@ -8,6 +8,7 @@ authors:
   - "Berrimi M"
   - "Oussalah M"
 year: 2023
+date: 2023-10-25
 journal: "International Conference on Pattern Analysis and Intelligent Systems (PAIS)"
 doi: "10.1109/pais60821.2023.10322032"
 url: "https://doi.org/10.1109/pais60821.2023.10322032"

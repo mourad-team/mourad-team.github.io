@@ -6,6 +6,7 @@ authors:
   - "Kløve B"
   - "Oussalah M"
 year: 2025
+date: 2025-07-28
 journal: "Earth Science Informatics"
 doi: "10.1007/s12145-025-01950-6"
 url: "https://doi.org/10.1007/s12145-025-01950-6"

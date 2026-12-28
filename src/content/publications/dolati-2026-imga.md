@@ -6,6 +6,7 @@ authors:
   - "Daneshfar F"
   - "Oussalah M"
 year: 2026
+date: 2026-03-21
 journal: "International Journal of Machine Learning and Cybernetics"
 doi: "10.1007/s13042-026-03037-0"
 url: "https://doi.org/10.1007/s13042-026-03037-0"

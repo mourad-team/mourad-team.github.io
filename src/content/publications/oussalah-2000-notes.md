@@ -3,6 +3,7 @@ title: "Notes on Fusion of Uncertain Information"
 authors:
   - "Oussalah M"
 year: 2000
+date: 2000-01-01
 journal: "Physica-Verlag eBooks"
 doi: "10.1007/978-3-7908-1844-4_15"
 url: "https://doi.org/10.1007/978-3-7908-1844-4_15"

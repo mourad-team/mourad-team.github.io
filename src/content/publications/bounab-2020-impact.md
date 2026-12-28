@@ -5,6 +5,7 @@ authors:
   - "Oussalah M"
   - "Beddiar DR"
 year: 2020
+date: 2020-11-09
 journal: "International Conference on Image Processing Theory, Tools and Applications (IPTA)"
 doi: "10.1109/ipta50016.2020.9286466"
 url: "https://doi.org/10.1109/ipta50016.2020.9286466"

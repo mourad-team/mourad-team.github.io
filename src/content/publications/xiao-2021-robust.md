@@ -4,6 +4,7 @@ authors:
   - "Xiao J"
   - "Oussalah M"
 year: 2021
+date: 2021-08-01
 journal: "Journal of Visual Communication and Image Representation"
 doi: "10.1016/j.jvcir.2021.103270"
 url: "https://doi.org/10.1016/j.jvcir.2021.103270"

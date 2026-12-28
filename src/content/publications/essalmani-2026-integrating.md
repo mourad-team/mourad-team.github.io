@@ -8,6 +8,7 @@ authors:
   - "Hamlich M"
   - "Oussalah M"
 year: 2026
+date: 2026-05-01
 journal: "International Conference on Intelligent Systems and Digital Applications (ISDA)"
 doi: "10.1109/isda70544.2026.11605987"
 url: "https://doi.org/10.1109/isda70544.2026.11605987"

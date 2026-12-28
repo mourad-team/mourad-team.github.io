@@ -3,6 +3,7 @@ title: "Introduction to Fusion Based Systems — Contributions of Soft Computing
 authors:
   - "Oussalah M"
 year: 2003
+date: 2003-01-01
 journal: "Studies in fuzziness and soft computing"
 doi: "10.1007/978-3-7908-1767-6_2"
 url: "https://doi.org/10.1007/978-3-7908-1767-6_2"
