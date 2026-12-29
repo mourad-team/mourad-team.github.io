@@ -106,6 +106,11 @@ export async function getGroupedPeople() {
   })).filter((g) => g.people.length > 0);
 }
 
+/** The name shown next to a person's papers and datasets: their publishing name
+ *  (`publishesAs`, e.g. "Getnet Demil") when it differs from their full name. */
+export const publishingName = (p: { data: { name: string; publishesAs?: string } }) =>
+  p.data.publishesAs ?? p.data.name;
+
 /** Sort key within a year: the publication date, or 0 when it is not known. */
 export const pubTime = (p: { data: { date?: Date } }) => p.data.date?.getTime() ?? 0;
 

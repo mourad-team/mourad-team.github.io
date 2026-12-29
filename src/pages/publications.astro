@@ -11,6 +11,7 @@ import {
   GROUP_ORDER,
   PI_SLUG,
   publicationsForPerson,
+  publishingName,
 } from "../lib/content";
 
 const pubs = await getPublications();
@@ -26,7 +27,7 @@ const members = (await getCollection("people"))
       GROUP_ORDER.indexOf(a.data.group) - GROUP_ORDER.indexOf(b.data.group) ||
       a.data.order - b.data.order,
   )
-  .map((p) => ({ slug: p.id, name: p.data.name, count: publicationsForPerson(p, pubs).length }))
+  .map((p) => ({ slug: p.id, name: publishingName(p), count: publicationsForPerson(p, pubs).length }))
   .filter((m) => m.count > 0);
 
 const chip =

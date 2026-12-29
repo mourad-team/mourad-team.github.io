@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../components/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import PubList from "../components/PubList.astro";
+import { publishingName } from "../lib/content";
 
 // Open datasets built and released by members of the group. Each entry lives in
 // src/content/datasets/<slug>.md: facts in the frontmatter, "What's inside" notes in the body.
@@ -190,7 +191,7 @@ const fmtMonth = (d: Date) => d.toLocaleDateString("en-GB", { month: "long", yea
                       <span class="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-primary-50 ring-1 ring-slate-200">
                         {person.data.headshot && <Image src={person.data.headshot} alt="" width={80} height={80} class="h-full w-full object-cover" />}
                       </span>
-                      <span class="hover:underline">{person.data.name}</span>
+                      <span class="hover:underline">{publishingName(person)}</span>
                     </a>
                   ) : (
                     <span class="font-medium text-slate-900">{name}</span>
